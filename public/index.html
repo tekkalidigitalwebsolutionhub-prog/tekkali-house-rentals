@@ -9,14 +9,12 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rentals.tekkalidigitalhub.in/" />
 
-  <!-- Open Graph / Social Share Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tekkali House Rentals | Verified Nearby Rental Rooms &amp; Houses" />
   <meta property="og:description" content="Browse verified rental rooms, 1BHK &amp; 2BHK houses in Tekkali with exterior photos, interior videos, and exact Google Maps locations." />
   <meta property="og:url" content="https://rentals.tekkalidigitalhub.in/" />
   <meta property="og:site_name" content="Tekkali House Rentals" />
 
-  <!-- Local SEO Schema (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,26 +46,26 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <style>
     :root {
-      --bg-page: #F8FAFC;
+      --bg-page: #FBFBF9;
       --surface: #FFFFFF;
-      --surface-alt: #F1F5F9;
-      --navy: #0F172A;
-      --navy-soft: #334155;
-      --muted: #64748B;
-      --primary: #2563EB;
-      --primary-hover: #1D4ED8;
-      --primary-soft: #EFF6FF;
-      --emerald: #059669;
-      --emerald-soft: #ECFDF5;
+      --surface-alt: #F3F4F0;
+      --pine: #1B4332;
+      --pine-dark: #133124;
+      --pine-soft: #E8F1EC;
       --amber: #D97706;
-      --border: #E2E8F0;
-      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.09);
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --text-main: #1F2933;
+      --text-sub: #4B5563;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --shadow-sm: 0 4px 14px rgba(27, 67, 50, 0.05);
+      --shadow-lg: 0 16px 38px rgba(27, 67, 50, 0.09);
       --radius: 16px;
     }
 
@@ -78,15 +76,14 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
-      color: var(--navy);
+      color: var(--text-main);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, .brand-title {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
     }
 
     a {
@@ -96,8 +93,8 @@
 
     /* Header */
     header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -125,14 +122,13 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary) 0%, #0EA5E9 100%);
+      background: var(--pine);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.1rem;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      font-size: 1rem;
     }
 
     .brand-text {
@@ -141,20 +137,20 @@
     }
 
     .brand-title {
-      font-size: 1.28rem;
+      font-size: 1.26rem;
       font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.4px;
+      color: var(--pine);
+      letter-spacing: -0.3px;
       line-height: 1.15;
     }
 
     .brand-title span {
-      color: var(--primary);
+      color: var(--amber-dark);
     }
 
     .brand-sub {
       font-size: 0.74rem;
-      color: var(--muted);
+      color: var(--text-muted);
       font-weight: 500;
     }
 
@@ -171,51 +167,49 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 16px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
       border: 1px solid transparent;
       transition: all 0.2s ease;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--pine);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      background: var(--pine-dark);
     }
 
-    .btn-emerald {
-      background: var(--emerald);
+    .btn-amber {
+      background: var(--amber);
       color: #FFFFFF;
     }
 
-    .btn-emerald:hover {
-      background: #047857;
+    .btn-amber:hover {
+      background: var(--amber-dark);
     }
 
     .btn-outline {
       background: var(--surface);
       border-color: var(--border);
-      color: var(--navy);
+      color: var(--text-main);
     }
 
     .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+      background: var(--pine-soft);
     }
 
     .user-pill {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid #A7F3D0;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid #B7D4C5;
       padding: 8px 13px;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -227,9 +221,9 @@
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #1E3A8A 100%);
+      background: linear-gradient(135deg, #133124 0%, #1B4332 62%, #2D5A45 100%);
       color: #FFFFFF;
-      padding: 52px 20px 68px;
+      padding: 50px 20px 66px;
     }
 
     .hero-inner {
@@ -244,10 +238,10 @@
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(37, 99, 235, 0.24);
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      color: #BFDBFE;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FDE68A;
       font-size: 0.8rem;
       font-weight: 600;
       padding: 6px 14px;
@@ -256,21 +250,21 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
       font-weight: 800;
-      line-height: 1.16;
-      letter-spacing: -0.6px;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
       margin-bottom: 14px;
     }
 
     .hero h1 span {
-      color: #60A5FA;
+      color: #FCD34D;
     }
 
     .hero p {
-      color: #CBD5E1;
-      font-size: 1.02rem;
-      max-width: 640px;
+      color: #E6EFEA;
+      font-size: 1rem;
+      max-width: 630px;
       margin-bottom: 24px;
     }
 
@@ -281,11 +275,11 @@
     }
 
     .hero-stats-card {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
-      padding: 24px;
+      padding: 22px;
       display: grid;
       gap: 14px;
     }
@@ -295,7 +289,7 @@
       align-items: flex-start;
       gap: 12px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .stat-line:last-child {
@@ -304,10 +298,10 @@
     }
 
     .stat-num {
-      background: var(--emerald);
+      background: var(--amber);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 4px 10px;
       border-radius: 8px;
       white-space: nowrap;
@@ -316,19 +310,19 @@
 
     .stat-line strong {
       display: block;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: #FFFFFF;
     }
 
     .stat-line span {
       font-size: 0.82rem;
-      color: #CBD5E1;
+      color: #DCE8E2;
     }
 
     /* Filter Bar */
     .filters-wrap {
       max-width: 1200px;
-      margin: -34px auto 32px;
+      margin: -32px auto 32px;
       padding: 0 20px;
       position: relative;
       z-index: 20;
@@ -348,26 +342,26 @@
     .filters-box input,
     .filters-box select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 0.92rem;
       background: var(--surface-alt);
-      color: var(--navy);
+      color: var(--text-main);
       font-family: inherit;
     }
 
     .filters-box input:focus,
     .filters-box select:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--pine);
       background: #FFFFFF;
     }
 
     /* Listings Grid */
     .listings-section {
       max-width: 1200px;
-      margin: 0 auto 54px;
+      margin: 0 auto 52px;
       padding: 0 20px;
     }
 
@@ -381,16 +375,16 @@
     }
 
     .section-header h2 {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      color: var(--pine);
     }
 
     .count-tag {
-      font-size: 0.86rem;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      color: var(--pine);
+      background: var(--pine-soft);
+      border: 1px solid #C5DDD0;
       padding: 6px 14px;
       border-radius: 999px;
       font-weight: 700;
@@ -414,13 +408,13 @@
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-lg);
     }
 
     .media-box {
       position: relative;
-      background: #0F172A;
+      background: #133124;
       height: 230px;
       overflow: hidden;
     }
@@ -443,9 +437,9 @@
     }
 
     .media-tab {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(19, 49, 36, 0.88);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 11px;
       border-radius: 8px;
       font-size: 0.76rem;
@@ -454,8 +448,8 @@
     }
 
     .media-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--amber);
+      border-color: var(--amber);
     }
 
     .status-badge {
@@ -467,16 +461,15 @@
       font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .status-available {
-      background: var(--emerald);
+      background: var(--pine);
       color: #FFFFFF;
     }
 
     .status-booked {
-      background: #DC2626;
+      background: #B91C1C;
       color: #FFFFFF;
     }
 
@@ -496,22 +489,22 @@
     }
 
     .card-title {
-      font-size: 1.14rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--text-main);
     }
 
     .rent-price {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--amber-dark);
       white-space: nowrap;
     }
 
     .rent-price span {
       font-size: 0.78rem;
       font-weight: 500;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .meta-row {
@@ -527,16 +520,16 @@
       padding: 4px 10px;
       border-radius: 8px;
       font-weight: 600;
-      color: var(--navy-soft);
+      color: var(--text-sub);
     }
 
     .rules-box {
       background: var(--surface-alt);
-      border-left: 3px solid var(--primary);
+      border-left: 3px solid var(--amber);
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 0.83rem;
-      color: var(--navy-soft);
+      color: var(--text-sub);
     }
 
     .card-actions {
@@ -547,10 +540,10 @@
       gap: 8px;
     }
 
-    /* Dedicated Trust & Guarantee Section */
+    /* Trust Section */
     .trust-section {
       max-width: 1200px;
-      margin: 0 auto 54px;
+      margin: 0 auto 52px;
       padding: 0 20px;
     }
 
@@ -570,26 +563,26 @@
 
     .trust-eyebrow {
       display: inline-block;
-      background: var(--emerald-soft);
-      color: var(--emerald);
+      background: var(--amber-soft);
+      color: var(--amber-dark);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .trust-header h2 {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
+      color: var(--pine);
       margin-bottom: 8px;
     }
 
     .trust-header p {
-      color: var(--muted);
-      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
     .trust-cards {
@@ -609,13 +602,13 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--pine-soft);
+      color: var(--pine);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.95rem;
       margin-bottom: 12px;
     }
 
@@ -623,37 +616,37 @@
       font-size: 1.02rem;
       font-weight: 700;
       margin-bottom: 6px;
-      color: var(--navy);
+      color: var(--text-main);
     }
 
     .t-card p {
       font-size: 0.86rem;
-      color: var(--navy-soft);
-      line-height: 1.55;
+      color: var(--text-sub);
     }
 
     /* Local SEO Info Section */
     .seo-guide {
       max-width: 1200px;
-      margin: 0 auto 54px;
+      margin: 0 auto 52px;
       padding: 0 20px;
     }
 
     .seo-panel {
-      background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
-      border: 1px solid #DBEAFE;
+      background: var(--pine-soft);
+      border: 1px solid #C5DDD0;
       border-radius: 20px;
       padding: 28px;
     }
 
     .seo-panel h2 {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 800;
+      color: var(--pine);
       margin-bottom: 10px;
     }
 
     .seo-panel p {
-      color: var(--navy-soft);
+      color: var(--text-sub);
       font-size: 0.94rem;
       margin-bottom: 16px;
     }
@@ -666,19 +659,19 @@
 
     .area-tags span {
       background: #FFFFFF;
-      border: 1px solid #BFDBFE;
-      color: var(--primary);
+      border: 1px solid #B7D4C5;
+      color: var(--pine);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
     }
 
-    /* Modal & Floating Help Button */
+    /* Modals & Floating Help */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(19, 49, 36, 0.58);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -700,7 +693,7 @@
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
     }
 
     .modal-header {
@@ -711,8 +704,9 @@
     }
 
     .modal-header h3 {
-      font-size: 1.28rem;
+      font-size: 1.26rem;
       font-weight: 800;
+      color: var(--pine);
     }
 
     .close-btn {
@@ -734,7 +728,7 @@
       font-size: 0.84rem;
       font-weight: 600;
       margin-bottom: 5px;
-      color: var(--navy);
+      color: var(--text-main);
     }
 
     .form-group input,
@@ -747,6 +741,46 @@
       font-size: 0.92rem;
       background: var(--surface-alt);
       font-family: inherit;
+    }
+
+    .terms-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .terms-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 8px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .terms-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+    }
+
+    .inline-error {
+      color: #B91C1C;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
     }
 
     .tab-switch {
@@ -766,19 +800,19 @@
       font-weight: 700;
       cursor: pointer;
       background: transparent;
-      color: var(--navy-soft);
+      color: var(--text-sub);
     }
 
     .tab-switch button.active {
       background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      color: var(--pine);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
     .notice-box {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #BFDBFE;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid #C5DDD0;
       padding: 10px 13px;
       border-radius: 11px;
       font-size: 0.84rem;
@@ -793,12 +827,12 @@
       padding: 12px;
       margin-bottom: 10px;
       font-size: 0.85rem;
-      color: var(--navy-soft);
+      color: var(--text-sub);
     }
 
     .help-faq-item strong {
       display: block;
-      color: var(--navy);
+      color: var(--text-main);
       margin-bottom: 3px;
     }
 
@@ -807,19 +841,19 @@
       right: 20px;
       bottom: 20px;
       z-index: 150;
-      background: var(--navy);
+      background: var(--amber);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: none;
       border-radius: 999px;
       padding: 13px 20px;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+      box-shadow: 0 12px 26px rgba(180, 83, 9, 0.32);
       cursor: pointer;
     }
 
     .floating-help-btn:hover {
-      background: var(--primary);
+      background: var(--amber-dark);
     }
 
     .empty-state {
@@ -828,12 +862,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     footer {
-      background: var(--navy);
-      color: #CBD5E1;
+      background: var(--pine-dark);
+      color: #E6EFEA;
       padding: 32px 20px;
       font-size: 0.86rem;
     }
@@ -849,7 +883,7 @@
     }
 
     .footer-inner a {
-      color: #60A5FA;
+      color: #FCD34D;
       text-decoration: underline;
     }
 
@@ -880,7 +914,7 @@
         <button type="button" class="btn btn-outline" onclick="openHelpModal()">Help &amp; Support</button>
         <div id="userPill" class="user-pill">
           <span id="userPillName">User</span>
-          <button type="button" onclick="logoutUser()" style="background:none;border:none;color:#DC2626;font-weight:700;cursor:pointer;">Logout</button>
+          <button type="button" onclick="logoutUser()" style="background:none;border:none;color:#B91C1C;font-weight:700;cursor:pointer;">Logout</button>
         </div>
         <button type="button" id="authBtn" class="btn btn-outline" onclick="openAuthModal()">Tenant / Owner Login</button>
         <a href="/post-property.html" class="btn btn-primary">+ Post Property (Owners)</a>
@@ -898,8 +932,8 @@
           Stop wasting time visiting unverified properties. Inspect real exterior photos, interior walkthrough videos, monthly rent, and exact Google Maps locations across Tekkali before booking a visit.
         </p>
         <div class="hero-cta-row">
-          <a href="#listingsAnchor" class="btn btn-primary">Browse Available Rooms</a>
-          <a href="/post-property.html" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);">List Your House (Owners)</a>
+          <a href="#listingsAnchor" class="btn btn-amber">Browse Available Rooms</a>
+          <a href="/post-property.html" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">List Your House (Owners)</a>
         </div>
       </div>
 
@@ -1042,8 +1076,8 @@
       </div>
 
       <div class="help-faq-item">
-        <strong>How does ₹150 Guided Visit work?</strong>
-        Select any available room/house, choose "Physical House Visit (₹150)", pay via Razorpay or submit UTR, and inspect the property with exact map location.
+        <strong>How does Guided Visit work?</strong>
+        Select any available room/house, choose "Physical House Visit", pay via Razorpay or submit UTR, and inspect the property with exact map location.
       </div>
 
       <div class="help-faq-item">
@@ -1057,7 +1091,7 @@
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
-        <a href="tel:9493583804" class="btn btn-emerald">Call 9493583804</a>
+        <a href="tel:9493583804" class="btn btn-primary">Call 9493583804</a>
         <a href="https://wa.me/919493583804?text=Hello%20Tekkali%20House%20Rentals%2C%20I%20need%20help%20with%20a%20rental%20room." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Help</a>
       </div>
 
@@ -1070,7 +1104,7 @@
           <label>What help do you need?</label>
           <textarea id="helpMessage" rows="2" required placeholder="e.g. Looking for 1BHK near Old Bus Stand or need owner listing help..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Send Help Request</button>
+        <button type="submit" class="btn btn-amber" style="width:100%;">Send Help Request</button>
       </form>
     </div>
   </div>
@@ -1087,6 +1121,8 @@
         <button type="button" id="loginTabBtn" class="active" onclick="switchAuthMode('login')">Login</button>
         <button type="button" id="registerTabBtn" onclick="switchAuthMode('register')">New Register</button>
       </div>
+
+      <div id="authErrorBox" class="inline-error"></div>
 
       <form id="authForm" onsubmit="submitAuth(event)">
         <div id="registerFields" style="display:none;">
@@ -1111,6 +1147,16 @@
         <div class="form-group">
           <label>Password</label>
           <input type="password" id="authPassword" required placeholder="Enter password" />
+        </div>
+
+        <div id="termsConsentBlock" class="terms-box" style="display:none;">
+          <div>
+            I agree to provide genuine details, take prior owner intimation before advance lock, and follow platform terms &amp; Indian jurisdiction rules.
+          </div>
+          <label class="terms-check-row" for="acceptTermsCheckbox">
+            <input type="checkbox" id="acceptTermsCheckbox" />
+            <span>I accept the Legal Terms &amp; Conditions</span>
+          </label>
         </div>
 
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;" id="authSubmitBtn">Login Now</button>
@@ -1151,12 +1197,12 @@
         <input type="date" id="bookDate" required />
       </div>
 
-      <div id="payableBox" class="rules-box" style="margin-bottom:12px;font-weight:700;color:var(--navy);">
+      <div id="payableBox" class="rules-box" style="margin-bottom:12px;font-weight:700;color:var(--text-main);">
         Payable Amount: ₹150
       </div>
 
       <div style="display:grid;gap:8px;">
-        <button type="button" class="btn btn-emerald" onclick="startRazorpayCheckout()">Pay Online via Razorpay</button>
+        <button type="button" class="btn btn-primary" onclick="startRazorpayCheckout()">Pay Online via Razorpay</button>
         <a href="https://razorpay.me/@tekkalidigitalandwebsolutions" target="_blank" rel="noopener" class="btn btn-outline">
           Pay via Razorpay.me Link &amp; Submit UTR
         </a>
@@ -1167,7 +1213,7 @@
           <label>Already Paid via Razorpay.me? Enter 12-Digit UTR / Reference ID</label>
           <input type="text" id="manualUtr" placeholder="Enter UPI UTR / Transaction ID" />
         </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitManualBooking()">Confirm Booking with UTR</button>
+        <button type="button" class="btn btn-amber" style="width:100%;" onclick="submitManualBooking()">Confirm Booking with UTR</button>
       </div>
     </div>
   </div>
@@ -1188,6 +1234,18 @@
     let allHouses = [];
     let selectedHouse = null;
     let authMode = 'login';
+
+    function setAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      if (!box) return;
+      if (msg) {
+        box.textContent = msg;
+        box.style.display = 'block';
+      } else {
+        box.textContent = '';
+        box.style.display = 'none';
+      }
+    }
 
     function openHelpModal() {
       const user = getSavedUser();
@@ -1247,33 +1305,49 @@
     }
 
     function openAuthModal() {
+      setAuthError('');
       document.getElementById('authModal').classList.add('open');
     }
 
     function closeAuthModal() {
+      setAuthError('');
       document.getElementById('authModal').classList.remove('open');
     }
 
     function switchAuthMode(mode) {
       authMode = mode;
-      document.getElementById('loginTabBtn').classList.toggle('active', mode === 'login');
-      document.getElementById('registerTabBtn').classList.toggle('active', mode === 'register');
-      document.getElementById('registerFields').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Login Now' : 'Create Account';
+      setAuthError('');
+      const isRegister = mode === 'register';
+      document.getElementById('loginTabBtn').classList.toggle('active', !isRegister);
+      document.getElementById('registerTabBtn').classList.toggle('active', isRegister);
+      document.getElementById('registerFields').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('termsConsentBlock').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = isRegister ? 'Create Account' : 'Login Now';
     }
 
     async function submitAuth(e) {
       e.preventDefault();
+      setAuthError('');
+
       const phone = document.getElementById('authPhone').value.trim();
       const password = document.getElementById('authPassword').value.trim();
       const name = document.getElementById('authName').value.trim();
       const role = document.getElementById('authRole').value;
+      const acceptedTerms = document.getElementById('acceptTermsCheckbox').checked;
+
+      if (authMode === 'register' && !acceptedTerms) {
+        setAuthError('Please tick "I accept the Legal Terms & Conditions" above before creating an account.');
+        document.getElementById('acceptTermsCheckbox').focus();
+        return;
+      }
 
       const candidateUrls = authMode === 'login'
         ? ['/api/users/login', '/api/auth/login', '/api/login']
         : ['/api/users/register', '/api/auth/register', '/api/register'];
 
-      const payload = authMode === 'login' ? { phone, password } : { name, phone, password, role };
+      const payload = authMode === 'login'
+        ? { phone, password }
+        : { name, phone, password, role, acceptedTerms: true, termsAccepted: true };
 
       try {
         let res = null;
@@ -1290,13 +1364,13 @@
         }
 
         if (!res) {
-          alert('Auth route not found on server. Please check routes/api.js');
+          setAuthError('Auth route not found on server. Please check routes/api.js.');
           return;
         }
 
         const data = await res.json();
         if (!res.ok) {
-          alert(data.message || data.error || 'Authentication failed');
+          setAuthError(data.message || data.error || 'Authentication failed.');
           return;
         }
 
@@ -1306,7 +1380,7 @@
         updateAuthUI();
         closeAuthModal();
       } catch (err) {
-        alert('Server connection error. Please try again.');
+        setAuthError('Server connection error. Please try again.');
       }
     }
 
