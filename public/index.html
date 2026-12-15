@@ -5,46 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tekkali House Rentals | Nearby Rental Rooms &amp; Houses for Rent in Tekkali</title>
   <meta name="description" content="Find verified nearby rental rooms, bachelor rooms, 1BHK, and 2BHK family houses for rent in Tekkali, Tollusurupalli, Old Bus Stand, and Railway Station Road with photo &amp; video preview." />
-  <meta name="keywords" content="nearby rental rooms Tekkali, rental rooms near me Tekkali, rooms for rent in Tekkali, house for rent in Tekkali, 1BHK 2BHK rent Tekkali, Tollusurupalli rental rooms, Tekkali Digital Web Solutions Hub" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rentals.tekkalidigitalhub.in/" />
-
-  <!-- Open Graph / Social Share Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Tekkali House Rentals | Verified Nearby Rental Rooms &amp; Houses" />
-  <meta property="og:description" content="Browse verified rental rooms, 1BHK &amp; 2BHK houses in Tekkali with exterior photos, interior videos, and exact Google Maps locations." />
-  <meta property="og:url" content="https://rentals.tekkalidigitalhub.in/" />
-  <meta property="og:site_name" content="Tekkali House Rentals" />
-
-  <!-- Local SEO Schema (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "name": "Tekkali House Rentals",
-    "url": "https://rentals.tekkalidigitalhub.in/",
-    "areaServed": [
-      "Tekkali",
-      "Tollusurupalli",
-      "Old Bus Stand Tekkali",
-      "Railway Station Road Tekkali",
-      "Kotabommali",
-      "Srikakulam"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Tekkali",
-      "addressRegion": "Andhra Pradesh",
-      "postalCode": "532201",
-      "addressCountry": "IN"
-    },
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": "Tekkali Digital & Web Solutions Hub",
-      "url": "https://tekkalidigitalhub.in"
-    }
-  }
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,25 +29,15 @@
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--ivory);
       color: var(--charcoal);
       line-height: 1.6;
     }
+    a { color: inherit; text-decoration: none; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Header */
     header {
       background: rgba(250, 248, 245, 0.96);
       backdrop-filter: blur(10px);
@@ -94,7 +46,6 @@
       top: 0;
       z-index: 100;
     }
-
     .nav-container {
       max-width: 1180px;
       margin: 0 auto;
@@ -105,36 +56,17 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .brand { display: flex; flex-direction: column; }
     .brand-title {
       font-family: 'Playfair Display', serif;
       font-size: 1.45rem;
       font-weight: 700;
       color: var(--charcoal);
-      letter-spacing: -0.3px;
     }
+    .brand-title span { color: var(--terracotta); }
+    .brand-sub { font-size: 0.75rem; color: var(--charcoal-soft); }
 
-    .brand-title span {
-      color: var(--terracotta);
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--charcoal-soft);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -148,34 +80,11 @@
       border: 1px solid transparent;
       transition: all 0.2s ease;
     }
-
-    .btn-primary {
-      background: var(--terracotta);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--terracotta-dark);
-    }
-
-    .btn-emerald {
-      background: var(--emerald);
-      color: #FFFFFF;
-    }
-
-    .btn-emerald:hover {
-      opacity: 0.92;
-    }
-
-    .btn-outline {
-      background: var(--ivory-card);
-      border-color: var(--border);
-      color: var(--charcoal);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--charcoal);
-    }
+    .btn-primary { background: var(--terracotta); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--terracotta-dark); }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-outline { background: var(--ivory-card); border-color: var(--border); color: var(--charcoal); }
+    .btn-outline:hover { border-color: var(--charcoal); }
 
     .user-pill {
       background: var(--emerald-bg);
@@ -189,21 +98,14 @@
       gap: 8px;
     }
 
-    /* Hero Section */
-    .hero {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 42px 20px 28px;
-    }
-
+    .hero { max-width: 1180px; margin: 0 auto; padding: 36px 20px 24px; }
     .hero-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE8 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 36px 28px;
+      padding: 32px 26px;
       box-shadow: var(--shadow);
     }
-
     .hero-badge {
       display: inline-block;
       background: var(--emerald-bg);
@@ -212,67 +114,28 @@
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3.6vw, 2.65rem);
-      line-height: 1.2;
-      color: var(--charcoal);
       margin-bottom: 12px;
     }
-
-    .hero p {
-      color: var(--charcoal-soft);
-      max-width: 720px;
-      font-size: 1rem;
-      margin-bottom: 22px;
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
     }
+    .hero p { color: var(--charcoal-soft); max-width: 740px; margin-bottom: 18px; }
 
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .trust-item {
-      background: var(--ivory-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.86rem;
-      color: var(--charcoal-soft);
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--charcoal);
-      font-size: 0.92rem;
-      margin-bottom: 2px;
-    }
-
-    /* Filter Bar */
-    .filters-wrap {
-      max-width: 1180px;
-      margin: 0 auto 24px;
-      padding: 0 20px;
-    }
-
+    .filters-wrap { max-width: 1180px; margin: 0 auto 24px; padding: 0 20px; }
     .filters-box {
       background: var(--ivory-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1fr auto;
+      grid-template-columns: 2fr 1.2fr 1.2fr auto;
       gap: 12px;
       box-shadow: var(--shadow);
     }
-
-    .filters-box input,
-    .filters-box select {
+    .filters-box input, .filters-box select {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid var(--border);
@@ -282,13 +145,7 @@
       color: var(--charcoal);
     }
 
-    /* Listings Grid */
-    .listings-section {
-      max-width: 1180px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
-    }
-
+    .listings-section { max-width: 1180px; margin: 0 auto 48px; padding: 0 20px; }
     .section-header {
       display: flex;
       align-items: center;
@@ -297,12 +154,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
-    }
-
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
     .count-tag {
       font-size: 0.88rem;
       color: var(--charcoal-soft);
@@ -314,10 +166,9 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 22px;
     }
-
     .card {
       background: var(--ivory-card);
       border: 1px solid var(--border);
@@ -326,52 +177,21 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease;
     }
-
-    .card:hover {
-      transform: translateY(-3px);
-    }
-
-    .media-box {
-      position: relative;
-      background: #17191A;
-      height: 225px;
-      overflow: hidden;
-    }
-
-    .media-box img,
-    .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .media-tabs {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      display: flex;
-      gap: 6px;
-      z-index: 5;
-    }
-
+    .media-box { position: relative; background: #17191A; height: 220px; overflow: hidden; }
+    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-tabs { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 6px; z-index: 5; }
     .media-tab {
-      background: rgba(30, 32, 34, 0.84);
+      background: rgba(30, 32, 34, 0.85);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
-
-    .media-tab.active {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-    }
+    .media-tab.active { background: var(--terracotta); border-color: var(--terracotta); }
 
     .status-badge {
       position: absolute;
@@ -382,69 +202,18 @@
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
+    .status-available { background: var(--emerald); color: #FFFFFF; }
+    .status-booked { background: #8B2635; color: #FFFFFF; }
 
-    .status-available {
-      background: var(--emerald);
-      color: #FFFFFF;
-    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title { font-size: 1.1rem; font-weight: 700; }
+    .rent-price { font-size: 1.12rem; font-weight: 700; color: var(--terracotta); white-space: nowrap; }
+    .rent-price span { font-size: 0.78rem; font-weight: 500; color: var(--charcoal-soft); }
 
-    .status-booked {
-      background: #8B2635;
-      color: #FFFFFF;
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--charcoal);
-    }
-
-    .rent-price {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--terracotta);
-      white-space: nowrap;
-    }
-
-    .rent-price span {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--charcoal-soft);
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--charcoal-soft);
-    }
-
-    .chip {
-      background: var(--sand);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 500;
-      color: var(--charcoal);
-    }
-
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; }
+    .chip { background: var(--sand); padding: 4px 10px; border-radius: 8px; font-weight: 500; }
     .rules-box {
       background: var(--ivory);
       border: 1px dashed var(--border);
@@ -453,60 +222,8 @@
       font-size: 0.82rem;
       color: var(--charcoal-soft);
     }
+    .card-actions { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .card-actions {
-      margin-top: auto;
-      padding-top: 8px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .card-actions .btn-full {
-      grid-column: 1 / -1;
-    }
-
-    /* Local SEO Info Section */
-    .seo-guide {
-      max-width: 1180px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
-    }
-
-    .seo-panel {
-      background: var(--ivory-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-    }
-
-    .seo-panel h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-    }
-
-    .seo-panel p {
-      color: var(--charcoal-soft);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    .area-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .area-tags span {
-      background: var(--sand);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -517,11 +234,7 @@
       padding: 16px;
       z-index: 200;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--ivory-card);
       border: 1px solid var(--border);
@@ -531,21 +244,9 @@
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-header h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-    }
-
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
     .close-btn {
       background: var(--sand);
       border: none;
@@ -555,20 +256,9 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group select {
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -576,7 +266,6 @@
       font-size: 0.92rem;
       background: var(--ivory);
     }
-
     .tab-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -586,7 +275,6 @@
       padding: 4px;
       border-radius: 10px;
     }
-
     .tab-switch button {
       border: none;
       padding: 8px;
@@ -595,13 +283,7 @@
       cursor: pointer;
       background: transparent;
     }
-
-    .tab-switch button.active {
-      background: var(--ivory-card);
-      color: var(--terracotta);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
+    .tab-switch button.active { background: var(--ivory-card); color: var(--terracotta); }
     .notice-box {
       background: var(--emerald-bg);
       color: var(--emerald);
@@ -610,23 +292,17 @@
       font-size: 0.84rem;
       margin-bottom: 12px;
     }
-
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
+      padding: 44px 20px;
       background: var(--ivory-card);
       border: 1px solid var(--border);
       border-radius: 16px;
       color: var(--charcoal-soft);
+      grid-column: 1 / -1;
     }
 
-    footer {
-      background: var(--charcoal);
-      color: #E5E7EB;
-      padding: 28px 20px;
-      font-size: 0.86rem;
-    }
-
+    footer { background: var(--charcoal); color: #E5E7EB; padding: 24px 20px; font-size: 0.86rem; }
     .footer-inner {
       max-width: 1180px;
       margin: 0 auto;
@@ -636,29 +312,21 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
-    .footer-inner a {
-      color: #F3B39B;
-      text-decoration: underline;
-    }
+    .footer-inner a { color: #F3B39B; text-decoration: underline; }
 
     @media (max-width: 860px) {
-      .filters-box {
-        grid-template-columns: 1fr;
-      }
+      .filters-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
-      <a href="/index.html" class="brand">
+      <a href="/" class="brand">
         <span class="brand-title">Tekkali <span>House Rentals</span></span>
         <span class="brand-sub">Verified Rooms &amp; Family Homes in Tekkali, Srikakulam</span>
       </a>
-
       <div class="nav-actions">
         <div id="userPill" class="user-pill">
           <span id="userPillName">User</span>
@@ -670,99 +338,50 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-card">
       <span class="hero-badge">Verified Tekkali Rental Portal &bull; Photo &amp; Video Preview</span>
       <h1>Find Nearby Rental Rooms &amp; Houses for Rent in Tekkali</h1>
       <p>
-        Save travel time and avoid unverified brokers. Inspect real exterior photos, interior walkthrough videos, monthly rent, and exact Google Maps locations across Tekkali before booking a visit or locking your home.
+        Browse verified rental rooms, 1BHK, and 2BHK family houses across Tekkali, Old Bus Stand, Railway Station Road, and Tollusurupalli with exterior photos, interior videos, ₹250 guided site visits, and 10% deal lock.
       </p>
-
-      <div class="trust-strip">
-        <div class="trust-item">
-          <strong>1. Exterior Photo + Interior Video</strong>
-          Check room condition online before stepping out.
-        </div>
-        <div class="trust-item">
-          <strong>2. Verified Owner Listings</strong>
-          Every house is reviewed and approved by our Tekkali desk.
-        </div>
-        <div class="trust-item">
-          <strong>3. ₹250 Guided Visit or Deal Lock</strong>
-          Book a physical visit or lock with 10% platform fee &amp; advance.
-        </div>
-        <div class="trust-item">
-          <strong>4. Exact GPS &amp; Clear House Rules</strong>
-          Transparent family/bachelor rules with zero hidden surprises.
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Filters -->
-  <section class="filters-wrap" aria-label="Search Rental Rooms">
+  <section class="filters-wrap">
     <div class="filters-box">
-      <input type="text" id="searchInput" placeholder="Search area, landmark, 1BHK, 2BHK, bachelor room..." oninput="applyFilters()" />
+      <input type="text" id="searchInput" placeholder="Search area, landmark, room, house..." oninput="applyFilters()" />
       <select id="areaFilter" onchange="applyFilters()">
-        <option value="">All Tekkali Areas</option>
+        <option value="ALL">All Tekkali Areas</option>
+        <option value="Tekkali Main Road">Tekkali Main Road</option>
+        <option value="Indira Nagar">Indira Nagar</option>
         <option value="Old Bus Stand">Old Bus Stand</option>
         <option value="Railway Station Road">Railway Station Road</option>
-        <option value="Tollusurupalli">Tollusurupalli</option>
-        <option value="Main Road">Main Road / Market</option>
-        <option value="College Road">College Road / Indira Nagar</option>
-        <option value="Kotabommali">Kotabommali Road</option>
-      </select>
-      <select id="typeFilter" onchange="applyFilters()">
-        <option value="">All Property Types</option>
-        <option value="Single Room">Single / Bachelor Room</option>
-        <option value="1BHK">1BHK Portion</option>
-        <option value="2BHK">2BHK House</option>
-        <option value="3BHK">3BHK / Independent House</option>
-        <option value="Commercial">Shop / Office Space</option>
+        <option value="Tollusurupalli Junction">Tollusurupalli Junction</option>
       </select>
       <select id="statusFilter" onchange="applyFilters()">
-        <option value="all">All Status</option>
-        <option value="available" selected>Available Only</option>
-        <option value="booked">Booked / Occupied</option>
+        <option value="ALL">All Status</option>
+        <option value="AVAILABLE_NOW" selected>Available Now</option>
+        <option value="WITHIN_1_MONTH">Within 1 Month</option>
+        <option value="BOOKED">Booked / Rented</option>
       </select>
       <button type="button" class="btn btn-outline" onclick="resetFilters()">Reset</button>
     </div>
   </section>
 
-  <!-- Property Listings -->
   <main class="listings-section">
     <div class="section-header">
-      <h2>Available Rental Rooms &amp; Houses in Tekkali</h2>
+      <h2>Rental Properties in Tekkali</h2>
       <span id="listingCount" class="count-tag">Loading properties...</span>
     </div>
-
     <div id="housesGrid" class="grid"></div>
   </main>
 
-  <!-- Local SEO Info Section -->
-  <section class="seo-guide">
-    <div class="seo-panel">
-      <h2>Looking for Nearby Rental Rooms in Tekkali?</h2>
-      <p>
-        Whether you are a student, government employee, bank staff, or family searching for rooms for rent near Tekkali RTC Complex, Railway Station, Government Hospital, or Tollusurupalli, Tekkali House Rentals connects you directly with verified property owners.
-      </p>
-      <div class="area-tags">
-        <span>Nearby Rental Rooms in Tekkali</span>
-        <span>1BHK &amp; 2BHK Family Houses</span>
-        <span>Bachelor &amp; Student Rooms</span>
-        <span>Tollusurupalli Rental Homes</span>
-        <span>Tekkali Railway Station Road Rooms</span>
-        <span>Old Bus Stand Tekkali Rentals</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tenant / Owner Auth Modal -->
+  <!-- Auth Modal -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="authTitle">Tenant / Owner Account</h3>
+        <h3>Tenant / Owner Account</h3>
         <button type="button" class="close-btn" onclick="closeAuthModal()">&times;</button>
       </div>
 
@@ -780,8 +399,8 @@
           <div class="form-group">
             <label>Account Role</label>
             <select id="authRole">
-              <option value="tenant">Tenant (Looking for Room / House)</option>
-              <option value="owner">House Owner (Want to List Property)</option>
+              <option value="TENANT">Tenant (Looking for Room / House)</option>
+              <option value="OWNER">House Owner (Want to List Property)</option>
             </select>
           </div>
         </div>
@@ -792,8 +411,15 @@
         </div>
 
         <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="authPassword" required placeholder="Enter password" />
+          <label>Password (Min 4 characters)</label>
+          <input type="password" id="authPassword" required minlength="4" placeholder="Enter password" />
+        </div>
+
+        <div id="legalTermsWrap" class="form-group" style="display:none;">
+          <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;cursor:pointer;">
+            <input type="checkbox" id="authLegalTerms" style="width:auto;margin-top:4px;" />
+            <span>I accept the Legal Terms &amp; Conditions of Tekkali House Rentals.</span>
+          </label>
         </div>
 
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;" id="authSubmitBtn">Login Now</button>
@@ -801,7 +427,7 @@
     </div>
   </div>
 
-  <!-- Booking / Visit Modal -->
+  <!-- Booking / Visit / Advance Modal -->
   <div id="bookingModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -812,58 +438,66 @@
       <div id="bookingPropertySummary" class="notice-box"></div>
 
       <div class="form-group">
-        <label>Select Booking Option</label>
+        <label>Select Action</label>
         <select id="bookingType" onchange="updateBookingAmount()">
-          <option value="visit">Physical House Visit (₹250 Guided Visit Fee)</option>
-          <option value="advance">Lock House Deal (10% Platform Fee)</option>
+          <option value="visit">Physical House Visit (₹250 Fee)</option>
+          <option value="deal">Lock House Deal (10% Monthly Rent Fee)</option>
         </select>
       </div>
 
-      <div class="form-group">
-        <label>Tenant Full Name</label>
-        <input type="text" id="bookTenantName" required placeholder="Your full name" />
+      <div id="visitFields">
+        <div class="form-group">
+          <label>Tenant Full Name</label>
+          <input type="text" id="bookTenantName" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label>Tenant Mobile Number</label>
+          <input type="tel" id="bookTenantPhone" pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Visit Date</label>
+          <input type="date" id="bookDate" />
+        </div>
+      </div>
+
+      <div id="dealConfirmFields" class="form-group" style="display:none;">
+        <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;cursor:pointer;">
+          <input type="checkbox" id="ownerPriorIntimation" style="width:auto;margin-top:4px;" />
+          <span>I confirm prior intimation with the owner regarding this deal.</span>
+        </label>
       </div>
 
       <div class="form-group">
-        <label>Tenant WhatsApp / Mobile Number</label>
-        <input type="tel" id="bookTenantPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
-      </div>
-
-      <div class="form-group">
-        <label>Preferred Visit / Move-in Date</label>
-        <input type="date" id="bookDate" required />
+        <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;cursor:pointer;">
+          <input type="checkbox" id="bookLegalTerms" style="width:auto;margin-top:4px;" />
+          <span>I accept the Legal Terms &amp; Conditions.</span>
+        </label>
       </div>
 
       <div id="payableBox" class="rules-box" style="margin-bottom:12px;font-weight:600;color:var(--charcoal);">
         Payable Amount: ₹250
       </div>
 
-      <div style="display:grid;gap:8px;">
-        <button type="button" class="btn btn-emerald" onclick="startRazorpayCheckout()">Pay Online via Razorpay</button>
-        <a href="https://razorpay.me/@tekkalidigitalandwebsolutions" target="_blank" rel="noopener" class="btn btn-outline">
-          Pay via Razorpay.me Link &amp; Submit UTR
-        </a>
-      </div>
+      <button type="button" class="btn btn-emerald" style="width:100%;" onclick="startRazorpayCheckout()">Pay Online via Razorpay</button>
 
       <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
         <div class="form-group">
-          <label>Already Paid via Razorpay.me? Enter 12-Digit UTR / Reference ID</label>
-          <input type="text" id="manualUtr" placeholder="Enter UPI UTR / Transaction ID" />
+          <label>Direct Advance Amount (₹)</label>
+          <input type="number" id="directAdvanceAmount" min="1" placeholder="e.g. 10000" />
         </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitManualBooking()">Confirm Booking with UTR</button>
+        <div class="form-group">
+          <label>Direct Advance UTR / Transaction ID</label>
+          <input type="text" id="directAdvanceUtr" placeholder="Enter UTR number" />
+        </div>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="submitDirectAdvance()">Record Direct Advance &amp; UTR</button>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-inner">
-      <div>
-        <strong>Tekkali House Rentals</strong> &mdash; Tekkali, Srikakulam District, AP 532201
-      </div>
-      <div>
-        Operated by <a href="https://tekkalidigitalhub.in" target="_blank" rel="noopener">Tekkali Digital &amp; Web Solutions Hub</a>
-      </div>
+      <div><strong>Tekkali House Rentals</strong> &mdash; Tekkali, Srikakulam District, AP 532201</div>
+      <div>Operated by <a href="https://tekkalidigitalhub.in" target="_blank" rel="noopener">Tekkali Digital &amp; Web Solutions Hub</a></div>
     </div>
   </footer>
 
@@ -895,7 +529,7 @@
       const authBtn = document.getElementById('authBtn');
       if (user && user.name) {
         pill.style.display = 'inline-flex';
-        document.getElementById('userPillName').textContent = `${user.name} (${user.role || 'user'})`;
+        document.getElementById('userPillName').textContent = `${user.name} (${user.role || 'USER'})`;
         authBtn.style.display = 'none';
       } else {
         pill.style.display = 'none';
@@ -913,10 +547,12 @@
 
     function switchAuthMode(mode) {
       authMode = mode;
-      document.getElementById('loginTabBtn').classList.toggle('active', mode === 'login');
-      document.getElementById('registerTabBtn').classList.toggle('active', mode === 'register');
-      document.getElementById('registerFields').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Login Now' : 'Create Account';
+      const isReg = mode === 'register';
+      document.getElementById('loginTabBtn').classList.toggle('active', !isReg);
+      document.getElementById('registerTabBtn').classList.toggle('active', isReg);
+      document.getElementById('registerFields').style.display = isReg ? 'block' : 'none';
+      document.getElementById('legalTermsWrap').style.display = isReg ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Create Account' : 'Login Now';
     }
 
     async function submitAuth(e) {
@@ -924,15 +560,18 @@
       const phone = document.getElementById('authPhone').value.trim();
       const password = document.getElementById('authPassword').value.trim();
       const name = document.getElementById('authName').value.trim();
-      const role = document.getElementById('authRole').value;
+      const role = String(document.getElementById('authRole').value || '').trim().toUpperCase();
+      const legalTermsAccepted = document.getElementById('authLegalTerms').checked;
 
-      if (authMode === 'register' && !name) {
-        alert('Please enter your full name.');
-        return;
+      if (authMode === 'register') {
+        if (!name) return alert('Please enter your full name.');
+        if (!legalTermsAccepted) return alert('Please accept Legal Terms & Conditions before registering.');
       }
 
       const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
-      const payload = authMode === 'login' ? { phone, password } : { name, phone, password, role };
+      const payload = authMode === 'login'
+        ? { phone, password }
+        : { name, phone, password, role, legalTermsAccepted: true };
 
       try {
         const res = await fetch(endpoint, {
@@ -941,15 +580,14 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (!res.ok) {
-          alert(data.message || 'Authentication failed');
-          return;
+        if (!res.ok || !data.success) {
+          return alert(data.message || 'Authentication failed');
         }
         const userObj = data.user || { name: name || 'Member', phone, role };
-        localStorage.setItem('tekkali_rental_user', JSON.stringify(userObj));
-        if (data.token) localStorage.setItem('tekkali_rental_token', data.token);
+        localStorage.setItem('tekkali_rental_user', JSON.stringify({ ...userObj, role: userObj.role || role }));
         updateAuthUI();
         closeAuthModal();
+        alert(data.message || 'Success!');
       } catch (err) {
         alert('Server connection error. Please try again.');
       }
@@ -957,18 +595,22 @@
 
     function logoutUser() {
       localStorage.removeItem('tekkali_rental_user');
-      localStorage.removeItem('tekkali_rental_token');
       updateAuthUI();
     }
 
     async function loadHouses() {
       const grid = document.getElementById('housesGrid');
       const countEl = document.getElementById('listingCount');
+      const area = encodeURIComponent(document.getElementById('areaFilter').value);
+      const statusFilter = encodeURIComponent(document.getElementById('statusFilter').value);
+      const search = encodeURIComponent(document.getElementById('searchInput').value.trim());
+
       try {
-        const res = await fetch('/api/properties');
+        const res = await fetch(`/api/properties?area=${area}&statusFilter=${statusFilter}&search=${search}`);
         const data = await res.json();
-        allHouses = Array.isArray(data) ? data : (data.properties || []);
-        applyFilters();
+        allHouses = Array.isArray(data.properties) ? data.properties : [];
+        countEl.textContent = `${allHouses.length} ${allHouses.length === 1 ? 'Property' : 'Properties'} Found`;
+        renderHouses(allHouses);
       } catch (err) {
         countEl.textContent = '0 properties';
         grid.innerHTML = '<div class="empty-state">Unable to load listings right now. Please refresh in a moment.</div>';
@@ -976,32 +618,14 @@
     }
 
     function applyFilters() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const area = document.getElementById('areaFilter').value.toLowerCase();
-      const type = document.getElementById('typeFilter').value.toLowerCase();
-      const status = document.getElementById('statusFilter').value;
-
-      const filtered = allHouses.filter((item) => {
-        const isBooked = Boolean(item.isBooked || item.status === 'booked');
-        if (status === 'available' && isBooked) return false;
-        if (status === 'booked' && !isBooked) return false;
-
-        const textBlob = `${item.title || ''} ${item.area || ''} ${item.address || ''} ${item.propertyType || ''} ${item.rules || ''}`.toLowerCase();
-        if (q && !textBlob.includes(q)) return false;
-        if (area && !(item.area || '').toLowerCase().includes(area)) return false;
-        if (type && !(item.propertyType || '').toLowerCase().includes(type)) return false;
-        return true;
-      });
-
-      renderHouses(filtered);
+      loadHouses();
     }
 
     function resetFilters() {
       document.getElementById('searchInput').value = '';
-      document.getElementById('areaFilter').value = '';
-      document.getElementById('typeFilter').value = '';
-      document.getElementById('statusFilter').value = 'available';
-      applyFilters();
+      document.getElementById('areaFilter').value = 'ALL';
+      document.getElementById('statusFilter').value = 'AVAILABLE_NOW';
+      loadHouses();
     }
 
     function toggleMedia(id, mode) {
@@ -1027,29 +651,24 @@
 
     function renderHouses(list) {
       const grid = document.getElementById('housesGrid');
-      const countEl = document.getElementById('listingCount');
-      countEl.textContent = `${list.length} ${list.length === 1 ? 'Property' : 'Properties'} Found`;
-
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No matching rental rooms found in this filter. Try selecting "All Tekkali Areas" or "All Status".</div>';
+        grid.innerHTML = '<div class="empty-state">No matching rental properties found for this filter.</div>';
         return;
       }
 
       grid.innerHTML = list.map((h) => {
-        const rawId = h._id || h.id || '';
-        const id = escapeHtml(rawId);
-        const isBooked = Boolean(h.isBooked || h.status === 'booked');
-        const photoUrl = h.exteriorPhoto || (Array.isArray(h.photos) && h.photos[0]) || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80';
-        const videoUrl = h.interiorVideo || h.videoUrl || '';
-        const mapUrl = h.mapLink || (h.latitude && h.longitude ? `https://www.google.com/maps?q=${encodeURIComponent(h.latitude)},${encodeURIComponent(h.longitude)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Andhra Pradesh')}`);
+        const id = escapeHtml(h._id || '');
+        const isAvailable = h.status === 'AVAILABLE';
+        const photoUrl = (Array.isArray(h.photos) && h.photos[0]) || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80';
+        const videoUrl = h.videoUrl || '';
 
         return `
           <article class="card">
             <div class="media-box">
-              <img id="photo-${id}" src="${escapeHtml(photoUrl)}" alt="${escapeHtml(h.title || 'Rental Room in Tekkali')} - Exterior View" loading="lazy" />
+              <img id="photo-${id}" src="${escapeHtml(photoUrl)}" alt="${escapeHtml(h.title || 'Rental House in Tekkali')}" loading="lazy" />
               ${videoUrl ? `<video id="video-${id}" src="${escapeHtml(videoUrl)}" controls preload="metadata" style="display:none;"></video>` : ''}
-              <span class="status-badge ${isBooked ? 'status-booked' : 'status-available'}">
-                ${isBooked ? 'Booked' : 'Available'}
+              <span class="status-badge ${isAvailable ? 'status-available' : 'status-booked'}">
+                ${escapeHtml(h.status || 'AVAILABLE')}
               </span>
               ${videoUrl ? `
                 <div class="media-tabs">
@@ -1061,25 +680,23 @@
 
             <div class="card-body">
               <div class="card-top">
-                <h3 class="card-title">${escapeHtml(h.title || 'Rental Portion in Tekkali')}</h3>
-                <div class="rent-price">₹${Number(h.rent || 0).toLocaleString('en-IN')}<span>/mo</span></div>
+                <h3 class="card-title">${escapeHtml(h.title || 'Rental Home in Tekkali')}</h3>
+                <div class="rent-price">₹${Number(h.monthlyRent || 0).toLocaleString('en-IN')}<span>/mo</span></div>
               </div>
 
               <div class="meta-row">
                 <span class="chip">${escapeHtml(h.area || 'Tekkali')}</span>
-                <span class="chip">${escapeHtml(h.propertyType || '1BHK')}</span>
-                <span class="chip">${escapeHtml(h.tenantPreference || 'Family / Bachelors')}</span>
+                <span class="chip">${escapeHtml(h.availabilityWindow || 'IMMEDIATE')}</span>
               </div>
 
               <div class="rules-box">
-                <strong>House Rules &amp; Details:</strong> ${escapeHtml(h.rules || h.description || 'Clean water, power backup & peaceful residential locality in Tekkali.')}
+                <strong>Owner:</strong> ${escapeHtml(h.ownerName || 'Verified Owner')}
               </div>
 
               <div class="card-actions">
-                <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener" class="btn btn-outline">View Exact Map</a>
-                ${isBooked
-                  ? `<button type="button" class="btn btn-outline" disabled style="opacity:0.6;cursor:not-allowed;">Currently Booked</button>`
-                  : `<button type="button" class="btn btn-primary" onclick="openBookingModal('${id}')">Book Visit / Lock</button>`
+                ${isAvailable
+                  ? `<button type="button" class="btn btn-primary" style="grid-column:1/-1;" onclick="openBookingModal('${id}')">Book Visit / Lock Deal</button>`
+                  : `<button type="button" class="btn btn-outline" style="grid-column:1/-1;opacity:0.65;cursor:not-allowed;" disabled>Currently Booked / Unavailable</button>`
                 }
               </div>
             </div>
@@ -1089,19 +706,22 @@
     }
 
     function openBookingModal(id) {
-      selectedHouse = allHouses.find((item) => String(item._id || item.id) === String(id));
+      selectedHouse = allHouses.find((item) => String(item._id) === String(id));
       if (!selectedHouse) return;
 
       const user = getSavedUser();
       document.getElementById('bookTenantName').value = user?.name || '';
       document.getElementById('bookTenantPhone').value = user?.phone || '';
       document.getElementById('bookDate').value = '';
-      document.getElementById('manualUtr').value = '';
+      document.getElementById('bookLegalTerms').checked = false;
+      document.getElementById('ownerPriorIntimation').checked = false;
+      document.getElementById('directAdvanceAmount').value = '';
+      document.getElementById('directAdvanceUtr').value = '';
       document.getElementById('bookingType').value = 'visit';
 
       document.getElementById('bookingModalTitle').textContent = selectedHouse.title || 'Book Property';
       document.getElementById('bookingPropertySummary').textContent =
-        `Area: ${selectedHouse.area || 'Tekkali'} | Monthly Rent: ₹${Number(selectedHouse.rent || 0).toLocaleString('en-IN')}`;
+        `Area: ${selectedHouse.area || 'Tekkali'} | Monthly Rent: ₹${Number(selectedHouse.monthlyRent || 0).toLocaleString('en-IN')}`;
       updateBookingAmount();
       document.getElementById('bookingModal').classList.add('open');
     }
@@ -1110,109 +730,148 @@
       document.getElementById('bookingModal').classList.remove('open');
     }
 
-    function calculatePayable() {
-      if (!selectedHouse) return 250;
-      const type = document.getElementById('bookingType').value;
-      if (type === 'visit') return 250;
-      const rent = Number(selectedHouse.rent || 0);
-      return Math.round(rent * 0.10);
-    }
-
     function updateBookingAmount() {
-      const amount = calculatePayable();
       const type = document.getElementById('bookingType').value;
-      const label = type === 'visit'
-        ? `Payable Amount: ₹250 (Guided Visit Fee)`
-        : `Payable Amount: ₹${amount.toLocaleString('en-IN')} (10% Deal Lock Fee)`;
-      document.getElementById('payableBox').textContent = label;
+      const isVisit = type === 'visit';
+      document.getElementById('visitFields').style.display = isVisit ? 'block' : 'none';
+      document.getElementById('dealConfirmFields').style.display = isVisit ? 'none' : 'block';
+
+      const fee = isVisit ? 250 : Math.round(Number(selectedHouse?.monthlyRent || 0) * 0.10);
+      document.getElementById('payableBox').textContent = isVisit
+        ? 'Payable Amount: ₹250 (Guided Visit Fee)'
+        : `Payable Amount: ₹${fee.toLocaleString('en-IN')} (10% Deal Lock Fee)`;
     }
 
     async function startRazorpayCheckout() {
       if (!selectedHouse) return;
-      const tenantName = document.getElementById('bookTenantName').value.trim();
-      const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
-      const visitDate = document.getElementById('bookDate').value;
-      const bookingType = document.getElementById('bookingType').value;
-      const amount = calculatePayable();
+      const type = document.getElementById('bookingType').value;
+      const legalTermsAccepted = document.getElementById('bookLegalTerms').checked;
+      const user = getSavedUser();
 
-      if (!tenantName || !tenantPhone || !visitDate) {
-        alert('Please enter your name, mobile number, and preferred date first.');
-        return;
+      if (!legalTermsAccepted) {
+        return alert('Please accept the Legal Terms & Conditions first.');
       }
 
-      const orderEndpoint = bookingType === 'visit' ? '/api/visits/order' : '/api/deals/order';
-      const verifyEndpoint = bookingType === 'visit' ? '/api/visits/verify' : '/api/deals/verify';
+      if (type === 'visit') {
+        const tenantName = document.getElementById('bookTenantName').value.trim();
+        const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
+        const visitDate = document.getElementById('bookDate').value;
 
-      try {
-        const orderRes = await fetch(orderEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            propertyId: selectedHouse._id || selectedHouse.id,
-            amount,
-            bookingType,
-            tenantName,
-            tenantPhone,
-            visitDate
-          })
-        });
-        const orderData = await orderRes.json();
-        if (!orderRes.ok || !orderData.orderId) {
-          alert(orderData.message || 'Online checkout unavailable right now. You can pay via Razorpay.me link below and submit UTR.');
-          return;
+        if (!tenantName || !tenantPhone || !visitDate) {
+          return alert('Please enter tenant name, 10-digit phone, and visit date.');
         }
 
-        const rzp = new Razorpay({
-          key: orderData.keyId,
-          amount: orderData.amount,
-          currency: 'INR',
-          name: 'Tekkali House Rentals',
-          description: bookingType === 'visit' ? 'Guided House Visit Fee' : 'House Deal Lock Fee',
-          order_id: orderData.orderId,
-          prefill: { name: tenantName, contact: tenantPhone },
-          handler: async function (response) {
-            const verifyRes = await fetch(verifyEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                propertyId: selectedHouse._id || selectedHouse.id,
-                bookingType,
-                tenantName,
-                tenantPhone,
-                visitDate,
-                amount,
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
-              })
-            });
-            if (verifyRes.ok) {
-              alert('Payment verified! Your booking receipt is recorded.');
+        try {
+          const orderRes = await fetch('/api/visits/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              propertyId: selectedHouse._id,
+              tenantName,
+              tenantPhone,
+              visitDate,
+              legalTermsAccepted: true
+            })
+          });
+          const orderData = await orderRes.json();
+          if (!orderRes.ok || !orderData.success) {
+            return alert(orderData.message || 'Could not create visit order.');
+          }
+
+          const rzp = new Razorpay({
+            key: orderData.keyId,
+            amount: orderData.amount * 100,
+            currency: 'INR',
+            name: 'Tekkali House Rentals',
+            description: '₹250 Guided Site Visit Fee',
+            order_id: orderData.orderId,
+            prefill: { name: tenantName, contact: tenantPhone },
+            handler: async function (response) {
+              const verifyRes = await fetch('/api/visits/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  bookingId: orderData.bookingId,
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                })
+              });
+              const verifyData = await verifyRes.json();
+              alert(verifyData.message || 'Visit booking verified!');
               closeBookingModal();
               loadHouses();
-            } else {
-              alert('Payment received, please contact support to confirm receipt.');
             }
+          });
+          rzp.open();
+        } catch (err) {
+          alert('Server connection error while creating visit order.');
+        }
+      } else {
+        const ownerPriorIntimationConfirmed = document.getElementById('ownerPriorIntimation').checked;
+        if (!ownerPriorIntimationConfirmed) {
+          return alert('Please confirm prior intimation from the owner.');
+        }
+
+        const tenantName = document.getElementById('bookTenantName').value.trim() || user?.name || '';
+        const tenantPhone = document.getElementById('bookTenantPhone').value.trim() || user?.phone || '';
+
+        try {
+          const orderRes = await fetch('/api/deals/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              propertyId: selectedHouse._id,
+              ownerPriorIntimationConfirmed: true,
+              legalTermsAccepted: true
+            })
+          });
+          const orderData = await orderRes.json();
+          if (!orderRes.ok || !orderData.success) {
+            return alert(orderData.message || 'Could not create deal lock order.');
           }
-        });
-        rzp.open();
-      } catch (err) {
-        alert('Unable to start Razorpay checkout. Use the Razorpay.me link below and enter your UTR.');
+
+          const rzp = new Razorpay({
+            key: orderData.keyId,
+            amount: orderData.dealFee * 100,
+            currency: 'INR',
+            name: 'Tekkali House Rentals',
+            description: '10% Deal Lock Fee',
+            order_id: orderData.orderId,
+            prefill: { name: tenantName, contact: tenantPhone },
+            handler: async function (response) {
+              const verifyRes = await fetch('/api/deals/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  propertyId: selectedHouse._id,
+                  tenantName,
+                  tenantPhone,
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                })
+              });
+              const verifyData = await verifyRes.json();
+              alert(verifyData.message || 'Deal locked!');
+              closeBookingModal();
+              loadHouses();
+            }
+          });
+          rzp.open();
+        } catch (err) {
+          alert('Server connection error while creating deal lock order.');
+        }
       }
     }
 
-    async function submitManualBooking() {
+    async function submitDirectAdvance() {
       if (!selectedHouse) return;
-      const tenantName = document.getElementById('bookTenantName').value.trim();
-      const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
-      const visitDate = document.getElementById('bookDate').value;
-      const bookingType = document.getElementById('bookingType').value;
-      const utr = document.getElementById('manualUtr').value.trim();
-      const amount = calculatePayable();
+      const advanceAmount = Number(document.getElementById('directAdvanceAmount').value);
+      const utrNumber = document.getElementById('directAdvanceUtr').value.trim();
 
-      if (!tenantName || !tenantPhone || !visitDate || !utr) {
-        alert('Please fill Name, Mobile, Date, and UTR number.');
-        return;
+      if (!advanceAmount || advanceAmount <= 0 || !utrNumber) {
+        return alert('Please enter valid advance amount and UTR number.');
       }
 
       try {
@@ -1220,25 +879,20 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            propertyId: selectedHouse._id || selectedHouse.id,
-            bookingType,
-            tenantName,
-            tenantPhone,
-            visitDate,
-            amount,
-            utr
+            propertyId: selectedHouse._id,
+            advanceAmount,
+            utrNumber
           })
         });
         const data = await res.json();
-        if (!res.ok) {
-          alert(data.message || 'Could not save booking. Please verify details.');
-          return;
+        if (!res.ok || !data.success) {
+          return alert(data.message || 'Could not record advance.');
         }
-        alert('Booking & UTR submitted! Admin will verify and confirm shortly.');
+        alert(data.message || 'Direct advance recorded!');
         closeBookingModal();
         loadHouses();
       } catch (err) {
-        alert('Network error while submitting UTR. Please try again.');
+        alert('Server connection error while recording advance.');
       }
     }
 
