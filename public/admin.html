@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console - Tekkali House Rentals</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #eef2f6; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header a { color: #93c5fd; text-decoration: none; margin-left: 16px; font-weight: 700; }
+    .container { max-width: 1280px; margin: 20px auto; padding: 0 16px; }
+    .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+    .stat-card { background: #fff; padding: 14px 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 13px; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 700; }
+    button { padding: 6px 10px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; margin-right: 6px; margin-bottom: 4px; }
+    .btn-approve { background: #16a34a; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; }
+    .btn-media { background: #2563eb; color: #fff; }
+    .map-link {
+      display: inline-block; margin-top: 4px; color: #1d4ed8; font-weight: 700; text-decoration: underline; cursor: pointer;
+    }
+    .tenant-pill { display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 6px 8px; border-radius: 6px; }
+    .media-drawer {
+      background: #fff; border: 1px solid #93c5fd; border-radius: 12px; padding: 18px; margin-bottom: 24px; display: none;
+    }
+    .media-drawer img { max-width: 240px; max-height: 180px; border-radius: 8px; margin-right: 10px; margin-top: 8px; }
+    .media-drawer video { max-width: 360px; max-height: 220px; border-radius: 8px; margin-top: 8px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Tekkali House Rentals — Admin Console</strong> (9493583804 • tekkalihouserentals@gmail.com)</div>
+    <div>
+      <a href="/index.html">Public Site</a>
+      <a href="/post-property.html">List House</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="loginBox">
+      <h2>Admin Login</h2>
+      <input type="password" id="passInput" placeholder="Enter Admin Passcode" style="padding:9px; border-radius:6px; border:1px solid #cbd5e1;" />
+      <button class="btn-approve" onclick="loginAdmin()">Unlock Dashboard</button>
+    </div>
+
+    <div id="dashBox" style="display:none;">
+      <div class="stats" id="statsRow"></div>
+
+      <div id="mediaDrawer" class="media-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 id="mediaTitle" style="margin:0;">Media, Location &amp; Booking Inspection</h3>
+          <button class="btn-del" onclick="document.getElementById('mediaDrawer').style.display='none'">Close</button>
+        </div>
+        <p id="mediaAddress" style="margin:8px 0; font-size:14px;"></p>
+        <p id="mediaBookingInfo" style="margin:8px 0; font-size:14px;"></p>
+        <div id="mediaPhotos"></div>
+        <div id="mediaVideo"></div>
+      </div>
+
+      <h3>Paid Site Visits (₹250 Each)</h3>
+      <table>
+        <thead><tr><th>Tenant</th><th>Phone</th><th>Date</th><th>House</th><th>Payment ID</th></tr></thead>
+        <tbody id="visitsBody"></tbody>
+      </table>
+
+      <h3>All Properties, Owners &amp; Booked Tenant Details</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>House &amp; Google Map Location</th>
+            <th>Owner</th>
+            <th>Booked By (Tenant)</th>
+            <th>Rent &amp; Fees</th>
+            <th>Media</th>
+            <th>Status &amp; Reason</th>
+            <th>Advance / UTR</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="propsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let passcode = '';
+    let latestProperties = [];
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function buildGoogleMapsUrl(p) {
+      if (p.googleMapsUrl && p.googleMapsUrl.trim()) {
+        return p.googleMapsUrl.trim();
+      }
+      if (p.gpsLocation && p.gpsLocation.trim()) {
+        return `https://www.google.com/maps?q=${encodeURIComponent(p.gpsLocation.trim())}`;
+      }
+      const query = [p.exactAddress, p.area, 'Srikakulam', 'Andhra Pradesh'].filter(Boolean).join(', ');
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    async function loginAdmin() {
+      passcode = document.getElementById('passInput').value;
+      const res = await fetch('/api/admin/dashboard', {
+        headers: { 'x-admin-passcode': passcode }
+      });
+      const data = await res.json();
+      if (!data.success) return alert(data.message);
+
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('dashBox').style.display = 'block';
+      latestProperties = data.properties || [];
+      renderDash(data);
+    }
+
+    function openMedia(id) {
+      const p = latestProperties.find((item) => item._id === id);
+      if (!p) return;
+      const mapUrl = buildGoogleMapsUrl(p);
+      const drawer = document.getElementById('mediaDrawer');
+      drawer.style.display = 'block';
+      document.getElementById('mediaTitle').innerText = `${p.title} — ${p.area}`;
+      document.getElementById('mediaAddress').innerHTML =
+        `<strong>Exact Location:</strong> ${escapeHtml(p.exactAddress || '-')} ` +
+        `${p.gpsLocation ? `| <strong>GPS:</strong> ${escapeHtml(p.gpsLocation)} ` : ''}` +
+        `| <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`;
+
+      document.getElementById('mediaBookingInfo').innerHTML = p.lockedByTenantName
+        ? `<strong>Booked Tenant:</strong> ${escapeHtml(p.lockedByTenantName)} | <strong>Phone:</strong> ${escapeHtml(p.lockedByTenantPhone || '-')} | <strong>Deal Lock Fee:</strong> ₹${p.dealLockFee || 0} (${escapeHtml(p.dealPaymentId || '-')})`
+        : '<strong>Booked Tenant:</strong> Not booked yet';
+
+      const photosHtml = (p.photos && p.photos.length)
+        ? p.photos.map((url) => `<img src="${escapeHtml(url)}" alt="House photo" />`).join('')
+        : '<p>No photos uploaded.</p>';
+      document.getElementById('mediaPhotos').innerHTML = `<strong>Photos (Exterior &amp; Interior):</strong><br/>${photosHtml}`;
+
+      document.getElementById('mediaVideo').innerHTML = p.videoUrl
+        ? `<strong style="display:block; margin-top:12px;">Walkthrough Video:</strong><video src="${escapeHtml(p.videoUrl)}" controls></video>`
+        : '<p style="margin-top:10px;">No walkthrough video uploaded.</p>';
+
+      drawer.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderDash(data) {
+      const s = data.summary;
+      document.getElementById('statsRow').innerHTML = `
+        <div class="stat-card"><strong>Total Earnings:</strong> ₹${s.totalPlatformEarnings}</div>
+        <div class="stat-card"><strong>Owner 10% Fees:</strong> ₹${s.ownerEarnings}</div>
+        <div class="stat-card"><strong>Deal Lock 10%:</strong> ₹${s.dealEarnings}</div>
+        <div class="stat-card"><strong>₹250 Visit Fees:</strong> ₹${s.visitEarnings}</div>
+      `;
+
+      document.getElementById('visitsBody').innerHTML = (data.visits || []).map((v) => `
+        <tr>
+          <td>${escapeHtml(v.tenantName)}</td>
+          <td>${escapeHtml(v.tenantPhone)}</td>
+          <td>${escapeHtml(v.visitDate)}</td>
+          <td>${v.propertyId ? escapeHtml(v.propertyId.title) + ' (' + escapeHtml(v.propertyId.area) + ')' : '-'}</td>
+          <td>${escapeHtml(v.razorpayPaymentId || '-')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('propsBody').innerHTML = (data.properties || []).map((p) => {
+        const statusLabel = p.status === 'LOCKED_RENTED' ? 'BOOKED / RENTED' : p.status;
+        const canApprove = p.status === 'PENDING_APPROVAL' || p.status === 'REOPEN_PENDING';
+        const mapUrl = buildGoogleMapsUrl(p);
+
+        const tenantHtml = p.lockedByTenantName
+          ? `<div class="tenant-pill">
+               <strong>${escapeHtml(p.lockedByTenantName)}</strong><br/>
+               Phone: <strong>${escapeHtml(p.lockedByTenantPhone || '-')}</strong><br/>
+               Lock Fee: ₹${p.dealLockFee || 0}<br/>
+               <small>Pay ID: ${escapeHtml(p.dealPaymentId || '-')}</small>
+             </div>`
+          : '<span style="color:#64748b;">Not booked yet</span>';
+
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(p.title)}</strong><br/>
+              Area: ${escapeHtml(p.area)}<br/>
+              <a class="map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">📍 ${escapeHtml(p.exactAddress || p.gpsLocation || p.area)} (Open Google Map)</a>
+            </td>
+            <td>
+              <strong>${escapeHtml(p.ownerName || '-')}</strong><br/>
+              Phone: ${escapeHtml(p.ownerPhone || '-')}<br/>
+              ${p.ownerUpi ? `<small>UPI: ${escapeHtml(p.ownerUpi)}</small>` : ''}
+            </td>
+            <td>${tenantHtml}</td>
+            <td>
+              Rent: ₹${p.monthlyRent}<br/>
+              Owner Fee: ₹${p.ownerListingFee} (${p.ownerPaid ? 'Paid' : 'Unpaid'})
+            </td>
+            <td>
+              <button class="btn-media" onclick="openMedia('${p._id}')">Inspect (${(p.photos || []).length}P${p.videoUrl ? '+V' : ''})</button>
+            </td>
+            <td>
+              <strong>${escapeHtml(statusLabel)}</strong>
+              ${p.vacateReason ? `<br/><small>Reason: ${escapeHtml(p.vacateReason)}</small>` : ''}
+            </td>
+            <td>${p.advanceCompleted ? '₹' + p.directAdvanceAmount + ' | UTR: ' + escapeHtml(p.directAdvanceUtr) : '-'}</td>
+            <td>
+              ${canApprove ? `<button class="btn-approve" onclick="approveProp('${p._id}')">Approve LIVE</button>` : ''}
+              <button class="btn-del" onclick="deleteProp('${p._id}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function approveProp(id) {
+      const res = await fetch(`/api/admin/properties/${id}/approve`, {
+        method: 'PATCH',
+        headers: { 'x-admin-passcode': passcode }
+      });
+      const json = await res.json();
+      alert(json.message);
+      loginAdmin();
+    }
+
+    async function deleteProp(id) {
+      if (!confirm('Are you sure you want to permanently delete this property?')) return;
+      const res = await fetch(`/api/admin/properties/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-passcode': passcode }
+      });
+      const json = await res.json();
+      alert(json.message);
+      loginAdmin();
+    }
+  </script>
+</body>
+</html>
