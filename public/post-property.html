@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <style>
     :root {
@@ -27,11 +28,7 @@
       --shadow-lg: 0 16px 38px rgba(27, 67, 50, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -40,14 +37,8 @@
       line-height: 1.6;
     }
 
-    h1, h2, h3, .brand-title {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    h1, h2, h3, .brand-title { font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
 
     header {
       background: var(--pine-dark);
@@ -69,15 +60,8 @@
       flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-
-    .brand-title span {
-      color: #FCD34D;
-    }
+    .brand-title { font-size: 1.18rem; font-weight: 800; color: #FFFFFF; }
+    .brand-title span { color: #FCD34D; }
 
     .back-link {
       font-weight: 700;
@@ -88,11 +72,7 @@
       border-radius: 10px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 32px auto 48px;
-      padding: 0 20px;
-    }
+    .container { max-width: 820px; margin: 32px auto 48px; padding: 0 20px; }
 
     .card {
       background: var(--surface);
@@ -114,40 +94,14 @@
       margin-bottom: 10px;
     }
 
-    h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--pine);
-      margin-bottom: 6px;
-    }
+    h1 { font-size: 1.65rem; font-weight: 800; color: var(--pine); margin-bottom: 6px; }
+    .subtitle { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 22px; }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 22px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
@@ -166,6 +120,40 @@
       background: #FFFFFF;
     }
 
+    .quick-amenities-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quick-amenities-panel h3 { font-size: 0.95rem; font-weight: 700; color: var(--pine); margin-bottom: 12px; }
+
+    .amenity-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .amenity-chip-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .amenity-chip-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--pine); flex-shrink: 0; }
+
     .gps-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -174,14 +162,7 @@
       margin-bottom: 16px;
     }
 
-    .gps-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .gps-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 
     .btn {
       display: inline-flex;
@@ -198,26 +179,11 @@
       font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
     }
 
-    .btn-pine {
-      background: var(--pine);
-      color: #FFFFFF;
-    }
+    .btn-pine { background: var(--pine); color: #FFFFFF; }
+    .btn-pine:hover { background: var(--pine-dark); }
 
-    .btn-pine:hover {
-      background: var(--pine-dark);
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      color: #FFFFFF;
-      width: 100%;
-      padding: 13px 20px;
-      font-size: 0.98rem;
-    }
-
-    .btn-amber:hover {
-      background: var(--amber-dark);
-    }
+    .btn-amber { background: var(--amber); color: #FFFFFF; width: 100%; padding: 13px 20px; font-size: 0.98rem; }
+    .btn-amber:hover { background: var(--amber-dark); }
 
     .undertaking-box {
       background: #FFFBEB;
@@ -229,22 +195,8 @@
       color: var(--text-sub);
     }
 
-    .check-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .check-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--pine);
-      flex-shrink: 0;
-    }
+    .check-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 600; color: var(--text-main); }
+    .check-label input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--pine); flex-shrink: 0; }
 
     .error-banner {
       display: none;
@@ -273,42 +225,15 @@
       gap: 10px;
     }
 
-    .help-strip a {
-      font-weight: 700;
-      text-decoration: underline;
-    }
+    .help-strip a { font-weight: 700; text-decoration: underline; }
 
-    .policy-card h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--pine);
-      margin-bottom: 14px;
-    }
+    .policy-card h2 { font-size: 1.25rem; font-weight: 800; color: var(--pine); margin-bottom: 14px; }
+    .policy-item { margin-bottom: 14px; font-size: 0.88rem; color: var(--text-sub); }
+    .policy-item strong { display: block; color: var(--text-main); margin-bottom: 3px; }
 
-    .policy-item {
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      color: var(--text-sub);
-    }
+    footer { text-align: center; padding: 20px; font-size: 0.84rem; color: var(--text-muted); }
 
-    .policy-item strong {
-      display: block;
-      color: var(--text-main);
-      margin-bottom: 3px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 720px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -325,7 +250,7 @@
       <span class="eyebrow">Verified Owner Onboarding</span>
       <h1>List Your House (10% Monthly Rent Fee)</h1>
       <p class="subtitle">
-        Upload clear exterior/interior photos &amp; walkthrough video once so tenants can evaluate without unnecessary trips and owners face less repetitive follow-up.
+        Select quick bill options and check facilities — no long manual paragraphs required.
       </p>
 
       <div id="postErrorBanner" class="error-banner"></div>
@@ -337,7 +262,7 @@
         </div>
 
         <div class="form-group full">
-          <label for="area">Area / Location (Select or type new area &mdash; automatically added to filters)</label>
+          <label for="area">Area / Location (Select or type new area)</label>
           <input type="text" id="area" list="tekkaliAreasList" required placeholder="e.g. Tekkali Main Road or Tollusurupalli / Kotabommali" />
           <datalist id="tekkaliAreasList">
             <option value="Old Bus Stand"></option>
@@ -393,27 +318,78 @@
           <input type="date" id="availableFrom" />
         </div>
 
+        <div class="quick-amenities-panel full">
+          <h3>Quick Bills, Facilities &amp; Rules</h3>
+
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="currentBillOption">Current Bill (Electricity)</label>
+              <select id="currentBillOption">
+                <option value="Tenant pays as per sub-meter" selected>Tenant pays as per sub-meter</option>
+                <option value="Included in monthly rent">Included in monthly rent</option>
+                <option value="Shared among portions">Shared among portions</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="waterBillOption">Water Bill</label>
+              <select id="waterBillOption">
+                <option value="Water included (Free)" selected>Water included (Free)</option>
+                <option value="Separate nominal water charge">Separate nominal water charge</option>
+                <option value="Shared water bill">Shared water bill</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="amenity-checks">
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="24x7 Water" checked />
+              <span>24x7 Water</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Two-Wheeler Parking" checked />
+              <span>Two-Wheeler Parking</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Car Parking" />
+              <span>Car Parking</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Separate Entrance" />
+              <span>Separate Entrance</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Attached Bathroom" />
+              <span>Attached Bathroom</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="No Smoking / Pets" />
+              <span>No Smoking / Pets</span>
+            </label>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="rules">Extra Note (Optional)</label>
+            <input type="text" id="rules" placeholder="Optional extra note (auto-combined with selections above)" />
+          </div>
+        </div>
+
         <div class="gps-box full">
           <div class="gps-top">
-            <label style="margin:0;">Google GPS Coordinates or Google Maps Link (Optional &mdash; Auto-fill from House Place)</label>
+            <label style="margin:0;">Google GPS Coordinates or Google Maps Link (Optional)</label>
             <button type="button" class="btn btn-pine" onclick="fillCurrentGps()">Use Current GPS Location (Google Maps)</button>
           </div>
           <div class="form-group" style="margin-bottom:10px;">
-            <input type="text" id="gpsCoords" placeholder="e.g. 18.6134, 84.2345 (auto-filled when GPS is used)" />
+            <input type="text" id="gpsCoords" placeholder="e.g. 18.6134, 84.2345" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <input type="text" id="mapLink" placeholder="Google Maps Link (auto-generated or paste custom link)" />
           </div>
         </div>
 
-        <div class="form-group full">
-          <label for="rules">House Rules, Water &amp; Amenities</label>
-          <textarea id="rules" rows="3" placeholder="e.g. 24-hour bore/municipal water, bike parking available, peaceful family lane..."></textarea>
-        </div>
-
         <div class="form-group">
-          <label for="exteriorPhotoFile">Exterior Photo (Front View)</label>
-          <input type="file" id="exteriorPhotoFile" accept="image/*" />
+          <label for="exteriorPhotoFile">Exterior / Interior Photos (Up to 8)</label>
+          <input type="file" id="exteriorPhotoFile" accept="image/*" multiple />
         </div>
 
         <div class="form-group">
@@ -445,22 +421,18 @@
 
     <section class="card policy-card">
       <h2>Terms &amp; Conditions, Refund Policy, Prior Intimation &amp; Legal Clause</h2>
-
       <div class="policy-item">
         <strong>1. Legal &amp; Court Jurisdiction Clause:</strong>
         By using this platform, owners and tenants agree to truthful disclosure and fair dealing. In case of fraud, misrepresentation, unauthorized off-platform interference, or unresolved legal breach, aggrieved parties or the platform operator may initiate legal proceedings / file a case in a competent court of law under applicable law.
       </div>
-
       <div class="policy-item">
         <strong>2. Prior Owner Intimation Before Advance Lock:</strong>
         Tenants must take prior intimation/confirmation from the owner before locking a deal or paying advance to avoid off-platform/offline advance disputes.
       </div>
-
       <div class="policy-item">
         <strong>3. Refund Policy:</strong>
-        Once a listing goes LIVE or a ₹150 visit / 10% deal lock service is processed, platform fees are non-refundable unless unavailable prior to confirmation.
+        Once a listing goes LIVE or a ₹250 visit / 10% deal lock service is processed, platform fees are non-refundable unless unavailable prior to confirmation.
       </div>
-
       <div class="policy-item" style="margin-bottom:0;">
         <strong>4. Vacate &amp; Re-Open Policy:</strong>
         If a tenant vacates later (e.g. after 2 months), the owner logs in, submits the vacate reason, and requests re-open; admin approval restores AVAILABLE status.
@@ -468,9 +440,7 @@
     </section>
   </main>
 
-  <footer>
-    &copy; 2026 Tekkali House Rentals. All Rights Reserved.
-  </footer>
+  <footer>&copy; 2026 Tekkali House Rentals. All Rights Reserved.</footer>
 
   <script>
     function showPostError(msg) {
@@ -478,6 +448,18 @@
       if (!banner) return;
       banner.textContent = msg;
       banner.style.display = msg ? 'block' : 'none';
+    }
+
+    function buildCombinedRules() {
+      const currentBill = document.getElementById('currentBillOption').value;
+      const waterBill = document.getElementById('waterBillOption').value;
+      const checkedAmenities = Array.from(document.querySelectorAll('.amenity-cb:checked')).map((el) => el.value);
+      const extraNote = document.getElementById('rules').value.trim();
+
+      const parts = [`Current: ${currentBill}`, `Water: ${waterBill}`];
+      if (checkedAmenities.length) parts.push(`Facilities: ${checkedAmenities.join(', ')}`);
+      if (extraNote) parts.push(extraNote);
+      return parts.join(' | ');
     }
 
     function fillCurrentGps() {
@@ -494,9 +476,7 @@
             document.getElementById('mapLink').value = `https://www.google.com/maps?q=${lat},${lng}`;
           }
         },
-        () => {
-          alert('Location permission denied or unavailable. You can paste Google Maps link manually.');
-        }
+        () => alert('Location permission denied. You can paste Google Maps link manually.')
       );
     }
 
@@ -524,62 +504,69 @@
       formData.append('availableFrom', document.getElementById('availableFrom').value);
       formData.append('gpsCoords', document.getElementById('gpsCoords').value.trim());
       formData.append('mapLink', document.getElementById('mapLink').value.trim());
-      formData.append('rules', document.getElementById('rules').value.trim());
-      formData.append('acceptedTerms', 'true');
+      formData.append('rules', buildCombinedRules());
 
       const photoInput = document.getElementById('exteriorPhotoFile');
-      const videoInput = document.getElementById('walkthroughVideoFile');
-      if (photoInput.files[0]) {
-        formData.append('exteriorPhoto', photoInput.files[0]);
-        formData.append('photo', photoInput.files[0]);
+      for (let i = 0; i < Math.min(photoInput.files.length, 8); i++) {
+        formData.append('photos', photoInput.files[i]);
       }
+
+      const videoInput = document.getElementById('walkthroughVideoFile');
       if (videoInput.files[0]) {
-        formData.append('interiorVideo', videoInput.files[0]);
         formData.append('video', videoInput.files[0]);
       }
 
-      const candidateUrls = ['/api/properties', '/api/houses', '/api/property'];
       const token = localStorage.getItem('tekkali_rental_token');
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
       try {
-        let res = null;
-        let data = null;
+        const res = await fetch('/api/properties/order', {
+          method: 'POST',
+          headers,
+          body: formData
+        });
+        const data = await res.json().catch(() => ({}));
 
-        for (const url of candidateUrls) {
-          const attempt = await fetch(url, {
-            method: 'POST',
-            headers,
-            body: formData
-          });
-          let parsed = null;
-          try {
-            parsed = await attempt.json();
-          } catch (_) {
-            parsed = null;
-          }
-
-          if (attempt.status !== 404) {
-            res = attempt;
-            data = parsed;
-            break;
-          }
-        }
-
-        if (!res) {
-          showPostError('Property submit endpoint (/api/properties) returned 404. Check routes/api.js.');
+        if (!res.ok) {
+          showPostError(data.message || data.error || `Error (${res.status}) while creating listing order.`);
           return;
         }
 
-        if (!res.ok) {
-          showPostError((data && (data.message || data.error)) || `Server error (${res.status}) while saving property.`);
+        if (data.orderId && data.keyId && window.Razorpay) {
+          const rzp = new Razorpay({
+            key: data.keyId,
+            amount: data.amount,
+            currency: 'INR',
+            name: 'Tekkali House Rentals',
+            description: '10% Monthly Rent Listing Fee',
+            order_id: data.orderId,
+            handler: async function (response) {
+              const verifyRes = await fetch('/api/properties/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...headers },
+                body: JSON.stringify({
+                  propertyId: data.propertyId || data.id,
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                })
+              });
+              if (verifyRes.ok) {
+                alert('Listing fee verified! Property submitted for approval.');
+                window.location.href = '/index.html';
+              } else {
+                showPostError('Payment completed, but verification needs check.');
+              }
+            }
+          });
+          rzp.open();
           return;
         }
 
         alert('Property submitted successfully!');
         window.location.href = '/index.html';
       } catch (err) {
-        showPostError('Network/Server connection error while submitting property. Please check Render logs or try again.');
+        showPostError('Network error while submitting property. Please try again.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Submit & Pay 10% Listing Fee';
