@@ -91,7 +91,6 @@
       text-decoration: none;
     }
 
-    /* Header */
     header {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
@@ -219,7 +218,6 @@
       gap: 8px;
     }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #133124 0%, #1B4332 62%, #2D5A45 100%);
       color: #FFFFFF;
@@ -319,7 +317,6 @@
       color: #DCE8E2;
     }
 
-    /* Filter Bar */
     .filters-wrap {
       max-width: 1200px;
       margin: -32px auto 32px;
@@ -358,7 +355,6 @@
       background: #FFFFFF;
     }
 
-    /* Listings Grid */
     .listings-section {
       max-width: 1200px;
       margin: 0 auto 52px;
@@ -540,7 +536,6 @@
       gap: 8px;
     }
 
-    /* Trust Section */
     .trust-section {
       max-width: 1200px;
       margin: 0 auto 52px;
@@ -624,7 +619,6 @@
       color: var(--text-sub);
     }
 
-    /* Local SEO Info Section */
     .seo-guide {
       max-width: 1200px;
       margin: 0 auto 52px;
@@ -667,7 +661,6 @@
       font-weight: 600;
     }
 
-    /* Modals & Floating Help */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -899,7 +892,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <a href="/index.html" class="brand">
@@ -922,7 +914,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-inner">
       <div>
@@ -963,7 +954,6 @@
     </div>
   </section>
 
-  <!-- Filters -->
   <section class="filters-wrap" aria-label="Search Rental Rooms" id="listingsAnchor">
     <div class="filters-box">
       <input type="text" id="searchInput" placeholder="Search area, landmark, 1BHK, 2BHK, bachelor room..." oninput="applyFilters()" />
@@ -993,7 +983,6 @@
     </div>
   </section>
 
-  <!-- Property Listings -->
   <main class="listings-section">
     <div class="section-header">
       <h2>Available Rental Rooms &amp; Houses in Tekkali</h2>
@@ -1003,7 +992,6 @@
     <div id="housesGrid" class="grid"></div>
   </main>
 
-  <!-- Dedicated Why Trust Section -->
   <section class="trust-section" aria-label="Why Trust Tekkali House Rentals">
     <div class="trust-wrapper">
       <div class="trust-header">
@@ -1042,7 +1030,6 @@
     </div>
   </section>
 
-  <!-- Local SEO Coverage Section -->
   <section class="seo-guide">
     <div class="seo-panel">
       <h2>Looking for Nearby Rental Rooms in Tekkali?</h2>
@@ -1060,10 +1047,8 @@
     </div>
   </section>
 
-  <!-- Floating Help Button -->
   <button type="button" class="floating-help-btn" onclick="openHelpModal()">Need Help?</button>
 
-  <!-- Help & Instant Support Modal -->
   <div id="helpModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1109,7 +1094,6 @@
     </div>
   </div>
 
-  <!-- Tenant / Owner Auth Modal -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1164,7 +1148,6 @@
     </div>
   </div>
 
-  <!-- Booking / Visit Modal -->
   <div id="bookingModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1218,7 +1201,6 @@
     </div>
   </div>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-inner">
       <div>
@@ -1347,18 +1329,37 @@
 
       const payload = authMode === 'login'
         ? { phone, password }
-        : { name, phone, password, role, acceptedTerms: true, termsAccepted: true };
+        : {
+            name,
+            phone,
+            password,
+            role,
+            acceptedTerms: true,
+            termsAccepted: true,
+            agreeTerms: true,
+            terms: true
+          };
 
       try {
         let res = null;
+        let lastData = null;
+
         for (const url of candidateUrls) {
           const attempt = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
+          let parsed = null;
+          try {
+            parsed = await attempt.json();
+          } catch (_) {
+            parsed = null;
+          }
+
           if (attempt.status !== 404) {
             res = attempt;
+            lastData = parsed;
             break;
           }
         }
@@ -1368,15 +1369,14 @@
           return;
         }
 
-        const data = await res.json();
         if (!res.ok) {
-          setAuthError(data.message || data.error || 'Authentication failed.');
+          setAuthError((lastData && (lastData.message || lastData.error)) || `Server rejected request (${res.status}).`);
           return;
         }
 
-        const userObj = data.user || { name: name || 'Member', phone, role };
+        const userObj = (lastData && lastData.user) || { name: name || 'Member', phone, role };
         localStorage.setItem('tekkali_rental_user', JSON.stringify(userObj));
-        if (data.token) localStorage.setItem('tekkali_rental_token', data.token);
+        if (lastData && lastData.token) localStorage.setItem('tekkali_rental_token', lastData.token);
         updateAuthUI();
         closeAuthModal();
       } catch (err) {

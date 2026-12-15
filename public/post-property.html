@@ -24,7 +24,6 @@
       --text-sub: #4B5563;
       --text-muted: #6B7280;
       --border: #E5E7EB;
-      --shadow-sm: 0 4px 14px rgba(27, 67, 50, 0.05);
       --shadow-lg: 0 16px 38px rgba(27, 67, 50, 0.08);
     }
 
@@ -247,6 +246,18 @@
       flex-shrink: 0;
     }
 
+    .error-banner {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
     .help-strip {
       background: var(--pine-soft);
       border: 1px solid #C5DDD0;
@@ -316,6 +327,8 @@
       <p class="subtitle">
         Upload clear exterior/interior photos &amp; walkthrough video once so tenants can evaluate without unnecessary trips and owners face less repetitive follow-up.
       </p>
+
+      <div id="postErrorBanner" class="error-banner"></div>
 
       <div class="form-grid">
         <div class="form-group full">
@@ -418,7 +431,7 @@
         </label>
       </div>
 
-      <button type="submit" class="btn btn-amber">Submit &amp; Pay 10% Listing Fee</button>
+      <button type="submit" class="btn btn-amber" id="submitPropertyBtn">Submit &amp; Pay 10% Listing Fee</button>
 
       <div class="help-strip">
         <div><strong>Help Desk (9493583804 &bull; tekkalihouserentals@gmail.com):</strong> Need help?</div>
@@ -460,6 +473,13 @@
   </footer>
 
   <script>
+    function showPostError(msg) {
+      const banner = document.getElementById('postErrorBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.style.display = msg ? 'block' : 'none';
+    }
+
     function fillCurrentGps() {
       if (!navigator.geolocation) {
         alert('Geolocation is not supported in this browser.');
@@ -482,10 +502,16 @@
 
     async function submitProperty(e) {
       e.preventDefault();
+      showPostError('');
+
       if (!document.getElementById('ownerDeclaration').checked) {
-        alert('Please accept the Legal Terms & Undertaking before submitting.');
+        showPostError('Please accept the Legal Terms & Undertaking before submitting.');
         return;
       }
+
+      const btn = document.getElementById('submitPropertyBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
 
       const formData = new FormData();
       formData.append('title', document.getElementById('title').value.trim());
@@ -499,29 +525,64 @@
       formData.append('gpsCoords', document.getElementById('gpsCoords').value.trim());
       formData.append('mapLink', document.getElementById('mapLink').value.trim());
       formData.append('rules', document.getElementById('rules').value.trim());
+      formData.append('acceptedTerms', 'true');
 
       const photoInput = document.getElementById('exteriorPhotoFile');
       const videoInput = document.getElementById('walkthroughVideoFile');
-      if (photoInput.files[0]) formData.append('exteriorPhoto', photoInput.files[0]);
-      if (videoInput.files[0]) formData.append('interiorVideo', videoInput.files[0]);
+      if (photoInput.files[0]) {
+        formData.append('exteriorPhoto', photoInput.files[0]);
+        formData.append('photo', photoInput.files[0]);
+      }
+      if (videoInput.files[0]) {
+        formData.append('interiorVideo', videoInput.files[0]);
+        formData.append('video', videoInput.files[0]);
+      }
+
+      const candidateUrls = ['/api/properties', '/api/houses', '/api/property'];
+      const token = localStorage.getItem('tekkali_rental_token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
       try {
-        const token = localStorage.getItem('tekkali_rental_token');
-        const headers = token ? { Authorization: `Bearer ${token}` } : {};
-        const res = await fetch('/api/properties', {
-          method: 'POST',
-          headers,
-          body: formData
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          alert(data.message || 'Could not submit property. Please check fields or login.');
+        let res = null;
+        let data = null;
+
+        for (const url of candidateUrls) {
+          const attempt = await fetch(url, {
+            method: 'POST',
+            headers,
+            body: formData
+          });
+          let parsed = null;
+          try {
+            parsed = await attempt.json();
+          } catch (_) {
+            parsed = null;
+          }
+
+          if (attempt.status !== 404) {
+            res = attempt;
+            data = parsed;
+            break;
+          }
+        }
+
+        if (!res) {
+          showPostError('Property submit endpoint (/api/properties) returned 404. Check routes/api.js.');
           return;
         }
+
+        if (!res.ok) {
+          showPostError((data && (data.message || data.error)) || `Server error (${res.status}) while saving property.`);
+          return;
+        }
+
         alert('Property submitted successfully!');
         window.location.href = '/index.html';
       } catch (err) {
-        alert('Server connection error while submitting property.');
+        showPostError('Network/Server connection error while submitting property. Please check Render logs or try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit & Pay 10% Listing Fee';
       }
     }
   </script>
