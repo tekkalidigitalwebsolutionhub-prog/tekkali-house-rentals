@@ -689,8 +689,8 @@
           Every house is reviewed and approved by our Tekkali desk.
         </div>
         <div class="trust-item">
-          <strong>3. ₹150 Guided Visit or Instant Lock</strong>
-          Book a physical visit or lock with 2-month advance + 10% service fee.
+          <strong>3. ₹250 Guided Visit or Deal Lock</strong>
+          Book a physical visit or lock with 10% platform fee &amp; advance.
         </div>
         <div class="trust-item">
           <strong>4. Exact GPS &amp; Clear House Rules</strong>
@@ -740,7 +740,7 @@
     <div id="housesGrid" class="grid"></div>
   </main>
 
-  <!-- Local SEO Coverage Section -->
+  <!-- Local SEO Info Section -->
   <section class="seo-guide">
     <div class="seo-panel">
       <h2>Looking for Nearby Rental Rooms in Tekkali?</h2>
@@ -814,8 +814,8 @@
       <div class="form-group">
         <label>Select Booking Option</label>
         <select id="bookingType" onchange="updateBookingAmount()">
-          <option value="visit">Physical House Visit (₹150 Guided Visit Fee)</option>
-          <option value="advance">Confirm &amp; Lock House (2 Months Advance + 10% Platform Fee)</option>
+          <option value="visit">Physical House Visit (₹250 Guided Visit Fee)</option>
+          <option value="advance">Lock House Deal (10% Platform Fee)</option>
         </select>
       </div>
 
@@ -835,7 +835,7 @@
       </div>
 
       <div id="payableBox" class="rules-box" style="margin-bottom:12px;font-weight:600;color:var(--charcoal);">
-        Payable Amount: ₹150
+        Payable Amount: ₹250
       </div>
 
       <div style="display:grid;gap:8px;">
@@ -871,6 +871,15 @@
     let allHouses = [];
     let selectedHouse = null;
     let authMode = 'login';
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function getSavedUser() {
       try {
@@ -917,7 +926,12 @@
       const name = document.getElementById('authName').value.trim();
       const role = document.getElementById('authRole').value;
 
-      const endpoint = authMode === 'login' ? '/api/users/login' : '/api/users/register';
+      if (authMode === 'register' && !name) {
+        alert('Please enter your full name.');
+        return;
+      }
+
+      const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
       const payload = authMode === 'login' ? { phone, password } : { name, phone, password, role };
 
       try {
@@ -1022,17 +1036,18 @@
       }
 
       grid.innerHTML = list.map((h) => {
-        const id = h._id || h.id;
+        const rawId = h._id || h.id || '';
+        const id = escapeHtml(rawId);
         const isBooked = Boolean(h.isBooked || h.status === 'booked');
         const photoUrl = h.exteriorPhoto || (Array.isArray(h.photos) && h.photos[0]) || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80';
         const videoUrl = h.interiorVideo || h.videoUrl || '';
-        const mapUrl = h.mapLink || (h.latitude && h.longitude ? `https://www.google.com/maps?q=${h.latitude},${h.longitude}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Andhra Pradesh')}`);
+        const mapUrl = h.mapLink || (h.latitude && h.longitude ? `https://www.google.com/maps?q=${encodeURIComponent(h.latitude)},${encodeURIComponent(h.longitude)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Andhra Pradesh')}`);
 
         return `
           <article class="card">
             <div class="media-box">
-              <img id="photo-${id}" src="${photoUrl}" alt="${h.title || 'Rental Room in Tekkali'} - Exterior View" loading="lazy" />
-              ${videoUrl ? `<video id="video-${id}" src="${videoUrl}" controls preload="metadata" style="display:none;"></video>` : ''}
+              <img id="photo-${id}" src="${escapeHtml(photoUrl)}" alt="${escapeHtml(h.title || 'Rental Room in Tekkali')} - Exterior View" loading="lazy" />
+              ${videoUrl ? `<video id="video-${id}" src="${escapeHtml(videoUrl)}" controls preload="metadata" style="display:none;"></video>` : ''}
               <span class="status-badge ${isBooked ? 'status-booked' : 'status-available'}">
                 ${isBooked ? 'Booked' : 'Available'}
               </span>
@@ -1046,22 +1061,22 @@
 
             <div class="card-body">
               <div class="card-top">
-                <h3 class="card-title">${h.title || 'Rental Portion in Tekkali'}</h3>
+                <h3 class="card-title">${escapeHtml(h.title || 'Rental Portion in Tekkali')}</h3>
                 <div class="rent-price">₹${Number(h.rent || 0).toLocaleString('en-IN')}<span>/mo</span></div>
               </div>
 
               <div class="meta-row">
-                <span class="chip">${h.area || 'Tekkali'}</span>
-                <span class="chip">${h.propertyType || '1BHK'}</span>
-                <span class="chip">${h.tenantPreference || 'Family / Bachelors'}</span>
+                <span class="chip">${escapeHtml(h.area || 'Tekkali')}</span>
+                <span class="chip">${escapeHtml(h.propertyType || '1BHK')}</span>
+                <span class="chip">${escapeHtml(h.tenantPreference || 'Family / Bachelors')}</span>
               </div>
 
               <div class="rules-box">
-                <strong>House Rules &amp; Details:</strong> ${h.rules || h.description || 'Clean water, power backup & peaceful residential locality in Tekkali.'}
+                <strong>House Rules &amp; Details:</strong> ${escapeHtml(h.rules || h.description || 'Clean water, power backup & peaceful residential locality in Tekkali.')}
               </div>
 
               <div class="card-actions">
-                <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-outline">View Exact Map</a>
+                <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener" class="btn btn-outline">View Exact Map</a>
                 ${isBooked
                   ? `<button type="button" class="btn btn-outline" disabled style="opacity:0.6;cursor:not-allowed;">Currently Booked</button>`
                   : `<button type="button" class="btn btn-primary" onclick="openBookingModal('${id}')">Book Visit / Lock</button>`
@@ -1074,14 +1089,15 @@
     }
 
     function openBookingModal(id) {
-      selectedHouse = allHouses.find((item) => (item._id || item.id) === id);
+      selectedHouse = allHouses.find((item) => String(item._id || item.id) === String(id));
       if (!selectedHouse) return;
 
       const user = getSavedUser();
-      if (user) {
-        document.getElementById('bookTenantName').value = user.name || '';
-        document.getElementById('bookTenantPhone').value = user.phone || '';
-      }
+      document.getElementById('bookTenantName').value = user?.name || '';
+      document.getElementById('bookTenantPhone').value = user?.phone || '';
+      document.getElementById('bookDate').value = '';
+      document.getElementById('manualUtr').value = '';
+      document.getElementById('bookingType').value = 'visit';
 
       document.getElementById('bookingModalTitle').textContent = selectedHouse.title || 'Book Property';
       document.getElementById('bookingPropertySummary').textContent =
@@ -1095,25 +1111,24 @@
     }
 
     function calculatePayable() {
-      if (!selectedHouse) return 150;
+      if (!selectedHouse) return 250;
       const type = document.getElementById('bookingType').value;
-      if (type === 'visit') return 150;
+      if (type === 'visit') return 250;
       const rent = Number(selectedHouse.rent || 0);
-      const twoMonthsAdvance = rent * 2;
-      const tenPercentFee = Math.round(rent * 0.10);
-      return twoMonthsAdvance + tenPercentFee;
+      return Math.round(rent * 0.10);
     }
 
     function updateBookingAmount() {
       const amount = calculatePayable();
       const type = document.getElementById('bookingType').value;
       const label = type === 'visit'
-        ? `Payable Amount: ₹150 (Physical Visit Fee)`
-        : `Payable Amount: ₹${amount.toLocaleString('en-IN')} (2 Months Advance + 10% Platform Commission)`;
+        ? `Payable Amount: ₹250 (Guided Visit Fee)`
+        : `Payable Amount: ₹${amount.toLocaleString('en-IN')} (10% Deal Lock Fee)`;
       document.getElementById('payableBox').textContent = label;
     }
 
     async function startRazorpayCheckout() {
+      if (!selectedHouse) return;
       const tenantName = document.getElementById('bookTenantName').value.trim();
       const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
       const visitDate = document.getElementById('bookDate').value;
@@ -1125,8 +1140,11 @@
         return;
       }
 
+      const orderEndpoint = bookingType === 'visit' ? '/api/visits/order' : '/api/deals/order';
+      const verifyEndpoint = bookingType === 'visit' ? '/api/visits/verify' : '/api/deals/verify';
+
       try {
-        const orderRes = await fetch('/api/payments/create-order', {
+        const orderRes = await fetch(orderEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1149,11 +1167,11 @@
           amount: orderData.amount,
           currency: 'INR',
           name: 'Tekkali House Rentals',
-          description: bookingType === 'visit' ? 'Guided House Visit Fee' : 'House Advance & Booking',
+          description: bookingType === 'visit' ? 'Guided House Visit Fee' : 'House Deal Lock Fee',
           order_id: orderData.orderId,
           prefill: { name: tenantName, contact: tenantPhone },
           handler: async function (response) {
-            await fetch('/api/payments/verify', {
+            const verifyRes = await fetch(verifyEndpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
@@ -1168,9 +1186,13 @@
                 razorpay_signature: response.razorpay_signature
               })
             });
-            alert('Payment verified! Your booking receipt is recorded.');
-            closeBookingModal();
-            loadHouses();
+            if (verifyRes.ok) {
+              alert('Payment verified! Your booking receipt is recorded.');
+              closeBookingModal();
+              loadHouses();
+            } else {
+              alert('Payment received, please contact support to confirm receipt.');
+            }
           }
         });
         rzp.open();
@@ -1180,6 +1202,7 @@
     }
 
     async function submitManualBooking() {
+      if (!selectedHouse) return;
       const tenantName = document.getElementById('bookTenantName').value.trim();
       const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
       const visitDate = document.getElementById('bookDate').value;
@@ -1188,12 +1211,12 @@
       const amount = calculatePayable();
 
       if (!tenantName || !tenantPhone || !visitDate || !utr) {
-        alert('Please fill Name, Mobile, Date, and 12-digit UTR number.');
+        alert('Please fill Name, Mobile, Date, and UTR number.');
         return;
       }
 
       try {
-        const res = await fetch('/api/payments/manual-booking', {
+        const res = await fetch('/api/deals/direct-advance', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
