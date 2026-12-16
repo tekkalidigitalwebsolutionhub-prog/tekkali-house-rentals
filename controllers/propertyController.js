@@ -29,11 +29,17 @@ function uploadBufferToCloudinary(buffer, folder, resourceType = 'image') {
 }
 
 function verifyRazorpaySignature(orderId, paymentId, signature) {
+  if (!orderId || !paymentId || !signature || !process.env.RAZORPAY_KEY_SECRET) {
+    return false;
+  }
   const expected = crypto
     .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
     .update(`${orderId}|${paymentId}`)
     .digest('hex');
-  return expected === signature;
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  const actualBuf = Buffer.from(String(signature), 'utf8');
+  if (expectedBuf.length !== actualBuf.length) return false;
+  return crypto.timingSafeEqual(expectedBuf, actualBuf);
 }
 
 exports.registerUser = async (req, res, next) => {
@@ -42,12 +48,12 @@ exports.registerUser = async (req, res, next) => {
     const phone = String(req.body.phone || '').trim();
     const role = String(req.body.role || '').trim().toUpperCase();
     const password = String(req.body.password || '').trim();
-    const legalTermsAccepted = Boolean(req.body.legalTermsAccepted);
+    const legalTermsAccepted = req.body.legalTermsAccepted === true || req.body.legalTermsAccepted === 'true';
 
-    if (!name || !phone || !['OWNER', 'TENANT'].includes(role) || password.length < 4) {
+    if (!name || !/^[0-9]{10}$/.test(phone) || !['OWNER', 'TENANT'].includes(role) || password.length < 4) {
       return res.status(400).json({
         success: false,
-        message: 'Name, valid phone, role (OWNER or TENANT), and password (min 4 chars) are required.'
+        message: 'Name, valid 10-digit phone, role (OWNER or TENANT), and password (min 4 chars) are required.'
       });
     }
 
@@ -96,7 +102,7 @@ exports.loginUser = async (req, res, next) => {
       return res.json({
         success: true,
         role: 'OWNER',
-        user: { name: user.name, phone: user.phone },
+        user: { name: user.name, phone: user.phone, role: user.role },
         properties
       });
     }
@@ -114,7 +120,7 @@ exports.loginUser = async (req, res, next) => {
     res.json({
       success: true,
       role: 'TENANT',
-      user: { name: user.name, phone: user.phone },
+      user: { name: user.name, phone: user.phone, role: user.role },
       visits,
       lockedDeals
     });
@@ -192,9 +198,9 @@ exports.createPropertyOrder = async (req, res, next) => {
       ownerListingFee,
       ownerName: String(ownerName).trim(),
       ownerPhone: String(ownerPhone).trim(),
-      ownerUpi: ownerUpi || '',
+      ownerUpi: String(ownerUpi || '').trim(),
       availabilityWindow: availWindow,
-      availableFromDate: availableFromDate || '',
+      availableFromDate: String(availableFromDate || '').trim(),
       legalTermsAccepted: true,
       photos: photoUrls,
       videoUrl,
@@ -309,10 +315,12 @@ exports.getProperties = async (req, res, next) => {
 exports.createVisitOrder = async (req, res, next) => {
   try {
     const { propertyId, tenantName, tenantPhone, visitDate, legalTermsAccepted } = req.body;
+    const termsOk = legalTermsAccepted === true || legalTermsAccepted === 'true';
+
     if (!propertyId || !tenantName || !tenantPhone || !visitDate) {
       return res.status(400).json({ success: false, message: 'Name, phone, and visit date are required.' });
     }
-    if (!legalTermsAccepted) {
+    if (!termsOk) {
       return res.status(400).json({ success: false, message: 'Please accept the Legal Terms & Conditions first.' });
     }
 
@@ -331,10 +339,10 @@ exports.createVisitOrder = async (req, res, next) => {
       propertyId: property._id,
       tenantName: String(tenantName).trim(),
       tenantPhone: String(tenantPhone).trim(),
-      visitDate,
-      amount: VISIT_FEE,
+      visitDate: String(visitDate).trim(),
+      visitFee: VISIT_FEE,
       razorpayOrderId: order.id,
-      status: 'PENDING'
+      status: 'PENDING_PAYMENT'
     });
 
     res.json({
@@ -360,13 +368,13 @@ exports.verifyVisitPayment = async (req, res, next) => {
     const booking = await VisitBooking.findById(bookingId);
     if (!booking) return res.status(404).json({ success: false, message: 'Visit booking not found.' });
 
-    booking.status = 'PAID';
+    booking.status = 'PAID_SCHEDULED';
     booking.razorpayPaymentId = razorpay_payment_id;
     await booking.save();
 
     await Transaction.create({
       type: 'VISIT_FEE',
-      amount: VISIT_FEE,
+      amount: Number(booking.visitFee || VISIT_FEE),
       propertyId: booking.propertyId,
       razorpayOrderId: razorpay_order_id,
       razorpayPaymentId: razorpay_payment_id,
@@ -385,8 +393,10 @@ exports.verifyVisitPayment = async (req, res, next) => {
 exports.createDealLockOrder = async (req, res, next) => {
   try {
     const { propertyId, ownerPriorIntimationConfirmed, legalTermsAccepted } = req.body;
+    const intimationOk = ownerPriorIntimationConfirmed === true || ownerPriorIntimationConfirmed === 'true';
+    const termsOk = legalTermsAccepted === true || legalTermsAccepted === 'true';
 
-    if (!ownerPriorIntimationConfirmed || !legalTermsAccepted) {
+    if (!intimationOk || !termsOk) {
       return res.status(400).json({
         success: false,
         message: 'Prior intimation from the owner and acceptance of Legal Terms & Conditions are mandatory before locking the deal.'
@@ -468,7 +478,7 @@ exports.recordDirectAdvance = async (req, res, next) => {
   try {
     const { propertyId, advanceAmount, utrNumber } = req.body;
     const amt = Number(advanceAmount);
-    if (!propertyId || !amt || amt <= 0 || !utrNumber || !utrNumber.trim()) {
+    if (!propertyId || !amt || amt <= 0 || !utrNumber || !String(utrNumber).trim()) {
       return res.status(400).json({ success: false, message: 'Valid advance amount and UTR number are required.' });
     }
 
@@ -476,7 +486,7 @@ exports.recordDirectAdvance = async (req, res, next) => {
     if (!property) return res.status(404).json({ success: false, message: 'Property not found.' });
 
     property.directAdvanceAmount = amt;
-    property.directAdvanceUtr = utrNumber.trim();
+    property.directAdvanceUtr = String(utrNumber).trim();
     property.advanceCompleted = true;
     await property.save();
 
@@ -494,14 +504,14 @@ exports.requestReopen = async (req, res, next) => {
     const { id } = req.params;
     const { vacateReason, reopenFee } = req.body;
 
-    if (!vacateReason || !vacateReason.trim()) {
+    if (!vacateReason || !String(vacateReason).trim()) {
       return res.status(400).json({ success: false, message: 'Please provide the vacate reason.' });
     }
 
     const property = await Property.findById(id);
     if (!property) return res.status(404).json({ success: false, message: 'Property not found.' });
 
-    property.vacateReason = vacateReason.trim();
+    property.vacateReason = String(vacateReason).trim();
     property.reopenFee = Number(reopenFee || 250);
     property.reopenRequestedAt = new Date();
     property.status = 'REOPEN_PENDING';
@@ -523,7 +533,7 @@ exports.requestReopen = async (req, res, next) => {
 exports.getAdminDashboard = async (req, res, next) => {
   try {
     const properties = await Property.find().sort({ createdAt: -1 }).lean();
-    const visits = await VisitBooking.find({ status: 'PAID' })
+    const visits = await VisitBooking.find({ status: { $in: ['PAID_SCHEDULED', 'VISITED', 'PAID'] } })
       .populate('propertyId', 'title area')
       .sort({ createdAt: -1 })
       .lean();

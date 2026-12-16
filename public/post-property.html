@@ -120,40 +120,6 @@
       background: #FFFFFF;
     }
 
-    .quick-amenities-panel {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .quick-amenities-panel h3 { font-size: 0.95rem; font-weight: 700; color: var(--pine); margin-bottom: 12px; }
-
-    .amenity-checks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .amenity-chip-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .amenity-chip-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--pine); flex-shrink: 0; }
-
     .gps-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -250,7 +216,7 @@
       <span class="eyebrow">Verified Owner Onboarding</span>
       <h1>List Your House (10% Monthly Rent Fee)</h1>
       <p class="subtitle">
-        Select quick bill options and check facilities — no long manual paragraphs required.
+        Provide accurate property, owner, and location details to generate the 10% listing order and publish after admin review.
       </p>
 
       <div id="postErrorBanner" class="error-banner"></div>
@@ -262,116 +228,53 @@
         </div>
 
         <div class="form-group full">
-          <label for="area">Area / Location (Select or type new area)</label>
-          <input type="text" id="area" list="tekkaliAreasList" required placeholder="e.g. Tekkali Main Road or Tollusurupalli / Kotabommali" />
+          <label for="area">Area / Location</label>
+          <input type="text" id="area" list="tekkaliAreasList" required placeholder="e.g. Tekkali Main Road or Tollusurupalli Junction" />
           <datalist id="tekkaliAreasList">
+            <option value="Tekkali Main Road"></option>
+            <option value="Indira Nagar"></option>
             <option value="Old Bus Stand"></option>
             <option value="Railway Station Road"></option>
-            <option value="Tollusurupalli"></option>
-            <option value="Main Road"></option>
-            <option value="College Road"></option>
-            <option value="Kotabommali"></option>
+            <option value="Tollusurupalli Junction"></option>
           </datalist>
         </div>
 
         <div class="form-group full">
-          <label for="address">Exact Location / Street / Landmark / Door No.</label>
-          <input type="text" id="address" required placeholder="e.g. Near Rama Temple Lane, Door No. 4-12" />
+          <label for="exactAddress">Exact Location / Street / Landmark / Door No.</label>
+          <input type="text" id="exactAddress" required placeholder="e.g. Near Rama Temple Lane, Door No. 4-12" />
         </div>
 
         <div class="form-group">
-          <label for="propertyType">Property Type</label>
-          <select id="propertyType" required>
-            <option value="Single Room">Single / Bachelor Room</option>
-            <option value="1BHK">1BHK Portion</option>
-            <option value="2BHK" selected>2BHK House</option>
-            <option value="3BHK">3BHK / Independent House</option>
-            <option value="Commercial">Shop / Office Space</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="rent">Monthly Rent (₹)</label>
-          <input type="number" id="rent" required min="500" placeholder="e.g. 6500" />
-        </div>
-
-        <div class="form-group">
-          <label for="tenantPreference">Tenant Preference</label>
-          <select id="tenantPreference">
-            <option value="Family Only">Family Only</option>
-            <option value="Family / Bachelors" selected>Family / Bachelors</option>
-            <option value="Bachelors / Students">Bachelors / Students</option>
-          </select>
+          <label for="monthlyRent">Monthly Rent (₹)</label>
+          <input type="number" id="monthlyRent" required min="500" placeholder="e.g. 6500" />
         </div>
 
         <div class="form-group">
           <label for="availabilityWindow">Availability Window</label>
           <select id="availabilityWindow">
-            <option value="Available Now (Immediate)" selected>Available Now (Immediate)</option>
-            <option value="Available Within 15 Days">Available Within 15 Days</option>
-            <option value="Available Next Month">Available Next Month</option>
+            <option value="IMMEDIATE" selected>Immediate</option>
+            <option value="WITHIN_1_MONTH">Within 1 Month</option>
           </select>
         </div>
 
-        <div class="form-group full">
-          <label for="availableFrom">Expected Available From Date (Optional)</label>
-          <input type="date" id="availableFrom" />
+        <div class="form-group">
+          <label for="ownerName">Owner Full Name</label>
+          <input type="text" id="ownerName" required placeholder="Owner full name" />
         </div>
 
-        <div class="quick-amenities-panel full">
-          <h3>Quick Bills, Facilities &amp; Rules</h3>
+        <div class="form-group">
+          <label for="ownerPhone">Owner Mobile Number (10 Digits)</label>
+          <input type="tel" id="ownerPhone" required pattern="[0-9]{10}" placeholder="e.g. 9493583804" />
+        </div>
 
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="currentBillOption">Current Bill (Electricity)</label>
-              <select id="currentBillOption">
-                <option value="Tenant pays as per sub-meter" selected>Tenant pays as per sub-meter</option>
-                <option value="Included in monthly rent">Included in monthly rent</option>
-                <option value="Shared among portions">Shared among portions</option>
-              </select>
-            </div>
+        <div class="form-group">
+          <label for="ownerUpi">Owner UPI ID (Optional)</label>
+          <input type="text" id="ownerUpi" placeholder="e.g. owner@upi" />
+        </div>
 
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="waterBillOption">Water Bill</label>
-              <select id="waterBillOption">
-                <option value="Water included (Free)" selected>Water included (Free)</option>
-                <option value="Separate nominal water charge">Separate nominal water charge</option>
-                <option value="Shared water bill">Shared water bill</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="amenity-checks">
-            <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="24x7 Water" checked />
-              <span>24x7 Water</span>
-            </label>
-            <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="Two-Wheeler Parking" checked />
-              <span>Two-Wheeler Parking</span>
-            </label>
-            <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="Car Parking" />
-              <span>Car Parking</span>
-            </label>
-            <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="Separate Entrance" />
-              <span>Separate Entrance</span>
-            </label>
-            <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="Attached Bathroom" />
-              <span>Attached Bathroom</span>
-            </label>
-            <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="No Smoking / Pets" />
-              <span>No Smoking / Pets</span>
-            </label>
-          </div>
-
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="rules">Extra Note (Optional)</label>
-            <input type="text" id="rules" placeholder="Optional extra note (auto-combined with selections above)" />
-          </div>
+        <div class="form-group">
+          <label for="availableFromDate">Expected Available From Date (Optional)</label>
+          <input type="date" id="availableFromDate" />
         </div>
 
         <div class="gps-box full">
@@ -380,10 +283,10 @@
             <button type="button" class="btn btn-pine" onclick="fillCurrentGps()">Use Current GPS Location (Google Maps)</button>
           </div>
           <div class="form-group" style="margin-bottom:10px;">
-            <input type="text" id="gpsCoords" placeholder="e.g. 18.6134, 84.2345" />
+            <input type="text" id="gpsLocation" placeholder="e.g. 18.6134, 84.2345" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <input type="text" id="mapLink" placeholder="Google Maps Link (auto-generated or paste custom link)" />
+            <input type="text" id="googleMapsUrl" placeholder="Google Maps Link (auto-generated or paste custom link)" />
           </div>
         </div>
 
@@ -399,8 +302,8 @@
       </div>
 
       <div class="undertaking-box">
-        <label class="check-label" for="ownerDeclaration">
-          <input type="checkbox" id="ownerDeclaration" required />
+        <label class="check-label" for="legalTermsAccepted">
+          <input type="checkbox" id="legalTermsAccepted" required />
           <span>
             <strong>Legal Terms &amp; Undertaking:</strong> I declare that all property, location, availability, and ownership details are true and genuine. I agree that any false listing, double-dealing conflict, or breach of platform terms may attract legal action / dispute proceedings in an appropriate court of law under applicable Indian laws.
           </span>
@@ -435,7 +338,7 @@
       </div>
       <div class="policy-item" style="margin-bottom:0;">
         <strong>4. Vacate &amp; Re-Open Policy:</strong>
-        If a tenant vacates later (e.g. after 2 months), the owner logs in, submits the vacate reason, and requests re-open; admin approval restores AVAILABLE status.
+        If a tenant vacates later, the owner submits the vacate reason and requests re-open; admin approval restores AVAILABLE status.
       </div>
     </section>
   </main>
@@ -450,33 +353,21 @@
       banner.style.display = msg ? 'block' : 'none';
     }
 
-    function buildCombinedRules() {
-      const currentBill = document.getElementById('currentBillOption').value;
-      const waterBill = document.getElementById('waterBillOption').value;
-      const checkedAmenities = Array.from(document.querySelectorAll('.amenity-cb:checked')).map((el) => el.value);
-      const extraNote = document.getElementById('rules').value.trim();
-
-      const parts = [`Current: ${currentBill}`, `Water: ${waterBill}`];
-      if (checkedAmenities.length) parts.push(`Facilities: ${checkedAmenities.join(', ')}`);
-      if (extraNote) parts.push(extraNote);
-      return parts.join(' | ');
-    }
-
     function fillCurrentGps() {
       if (!navigator.geolocation) {
-        alert('Geolocation is not supported in this browser.');
+        showPostError('Geolocation is not supported in this browser.');
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude.toFixed(6);
           const lng = pos.coords.longitude.toFixed(6);
-          document.getElementById('gpsCoords').value = `${lat}, ${lng}`;
-          if (!document.getElementById('mapLink').value.trim()) {
-            document.getElementById('mapLink').value = `https://www.google.com/maps?q=${lat},${lng}`;
+          document.getElementById('gpsLocation').value = `${lat}, ${lng}`;
+          if (!document.getElementById('googleMapsUrl').value.trim()) {
+            document.getElementById('googleMapsUrl').value = `https://www.google.com/maps?q=${lat},${lng}`;
           }
         },
-        () => alert('Location permission denied. You can paste Google Maps link manually.')
+        () => showPostError('Location permission denied. You can enter GPS or Google Maps link manually.')
       );
     }
 
@@ -484,8 +375,9 @@
       e.preventDefault();
       showPostError('');
 
-      if (!document.getElementById('ownerDeclaration').checked) {
-        showPostError('Please accept the Legal Terms & Undertaking before submitting.');
+      const legalTermsAccepted = document.getElementById('legalTermsAccepted').checked;
+      if (!legalTermsAccepted) {
+        showPostError('Please tick the Legal Terms & Conditions agreement box before proceeding.');
         return;
       }
 
@@ -496,15 +388,16 @@
       const formData = new FormData();
       formData.append('title', document.getElementById('title').value.trim());
       formData.append('area', document.getElementById('area').value.trim());
-      formData.append('address', document.getElementById('address').value.trim());
-      formData.append('propertyType', document.getElementById('propertyType').value);
-      formData.append('rent', document.getElementById('rent').value);
-      formData.append('tenantPreference', document.getElementById('tenantPreference').value);
+      formData.append('exactAddress', document.getElementById('exactAddress').value.trim());
+      formData.append('gpsLocation', document.getElementById('gpsLocation').value.trim());
+      formData.append('googleMapsUrl', document.getElementById('googleMapsUrl').value.trim());
+      formData.append('monthlyRent', document.getElementById('monthlyRent').value.trim());
+      formData.append('ownerName', document.getElementById('ownerName').value.trim());
+      formData.append('ownerPhone', document.getElementById('ownerPhone').value.trim());
+      formData.append('ownerUpi', document.getElementById('ownerUpi').value.trim());
       formData.append('availabilityWindow', document.getElementById('availabilityWindow').value);
-      formData.append('availableFrom', document.getElementById('availableFrom').value);
-      formData.append('gpsCoords', document.getElementById('gpsCoords').value.trim());
-      formData.append('mapLink', document.getElementById('mapLink').value.trim());
-      formData.append('rules', buildCombinedRules());
+      formData.append('availableFromDate', document.getElementById('availableFromDate').value);
+      formData.append('legalTermsAccepted', 'true');
 
       const photoInput = document.getElementById('exteriorPhotoFile');
       for (let i = 0; i < Math.min(photoInput.files.length, 8); i++) {
@@ -516,18 +409,14 @@
         formData.append('video', videoInput.files[0]);
       }
 
-      const token = localStorage.getItem('tekkali_rental_token');
-      const headers = token ? { Authorization: `Bearer ${token}` } : {};
-
       try {
         const res = await fetch('/api/properties/order', {
           method: 'POST',
-          headers,
           body: formData
         });
         const data = await res.json().catch(() => ({}));
 
-        if (!res.ok) {
+        if (!res.ok || data.success === false) {
           showPostError(data.message || data.error || `Error (${res.status}) while creating listing order.`);
           return;
         }
@@ -535,7 +424,7 @@
         if (data.orderId && data.keyId && window.Razorpay) {
           const rzp = new Razorpay({
             key: data.keyId,
-            amount: data.amount,
+            amount: Number(data.ownerListingFee) * 100,
             currency: 'INR',
             name: 'Tekkali House Rentals',
             description: '10% Monthly Rent Listing Fee',
@@ -543,19 +432,20 @@
             handler: async function (response) {
               const verifyRes = await fetch('/api/properties/verify', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', ...headers },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  propertyId: data.propertyId || data.id,
+                  propertyId: data.propertyId,
                   razorpay_order_id: response.razorpay_order_id,
                   razorpay_payment_id: response.razorpay_payment_id,
                   razorpay_signature: response.razorpay_signature
                 })
               });
-              if (verifyRes.ok) {
-                alert('Listing fee verified! Property submitted for approval.');
+              const verifyData = await verifyRes.json().catch(() => ({}));
+              if (verifyRes.ok && verifyData.success !== false) {
+                alert(verifyData.message || 'Listing fee verified! Admin will review and publish LIVE.');
                 window.location.href = '/index.html';
               } else {
-                showPostError('Payment completed, but verification needs check.');
+                showPostError(verifyData.message || 'Payment completed, but verification failed.');
               }
             }
           });
@@ -563,10 +453,10 @@
           return;
         }
 
-        alert('Property submitted successfully!');
+        alert('Listing order created.');
         window.location.href = '/index.html';
       } catch (err) {
-        showPostError('Network error while submitting property. Please try again.');
+        showPostError('Server connection error while submitting property. Please try again.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Submit & Pay 10% Listing Fee';

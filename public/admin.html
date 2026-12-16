@@ -61,7 +61,7 @@
 
       <h3>Paid Site Visits (₹250 Each)</h3>
       <table>
-        <thead><tr><th>Tenant</th><th>Phone</th><th>Date</th><th>House</th><th>Payment ID</th></tr></thead>
+        <thead><tr><th>Tenant</th><th>Phone</th><th>Date</th><th>House</th><th>Fee</th><th>Payment ID</th></tr></thead>
         <tbody id="visitsBody"></tbody>
       </table>
 
@@ -89,7 +89,7 @@
     let latestProperties = [];
 
     function escapeHtml(str = '') {
-      return String(str).replace(/[&<>"']/g, (m) => ({
+      return String(str ?? '').replace(/[&<>"']/g, (m) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
@@ -107,16 +107,22 @@
 
     async function loginAdmin() {
       passcode = document.getElementById('passInput').value;
-      const res = await fetch('/api/admin/dashboard', {
-        headers: { 'x-admin-passcode': passcode }
-      });
-      const data = await res.json();
-      if (!data.success) return alert(data.message);
+      try {
+        const res = await fetch('/api/admin/dashboard', {
+          headers: { 'x-admin-passcode': passcode }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          return alert(data.message || `Unauthorized or server error (${res.status})`);
+        }
 
-      document.getElementById('loginBox').style.display = 'none';
-      document.getElementById('dashBox').style.display = 'block';
-      latestProperties = data.properties || [];
-      renderDash(data);
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('dashBox').style.display = 'block';
+        latestProperties = data.properties || [];
+        renderDash(data);
+      } catch (err) {
+        alert('Server connection error while loading admin dashboard.');
+      }
     }
 
     function openMedia(id) {
@@ -132,7 +138,7 @@
         `| <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`;
 
       document.getElementById('mediaBookingInfo').innerHTML = p.lockedByTenantName
-        ? `<strong>Booked Tenant:</strong> ${escapeHtml(p.lockedByTenantName)} | <strong>Phone:</strong> ${escapeHtml(p.lockedByTenantPhone || '-')} | <strong>Deal Lock Fee:</strong> ₹${p.dealLockFee || 0} (${escapeHtml(p.dealPaymentId || '-')})`
+        ? `<strong>Booked Tenant:</strong> ${escapeHtml(p.lockedByTenantName)} | <strong>Phone:</strong> ${escapeHtml(p.lockedByTenantPhone || '-')} | <strong>Deal Lock Fee:</strong> ₹${Number(p.dealLockFee || 0)} (${escapeHtml(p.dealPaymentId || '-')})`
         : '<strong>Booked Tenant:</strong> Not booked yet';
 
       const photosHtml = (p.photos && p.photos.length)
@@ -148,12 +154,12 @@
     }
 
     function renderDash(data) {
-      const s = data.summary;
+      const s = data.summary || {};
       document.getElementById('statsRow').innerHTML = `
-        <div class="stat-card"><strong>Total Earnings:</strong> ₹${s.totalPlatformEarnings}</div>
-        <div class="stat-card"><strong>Owner 10% Fees:</strong> ₹${s.ownerEarnings}</div>
-        <div class="stat-card"><strong>Deal Lock 10%:</strong> ₹${s.dealEarnings}</div>
-        <div class="stat-card"><strong>₹250 Visit Fees:</strong> ₹${s.visitEarnings}</div>
+        <div class="stat-card"><strong>Total Earnings:</strong> ₹${Number(s.totalPlatformEarnings || 0)}</div>
+        <div class="stat-card"><strong>Owner 10% Fees:</strong> ₹${Number(s.ownerEarnings || 0)}</div>
+        <div class="stat-card"><strong>Deal Lock 10%:</strong> ₹${Number(s.dealEarnings || 0)}</div>
+        <div class="stat-card"><strong>₹250 Visit Fees:</strong> ₹${Number(s.visitEarnings || 0)}</div>
       `;
 
       document.getElementById('visitsBody').innerHTML = (data.visits || []).map((v) => `
@@ -162,6 +168,7 @@
           <td>${escapeHtml(v.tenantPhone)}</td>
           <td>${escapeHtml(v.visitDate)}</td>
           <td>${v.propertyId ? escapeHtml(v.propertyId.title) + ' (' + escapeHtml(v.propertyId.area) + ')' : '-'}</td>
+          <td>₹${Number(v.visitFee ?? v.amount ?? 250)}</td>
           <td>${escapeHtml(v.razorpayPaymentId || '-')}</td>
         </tr>
       `).join('');
@@ -175,7 +182,7 @@
           ? `<div class="tenant-pill">
                <strong>${escapeHtml(p.lockedByTenantName)}</strong><br/>
                Phone: <strong>${escapeHtml(p.lockedByTenantPhone || '-')}</strong><br/>
-               Lock Fee: ₹${p.dealLockFee || 0}<br/>
+               Lock Fee: ₹${Number(p.dealLockFee || 0)}<br/>
                <small>Pay ID: ${escapeHtml(p.dealPaymentId || '-')}</small>
              </div>`
           : '<span style="color:#64748b;">Not booked yet</span>';
@@ -194,20 +201,20 @@
             </td>
             <td>${tenantHtml}</td>
             <td>
-              Rent: ₹${p.monthlyRent}<br/>
-              Owner Fee: ₹${p.ownerListingFee} (${p.ownerPaid ? 'Paid' : 'Unpaid'})
+              Rent: ₹${Number(p.monthlyRent || 0)}<br/>
+              Owner Fee: ₹${Number(p.ownerListingFee || 0)} (${p.ownerPaid ? 'Paid' : 'Unpaid'})
             </td>
             <td>
-              <button class="btn-media" onclick="openMedia('${p._id}')">Inspect (${(p.photos || []).length}P${p.videoUrl ? '+V' : ''})</button>
+              <button class="btn-media" onclick="openMedia('${escapeHtml(p._id)}')">Inspect (${(p.photos || []).length}P${p.videoUrl ? '+V' : ''})</button>
             </td>
             <td>
               <strong>${escapeHtml(statusLabel)}</strong>
               ${p.vacateReason ? `<br/><small>Reason: ${escapeHtml(p.vacateReason)}</small>` : ''}
             </td>
-            <td>${p.advanceCompleted ? '₹' + p.directAdvanceAmount + ' | UTR: ' + escapeHtml(p.directAdvanceUtr) : '-'}</td>
+            <td>${p.advanceCompleted ? '₹' + Number(p.directAdvanceAmount || 0) + ' | UTR: ' + escapeHtml(p.directAdvanceUtr) : '-'}</td>
             <td>
-              ${canApprove ? `<button class="btn-approve" onclick="approveProp('${p._id}')">Approve LIVE</button>` : ''}
-              <button class="btn-del" onclick="deleteProp('${p._id}')">Delete</button>
+              ${canApprove ? `<button class="btn-approve" onclick="approveProp('${escapeHtml(p._id)}')">Approve LIVE</button>` : ''}
+              <button class="btn-del" onclick="deleteProp('${escapeHtml(p._id)}')">Delete</button>
             </td>
           </tr>
         `;
@@ -215,23 +222,23 @@
     }
 
     async function approveProp(id) {
-      const res = await fetch(`/api/admin/properties/${id}/approve`, {
+      const res = await fetch(`/api/admin/properties/${encodeURIComponent(id)}/approve`, {
         method: 'PATCH',
         headers: { 'x-admin-passcode': passcode }
       });
-      const json = await res.json();
-      alert(json.message);
+      const json = await res.json().catch(() => ({}));
+      alert(json.message || 'Updated');
       loginAdmin();
     }
 
     async function deleteProp(id) {
       if (!confirm('Are you sure you want to permanently delete this property?')) return;
-      const res = await fetch(`/api/admin/properties/${id}`, {
+      const res = await fetch(`/api/admin/properties/${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: { 'x-admin-passcode': passcode }
       });
-      const json = await res.json();
-      alert(json.message);
+      const json = await res.json().catch(() => ({}));
+      alert(json.message || 'Deleted');
       loginAdmin();
     }
   </script>
