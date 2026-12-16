@@ -120,6 +120,39 @@
       background: #FFFFFF;
     }
 
+    .quick-amenities-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quick-amenities-panel h3 { font-size: 0.95rem; font-weight: 700; color: var(--pine); margin-bottom: 12px; }
+
+    .amenity-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .amenity-chip-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .amenity-chip-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--pine); flex-shrink: 0; }
+
     .gps-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -277,6 +310,47 @@
           <input type="date" id="availableFromDate" />
         </div>
 
+        <div class="quick-amenities-panel full">
+          <h3>Quick Bills &amp; Facilities Selection (Optional Helper)</h3>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="currentBillOption">Current Bill (Electricity)</label>
+              <select id="currentBillOption">
+                <option value="Sub-meter bill by tenant" selected>Sub-meter bill by tenant</option>
+                <option value="Included in rent">Included in rent</option>
+                <option value="Shared among portions">Shared among portions</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="waterBillOption">Water Bill</label>
+              <select id="waterBillOption">
+                <option value="Water included (Free)" selected>Water included (Free)</option>
+                <option value="Nominal water charge">Nominal water charge</option>
+                <option value="Shared water bill">Shared water bill</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="amenity-checks">
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="24x7 Water" checked />
+              <span>24x7 Water</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Two-Wheeler Parking" checked />
+              <span>Two-Wheeler Parking</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Car Parking" />
+              <span>Car Parking</span>
+            </label>
+            <label class="amenity-chip-label">
+              <input type="checkbox" class="amenity-cb" value="Separate Entrance" />
+              <span>Separate Entrance</span>
+            </label>
+          </div>
+        </div>
+
         <div class="gps-box full">
           <div class="gps-top">
             <label style="margin:0;">Google GPS Coordinates or Google Maps Link (Optional)</label>
@@ -334,7 +408,7 @@
       </div>
       <div class="policy-item">
         <strong>3. Refund Policy:</strong>
-        Once a listing goes LIVE or a ₹250 visit / 10% deal lock service is processed, platform fees are non-refundable unless unavailable prior to confirmation.
+        Once a listing goes LIVE or a ₹250 visit / 10% deal lock service is processed, platform fees are non-refundable unless unavailable prior to confirmation. Approved refunds credit within 5–7 working days.
       </div>
       <div class="policy-item" style="margin-bottom:0;">
         <strong>4. Vacate &amp; Re-Open Policy:</strong>
