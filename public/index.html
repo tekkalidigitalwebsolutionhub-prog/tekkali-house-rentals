@@ -81,14 +81,15 @@
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.55;
+      padding-bottom: 76px;
     }
 
     h1, h2, h3, .brand-title { font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif; }
     a { color: inherit; text-decoration: none; }
 
     header {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -99,49 +100,51 @@
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--pine);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-size: 1.26rem; font-weight: 800; color: var(--pine); letter-spacing: -0.3px; line-height: 1.15; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--pine); letter-spacing: -0.3px; line-height: 1.15; }
     .brand-title span { color: var(--amber-dark); }
-    .brand-sub { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
       border: 1px solid transparent;
       transition: all 0.2s ease;
       font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      white-space: nowrap;
     }
 
     .btn-primary { background: var(--pine); color: #FFFFFF; }
@@ -157,9 +160,9 @@
       background: var(--pine-soft);
       color: var(--pine);
       border: 1px solid #B7D4C5;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       display: none;
       align-items: center;
@@ -169,7 +172,7 @@
     .hero {
       background: linear-gradient(135deg, #133124 0%, #1B4332 62%, #2D5A45 100%);
       color: #FFFFFF;
-      padding: 50px 20px 66px;
+      padding: 36px 16px 52px;
     }
 
     .hero-inner {
@@ -177,7 +180,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.35fr 0.95fr;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
     }
 
@@ -188,78 +191,78 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #FDE68A;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.5px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.4px; margin-bottom: 12px; }
     .hero h1 span { color: #FCD34D; }
-    .hero p { color: #E6EFEA; font-size: 1rem; max-width: 630px; margin-bottom: 24px; }
-    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero p { color: #E6EFEA; font-size: 0.95rem; max-width: 630px; margin-bottom: 20px; }
+    .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .hero-stats-card {
       background: rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 18px;
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .stat-line { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .stat-line { display: flex; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
     .stat-line:last-child { border-bottom: none; padding-bottom: 0; }
-    .stat-num { background: var(--amber); color: #FFFFFF; font-weight: 800; font-size: 0.76rem; padding: 4px 10px; border-radius: 8px; white-space: nowrap; margin-top: 2px; }
-    .stat-line strong { display: block; font-size: 0.94rem; color: #FFFFFF; }
-    .stat-line span { font-size: 0.82rem; color: #DCE8E2; }
+    .stat-num { background: var(--amber); color: #FFFFFF; font-weight: 800; font-size: 0.72rem; padding: 4px 8px; border-radius: 7px; white-space: nowrap; margin-top: 2px; }
+    .stat-line strong { display: block; font-size: 0.9rem; color: #FFFFFF; }
+    .stat-line span { font-size: 0.8rem; color: #DCE8E2; }
 
-    .filters-wrap { max-width: 1200px; margin: -32px auto 32px; padding: 0 20px; position: relative; z-index: 20; }
+    .filters-wrap { max-width: 1200px; margin: -24px auto 26px; padding: 0 16px; position: relative; z-index: 20; }
 
     .filters-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1fr auto;
-      gap: 12px;
+      grid-template-columns: 2fr 1.2fr 1.2fr auto;
+      gap: 10px;
       box-shadow: var(--shadow-lg);
     }
 
     .filters-box input, .filters-box select {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: var(--surface-alt);
       color: var(--text-main);
       font-family: inherit;
     }
 
-    .listings-section { max-width: 1200px; margin: 0 auto 52px; padding: 0 20px; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-    .section-header h2 { font-size: 1.55rem; font-weight: 800; color: var(--pine); }
+    .listings-section { max-width: 1200px; margin: 0 auto 44px; padding: 0 16px; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .section-header h2 { font-size: 1.4rem; font-weight: 800; color: var(--pine); }
 
     .count-tag {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--pine);
       background: var(--pine-soft);
       border: 1px solid #C5DDD0;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-weight: 700;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
@@ -269,71 +272,131 @@
 
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
-    .media-box { position: relative; background: #133124; height: 230px; overflow: hidden; }
-    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-box {
+      position: relative;
+      background: #133124;
+      height: 215px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .media-tabs { position: absolute; bottom: 10px; left: 10px; display: flex; gap: 6px; z-index: 5; }
-    .media-tab {
+    .media-count-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
       background: rgba(19, 49, 36, 0.88);
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      cursor: pointer;
     }
-    .media-tab.active { background: var(--amber); border-color: var(--amber); }
 
     .status-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 5px 12px;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
     }
     .status-available { background: var(--pine); color: #FFFFFF; }
     .status-booked { background: #B91C1C; color: #FFFFFF; }
 
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card-title { font-size: 1.12rem; font-weight: 700; color: var(--text-main); }
-    .rent-price { font-size: 1.18rem; font-weight: 800; color: var(--amber-dark); white-space: nowrap; }
-    .rent-price span { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; cursor: pointer; }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--text-main); }
+    .rent-price { font-size: 1.12rem; font-weight: 800; color: var(--amber-dark); white-space: nowrap; }
+    .rent-price span { font-size: 0.76rem; font-weight: 500; color: var(--text-muted); }
 
-    .meta-row { display: flex; flex-wrap: wrap; gap: 7px; font-size: 0.82rem; }
-    .chip { background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-weight: 600; color: var(--text-sub); }
-    .rules-box { background: var(--surface-alt); border-left: 3px solid var(--amber); border-radius: 8px; padding: 10px 12px; font-size: 0.83rem; color: var(--text-sub); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; }
+    .chip { background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 9px; border-radius: 8px; font-weight: 600; color: var(--text-sub); }
+    .chip.utr-chip { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+
     .card-actions { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .trust-section { max-width: 1200px; margin: 0 auto 44px; padding: 0 20px; }
-    .trust-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 36px 28px; box-shadow: var(--shadow-sm); }
-    .trust-header { text-align: center; max-width: 720px; margin: 0 auto 28px; }
-    .trust-eyebrow { display: inline-block; background: var(--amber-soft); color: var(--amber-dark); font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; }
-    .trust-header h2 { font-size: 1.7rem; font-weight: 800; color: var(--pine); margin-bottom: 8px; }
-    .trust-header p { color: var(--text-muted); font-size: 0.95rem; }
-    .trust-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .t-card { background: var(--bg-page); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-    .t-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--pine-soft); color: var(--pine); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; }
-    .t-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
-    .t-card p { font-size: 0.86rem; color: var(--text-sub); }
+    .pagination-bar {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    .seo-guide { max-width: 1200px; margin: 0 auto 36px; padding: 0 20px; }
-    .seo-panel { background: var(--pine-soft); border: 1px solid #C5DDD0; border-radius: 20px; padding: 28px; }
-    .seo-panel h2 { font-size: 1.42rem; font-weight: 800; color: var(--pine); margin-bottom: 10px; }
-    .seo-panel p { color: var(--text-sub); font-size: 0.94rem; margin-bottom: 16px; }
-    .area-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .area-tags span { background: #FFFFFF; border: 1px solid #B7D4C5; color: var(--pine); padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+    /* Media Gallery Modal */
+    .gallery-main {
+      background: #111827;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-main img, .gallery-main video {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      display: block;
+    }
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .thumb-btn {
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 68px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--pine);
+      overflow: hidden;
+    }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+    .thumb-btn.active { border-color: var(--amber); background: var(--amber-soft); }
 
-    .compliance-section { max-width: 1200px; margin: 0 auto 52px; padding: 0 20px; }
+    .trust-section { max-width: 1200px; margin: 0 auto 36px; padding: 0 16px; }
+    .trust-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px 18px; box-shadow: var(--shadow-sm); }
+    .trust-header { text-align: center; max-width: 720px; margin: 0 auto 22px; }
+    .trust-eyebrow { display: inline-block; background: var(--amber-soft); color: var(--amber-dark); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase; }
+    .trust-header h2 { font-size: 1.45rem; font-weight: 800; color: var(--pine); margin-bottom: 6px; }
+    .trust-header p { color: var(--text-muted); font-size: 0.9rem; }
+    .trust-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .t-card { background: var(--bg-page); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .t-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--pine-soft); color: var(--pine); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem; margin-bottom: 10px; }
+    .t-card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
+    .t-card p { font-size: 0.84rem; color: var(--text-sub); }
+
+    .seo-guide { max-width: 1200px; margin: 0 auto 30px; padding: 0 16px; }
+    .seo-panel { background: var(--pine-soft); border: 1px solid #C5DDD0; border-radius: 18px; padding: 22px 18px; }
+    .seo-panel h2 { font-size: 1.28rem; font-weight: 800; color: var(--pine); margin-bottom: 8px; }
+    .seo-panel p { color: var(--text-sub); font-size: 0.9rem; margin-bottom: 14px; }
+    .area-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .area-tags span { background: #FFFFFF; border: 1px solid #B7D4C5; color: var(--pine); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+
+    .compliance-section { max-width: 1200px; margin: 0 auto 40px; padding: 0 16px; }
     .compliance-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 30px 28px;
+      border-radius: 18px;
+      padding: 22px 18px;
       box-shadow: var(--shadow-sm);
     }
     .compliance-head {
@@ -341,43 +404,43 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .compliance-head h2 { font-size: 1.38rem; font-weight: 800; color: var(--pine); }
+    .compliance-head h2 { font-size: 1.25rem; font-weight: 800; color: var(--pine); }
     .compliance-badge {
       background: var(--pine-soft);
       color: var(--pine);
       border: 1px solid #C5DDD0;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
-    .compliance-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
+    .compliance-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
     .policy-block {
       background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
     .policy-block:last-child { margin-bottom: 0; }
-    .policy-block h3 { font-size: 1rem; font-weight: 800; color: var(--pine); margin-bottom: 8px; }
-    .policy-list { padding-left: 18px; font-size: 0.87rem; color: var(--text-sub); }
-    .policy-list li { margin-bottom: 6px; }
+    .policy-block h3 { font-size: 0.96rem; font-weight: 800; color: var(--pine); margin-bottom: 6px; }
+    .policy-list { padding-left: 16px; font-size: 0.84rem; color: var(--text-sub); }
+    .policy-list li { margin-bottom: 5px; }
     .identity-box {
       background: linear-gradient(180deg, #F3F8F5 0%, #FFFFFF 100%);
       border: 1px solid #C5DDD0;
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 16px;
     }
-    .identity-box h3 { font-size: 1.05rem; font-weight: 800; color: var(--pine); margin-bottom: 12px; }
-    .id-row { padding: 9px 0; border-bottom: 1px dashed #D1DDD6; font-size: 0.88rem; color: var(--text-sub); }
+    .identity-box h3 { font-size: 1rem; font-weight: 800; color: var(--pine); margin-bottom: 10px; }
+    .id-row { padding: 8px 0; border-bottom: 1px dashed #D1DDD6; font-size: 0.85rem; color: var(--text-sub); }
     .id-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .id-row strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
+    .id-row strong { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
     .id-row span, .id-row a { font-weight: 700; color: var(--text-main); }
     .id-row a { color: var(--pine); text-decoration: underline; }
 
@@ -389,7 +452,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 200;
     }
     .modal-backdrop.open { display: flex; }
@@ -397,27 +460,27 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       width: 100%;
-      max-width: 480px;
-      padding: 24px;
+      max-width: 520px;
+      padding: 20px;
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
     }
 
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-header h3 { font-size: 1.26rem; font-weight: 800; color: var(--pine); }
-    .close-btn { background: var(--surface-alt); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .modal-header h3 { font-size: 1.18rem; font-weight: 800; color: var(--pine); }
+    .close-btn { background: var(--surface-alt); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
 
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: var(--surface-alt);
       font-family: inherit;
     }
@@ -425,15 +488,15 @@
     .terms-box {
       background: #FFFBEB;
       border: 1px solid #FDE68A;
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 12px;
-      font-size: 0.82rem;
+      border-radius: 11px;
+      padding: 10px 11px;
+      margin-bottom: 11px;
+      font-size: 0.8rem;
       color: var(--text-sub);
     }
 
-    .terms-check-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 8px; cursor: pointer; color: var(--text-main); font-weight: 600; }
-    .terms-check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--pine); flex-shrink: 0; }
+    .terms-check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; cursor: pointer; color: var(--text-main); font-weight: 600; }
+    .terms-check-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--pine); flex-shrink: 0; }
 
     .inline-error {
       color: #B91C1C;
@@ -447,41 +510,66 @@
       display: none;
     }
 
-    .tab-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: var(--surface-alt); padding: 5px; border-radius: 12px; }
-    .tab-switch button { border: none; padding: 9px; border-radius: 9px; font-weight: 700; cursor: pointer; background: transparent; color: var(--text-sub); }
+    .saved-utr-banner {
+      color: #065F46;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .tab-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; background: var(--surface-alt); padding: 4px; border-radius: 11px; }
+    .tab-switch button { border: none; padding: 8px; border-radius: 8px; font-weight: 700; cursor: pointer; background: transparent; color: var(--text-sub); }
     .tab-switch button.active { background: var(--surface); color: var(--pine); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
 
-    .notice-box { background: var(--pine-soft); color: var(--pine); border: 1px solid #C5DDD0; padding: 10px 13px; border-radius: 11px; font-size: 0.84rem; font-weight: 500; margin-bottom: 12px; }
-    .help-faq-item { background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; color: var(--text-sub); }
-    .help-faq-item strong { display: block; color: var(--text-main); margin-bottom: 3px; }
+    .notice-box { background: var(--pine-soft); color: var(--pine); border: 1px solid #C5DDD0; padding: 9px 12px; border-radius: 10px; font-size: 0.83rem; font-weight: 500; margin-bottom: 11px; }
+    .help-faq-item { background: var(--bg-page); border: 1px solid var(--border); border-radius: 11px; padding: 11px; margin-bottom: 9px; font-size: 0.83rem; color: var(--text-sub); }
+    .help-faq-item strong { display: block; color: var(--text-main); margin-bottom: 2px; }
 
     .floating-help-btn {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 14px;
+      bottom: 14px;
       z-index: 150;
       background: var(--amber);
       color: #FFFFFF;
-      border: none;
+      border: 2px solid #FFFFFF;
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 10px 16px;
       font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 12px 26px rgba(180, 83, 9, 0.32);
+      font-size: 0.82rem;
+      box-shadow: 0 10px 22px rgba(180, 83, 9, 0.35);
       cursor: pointer;
     }
     .floating-help-btn:hover { background: var(--amber-dark); }
 
-    .empty-state { text-align: center; padding: 52px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; color: var(--text-muted); }
+    .empty-state { text-align: center; padding: 44px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; color: var(--text-muted); }
 
-    footer { background: var(--pine-dark); color: #E6EFEA; padding: 32px 20px; font-size: 0.86rem; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    footer { background: var(--pine-dark); color: #E6EFEA; padding: 24px 16px; font-size: 0.84rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .footer-inner a { color: #FCD34D; text-decoration: underline; }
 
     @media (max-width: 900px) {
       .hero-inner { grid-template-columns: 1fr; }
       .filters-box { grid-template-columns: 1fr; }
       .compliance-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container { padding: 10px 12px; }
+      .brand-title { font-size: 1.02rem; }
+      .brand-sub { display: none; }
+      .nav-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .nav-actions .btn { padding: 8px 10px; font-size: 0.78rem; width: 100%; }
+      .hero { padding: 26px 14px 40px; }
+      .hero h1 { font-size: 1.52rem; }
+      .hero p { font-size: 0.88rem; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .media-box { height: 195px; }
     }
   </style>
 </head>
@@ -498,14 +586,14 @@
       </a>
 
       <div class="nav-actions">
-        <a href="#policiesContact" class="btn btn-outline">Refund Policy &amp; Contact</a>
+        <a href="#policiesContact" class="btn btn-outline">Policy &amp; Contact</a>
         <button type="button" class="btn btn-outline" onclick="openHelpModal()">Help &amp; Support</button>
         <div id="userPill" class="user-pill">
           <span id="userPillName">User</span>
           <button type="button" onclick="logoutUser()" style="background:none;border:none;color:#B91C1C;font-weight:700;cursor:pointer;">Logout</button>
         </div>
-        <button type="button" id="authBtn" class="btn btn-outline" onclick="openAuthModal()">Tenant / Owner Login</button>
-        <a href="/post-property.html" class="btn btn-primary">+ Post Property (Owners)</a>
+        <button type="button" id="authBtn" class="btn btn-outline" onclick="openAuthModal()">Login / Register</button>
+        <a href="/post-property.html" class="btn btn-primary">+ Post Property</a>
       </div>
     </div>
   </header>
@@ -516,7 +604,7 @@
         <span class="hero-badge">&#10003; Verified Tekkali Rental Portal &bull; Photo &amp; Video Preview</span>
         <h1>Find Verified <span>Nearby Rental Rooms</span> &amp; Houses in Tekkali</h1>
         <p>
-          Stop wasting time visiting unverified properties. Inspect real exterior photos, interior walkthrough videos, monthly rent, and exact Google Maps locations across Tekkali before booking a visit or locking your home.
+          Stop wasting time visiting unverified properties. Tap any house to inspect all photos and walkthrough videos, monthly rent, and exact Google Maps locations across Tekkali.
         </p>
         <div class="hero-cta-row">
           <a href="#listingsAnchor" class="btn btn-amber">Browse Available Rooms</a>
@@ -528,22 +616,22 @@
         <div class="stat-line">
           <span class="stat-num">STEP 1</span>
           <div>
-            <strong>Watch Exterior Photo + Interior Video</strong>
-            <span>Check actual room light, flooring, kitchen &amp; bathroom condition online before stepping out.</span>
+            <strong>Tap House for All Photos + Video</strong>
+            <span>View all uploaded exterior/interior photos and walkthrough video in one gallery.</span>
           </div>
         </div>
         <div class="stat-line">
           <span class="stat-num">STEP 2</span>
           <div>
-            <strong>Check Exact Maps Location &amp; Rules</strong>
+            <strong>Check Exact Maps Location</strong>
             <span>Know distance from Old Bus Stand, Railway Station, College Road &amp; Tollusurupalli.</span>
           </div>
         </div>
         <div class="stat-line">
           <span class="stat-num">STEP 3</span>
           <div>
-            <strong>₹250 Guided Visit or Instant Deal Lock</strong>
-            <span>Transparent booking with official payment receipt &amp; zero fake listings.</span>
+            <strong>₹250 Visit Slot or Deal Lock</strong>
+            <span>Choose preferred date &amp; time slot or record direct advance UTR cleanly.</span>
           </div>
         </div>
       </div>
@@ -552,8 +640,8 @@
 
   <section class="filters-wrap" aria-label="Search Rental Rooms" id="listingsAnchor">
     <div class="filters-box">
-      <input type="text" id="searchInput" placeholder="Search area, landmark, 1BHK, 2BHK, bachelor room..." oninput="applyFilters()" />
-      <select id="areaFilter" onchange="applyFilters()">
+      <input type="text" id="searchInput" placeholder="Search area, landmark, 1BHK, 2BHK, bachelor room..." oninput="onFilterChange()" />
+      <select id="areaFilter" onchange="onFilterChange()">
         <option value="ALL">All Tekkali Areas</option>
         <option value="Tekkali Main Road">Tekkali Main Road</option>
         <option value="Indira Nagar">Indira Nagar</option>
@@ -561,7 +649,7 @@
         <option value="Railway Station Road">Railway Station Road</option>
         <option value="Tollusurupalli Junction">Tollusurupalli Junction</option>
       </select>
-      <select id="availabilityFilter" onchange="applyFilters()">
+      <select id="availabilityFilter" onchange="onFilterChange()">
         <option value="ALL">All Availability</option>
         <option value="AVAILABLE_NOW" selected>Available Now</option>
         <option value="WITHIN_1_MONTH">Within 1 Month</option>
@@ -577,6 +665,11 @@
       <span id="listingCount" class="count-tag">Loading properties...</span>
     </div>
     <div id="housesGrid" class="grid"></div>
+    <div id="paginationBar" class="pagination-bar" style="display:none;">
+      <button type="button" id="prevPageBtn" class="btn btn-outline" onclick="changePage(-1)">← Previous</button>
+      <span id="pageInfoText" class="count-tag">Page 1 of 1</span>
+      <button type="button" id="nextPageBtn" class="btn btn-outline" onclick="changePage(1)">Next →</button>
+    </div>
   </main>
 
   <section class="trust-section" aria-label="Why Trust Tekkali House Rentals">
@@ -596,18 +689,18 @@
         </div>
         <div class="t-card">
           <div class="t-icon">02</div>
-          <h3>Real Exterior Photo + Interior Video</h3>
-          <p>No stock pictures. Watch actual walkthrough videos of rooms, kitchen, and surroundings right from your mobile before visiting.</p>
+          <h3>All Photos + Interior Walkthrough Video</h3>
+          <p>Tap any house card to browse every uploaded photo and play the walkthrough video before scheduling a visit.</p>
         </div>
         <div class="t-card">
           <div class="t-icon">03</div>
-          <h3>Clear Rent, Bills &amp; House Rules</h3>
-          <p>Monthly rent, current/water bill info, family/bachelor preference, and parking terms are shown upfront with zero hidden charges.</p>
+          <h3>Clear Rent &amp; Slot Scheduling</h3>
+          <p>Monthly rent, availability window, and preferred date &amp; time slots are shown clearly without clutter.</p>
         </div>
         <div class="t-card">
           <div class="t-icon">04</div>
           <h3>Official Digital Receipt &amp; Local Desk</h3>
-          <p>Operated under Tekkali Digital &amp; Web Solutions Hub with instant payment tracking and direct phone/WhatsApp support.</p>
+          <p>Operated under Tekkali Digital &amp; Web Solutions Hub with direct phone/WhatsApp support.</p>
         </div>
       </div>
     </div>
@@ -686,6 +779,24 @@
 
   <button type="button" class="floating-help-btn" onclick="openHelpModal()">Need Help?</button>
 
+  <!-- Full Photos & Walkthrough Video Modal -->
+  <div id="mediaGalleryModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="galleryTitle">House Photos &amp; Video</h3>
+        <button type="button" class="close-btn" onclick="closeMediaGallery()">&times;</button>
+      </div>
+      <div id="gallerySubtitle" class="notice-box"></div>
+      <div id="galleryStage" class="gallery-main"></div>
+      <div id="galleryThumbs" class="thumb-strip"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <a id="galleryMapBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">View Area Map</a>
+        <button type="button" id="galleryBookBtn" class="btn btn-primary">Book Visit / Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
   <div id="helpModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -694,16 +805,16 @@
       </div>
       <div class="notice-box">Quick assistance for Tenants &amp; House Owners in Tekkali, Tollusurupalli, Old Bus Stand &amp; Railway Station Road.</div>
       <div class="help-faq-item">
+        <strong>How do I see all photos &amp; walkthrough video?</strong>
+        Tap on any house photo or title to open the full photo &amp; video gallery.
+      </div>
+      <div class="help-faq-item">
         <strong>How does Site Visit work?</strong>
-        Select any available room/house, choose Physical Site Visit (₹250), pick your date &amp; time, accept legal terms, pay via Razorpay, and coordinate your visit.
+        Select Physical Site Visit (₹250), pick your date &amp; time slot, accept legal terms, and pay via Razorpay.
       </div>
       <div class="help-faq-item">
-        <strong>How does Deal Lock &amp; Refund work?</strong>
-        Choose Lock Deal (10% monthly rent fee) with prior owner intimation or record direct advance UTR. Approved refunds credit within 5–7 working days.
-      </div>
-      <div class="help-faq-item">
-        <strong>How do House Owners list a room or 1BHK/2BHK?</strong>
-        Click "+ Post Property (Owners)" in the header, select quick current/water bill options &amp; facilities, upload photos/video, and submit.
+        <strong>How does Direct Advance &amp; UTR work?</strong>
+        Enter advance amount and UTR ID and tap "Record Direct Advance / UTR" — a green saved confirmation with your UTR will appear immediately.
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
         <a href="tel:9493583804" class="btn btn-primary">Call 9493583804</a>
@@ -723,6 +834,7 @@
     </div>
   </div>
 
+  <!-- Auth Modal -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -775,6 +887,7 @@
     </div>
   </div>
 
+  <!-- Booking Modal -->
   <div id="bookingModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
@@ -838,7 +951,7 @@
         </label>
       </div>
 
-      <div id="payableBox" class="rules-box" style="margin-bottom:12px;font-weight:700;color:var(--text-main);">
+      <div id="payableBox" class="notice-box" style="font-weight:700;">
         Site Visit Fee: ₹250
       </div>
 
@@ -853,7 +966,8 @@
           <label>Direct Advance / UTR Reference ID</label>
           <input type="text" id="manualUtr" placeholder="Enter UTR / Transaction ID" />
         </div>
-        <button type="button" class="btn btn-amber" style="width:100%;" onclick="submitDirectAdvance()">Record Direct Advance / UTR</button>
+        <button type="button" id="saveUtrBtn" class="btn btn-amber" style="width:100%;" onclick="submitDirectAdvance()">Record Direct Advance / UTR</button>
+        <div id="savedUtrBanner" class="saved-utr-banner"></div>
       </div>
     </div>
   </div>
@@ -870,9 +984,13 @@
   </footer>
 
   <script>
-    let allHouses = [];
+    const PAGE_LIMIT = 12;
+    let visibleHouses = [];
     let selectedHouse = null;
+    let galleryHouse = null;
     let authMode = 'login';
+    let currentPage = 1;
+    let totalPages = 1;
 
     function setAuthError(msg) {
       const box = document.getElementById('authErrorBox');
@@ -883,6 +1001,13 @@
 
     function setBookingError(msg) {
       const box = document.getElementById('bookingErrorBox');
+      if (!box) return;
+      box.textContent = msg || '';
+      box.style.display = msg ? 'block' : 'none';
+    }
+
+    function showSavedUtrStatus(msg) {
+      const box = document.getElementById('savedUtrBanner');
       if (!box) return;
       box.textContent = msg || '';
       box.style.display = msg ? 'block' : 'none';
@@ -1015,72 +1140,131 @@
       updateAuthUI();
     }
 
-    async function loadHouses() {
+    async function loadHouses(page = 1) {
+      currentPage = Math.max(1, page);
       const grid = document.getElementById('housesGrid');
       const countEl = document.getElementById('listingCount');
+      const search = encodeURIComponent(document.getElementById('searchInput').value.trim());
+      const area = encodeURIComponent(document.getElementById('areaFilter').value);
+      const statusFilter = encodeURIComponent(document.getElementById('availabilityFilter').value);
+
       try {
-        const res = await fetch('/api/properties?limit=50');
+        const url = `/api/properties?page=${currentPage}&limit=${PAGE_LIMIT}&area=${area}&statusFilter=${statusFilter}&search=${search}`;
+        const res = await fetch(url);
         const data = await res.json();
-        allHouses = Array.isArray(data) ? data : (data.properties || []);
-        applyFilters();
+        visibleHouses = Array.isArray(data) ? data : (data.properties || []);
+        totalPages = Math.max(1, Number(data.totalPages || 1));
+        const totalItems = Number(data.total ?? visibleHouses.length);
+
+        countEl.textContent = `${totalItems} ${totalItems === 1 ? 'Property' : 'Properties'} Found`;
+        renderHouses(visibleHouses);
+        updatePaginationUI();
       } catch (err) {
         countEl.textContent = '0 properties';
         grid.innerHTML = '<div class="empty-state">Unable to load listings right now. Please refresh in a moment.</div>';
+        document.getElementById('paginationBar').style.display = 'none';
       }
     }
 
-    function applyFilters() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const area = document.getElementById('areaFilter').value;
-      const avail = document.getElementById('availabilityFilter').value;
-
-      const filtered = allHouses.filter((item) => {
-        const isBooked = item.status === 'LOCKED_RENTED' || item.status === 'REOPEN_PENDING' || Boolean(item.isBooked);
-        if (avail === 'AVAILABLE_NOW' && (item.status !== 'AVAILABLE' || item.availabilityWindow !== 'IMMEDIATE')) return false;
-        if (avail === 'WITHIN_1_MONTH' && item.availabilityWindow !== 'WITHIN_1_MONTH') return false;
-        if (avail === 'BOOKED' && !isBooked) return false;
-
-        if (area && area !== 'ALL' && item.area !== area) return false;
-
-        const blob = `${item.title || ''} ${item.area || ''} ${item.availabilityWindow || ''}`.toLowerCase();
-        if (q && !blob.includes(q)) return false;
-        return true;
-      });
-
-      renderHouses(filtered);
+    function onFilterChange() {
+      loadHouses(1);
     }
 
     function resetFilters() {
       document.getElementById('searchInput').value = '';
       document.getElementById('areaFilter').value = 'ALL';
       document.getElementById('availabilityFilter').value = 'AVAILABLE_NOW';
-      applyFilters();
+      loadHouses(1);
     }
 
-    function toggleMedia(id, mode) {
-      const imgEl = document.getElementById(`photo-${id}`);
-      const vidEl = document.getElementById(`video-${id}`);
-      const tabPhoto = document.getElementById(`tab-photo-${id}`);
-      const tabVideo = document.getElementById(`tab-video-${id}`);
-      if (!imgEl || !vidEl) return;
-      if (mode === 'video') {
-        imgEl.style.display = 'none';
-        vidEl.style.display = 'block';
-        tabPhoto.classList.remove('active');
-        tabVideo.classList.add('active');
-      } else {
-        vidEl.pause();
-        vidEl.style.display = 'none';
-        imgEl.style.display = 'block';
-        tabVideo.classList.remove('active');
-        tabPhoto.classList.add('active');
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        loadHouses(next);
+        document.getElementById('listingsAnchor').scrollIntoView({ behavior: 'smooth' });
       }
+    }
+
+    function updatePaginationUI() {
+      const bar = document.getElementById('paginationBar');
+      if (totalPages <= 1) {
+        bar.style.display = 'none';
+        return;
+      }
+      bar.style.display = 'flex';
+      document.getElementById('pageInfoText').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+      document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+    }
+
+    function openMediaGallery(id) {
+      const h = visibleHouses.find((item) => String(item._id || item.id) === String(id));
+      if (!h) return;
+      galleryHouse = h;
+
+      const photos = Array.isArray(h.photos) && h.photos.length
+        ? h.photos
+        : ['https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'];
+      const videoUrl = h.videoUrl || '';
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Srikakulam Andhra Pradesh')}`;
+      const isBooked = h.status === 'LOCKED_RENTED' || h.status === 'REOPEN_PENDING' || h.status !== 'AVAILABLE';
+
+      document.getElementById('galleryTitle').textContent = h.title || 'Rental Portion in Tekkali';
+      document.getElementById('gallerySubtitle').textContent =
+        `${h.area || 'Tekkali'} • ₹${Number(h.monthlyRent || 0).toLocaleString('en-IN')}/month • ${photos.length} Photo(s)${videoUrl ? ' + Walkthrough Video' : ''}`;
+
+      const thumbsEl = document.getElementById('galleryThumbs');
+      const items = [
+        ...photos.map((url, idx) => ({ type: 'image', url, label: `Photo ${idx + 1}` })),
+        ...(videoUrl ? [{ type: 'video', url: videoUrl, label: 'Video' }] : [])
+      ];
+
+      thumbsEl.innerHTML = items.map((it, i) => `
+        <button type="button" class="thumb-btn ${i === 0 ? 'active' : ''}" onclick="selectGalleryItem(${i})">
+          ${it.type === 'image' ? `<img src="${it.url}" alt="${it.label}" />` : `<span>▶ Video</span>`}
+        </button>
+      `).join('');
+
+      window._currentGalleryItems = items;
+      selectGalleryItem(0);
+
+      document.getElementById('galleryMapBtn').href = mapUrl;
+      const bookBtn = document.getElementById('galleryBookBtn');
+      bookBtn.disabled = isBooked;
+      bookBtn.textContent = isBooked ? 'Currently Booked' : 'Book Visit / Lock';
+      bookBtn.onclick = () => {
+        closeMediaGallery();
+        if (!isBooked) openBookingModal(id);
+      };
+
+      document.getElementById('mediaGalleryModal').classList.add('open');
+    }
+
+    function selectGalleryItem(index) {
+      const items = window._currentGalleryItems || [];
+      const item = items[index];
+      if (!item) return;
+
+      const stage = document.getElementById('galleryStage');
+      if (item.type === 'video') {
+        stage.innerHTML = `<video src="${item.url}" controls autoplay preload="metadata"></video>`;
+      } else {
+        stage.innerHTML = `<img src="${item.url}" alt="${item.label}" />`;
+      }
+
+      const thumbs = document.querySelectorAll('#galleryThumbs .thumb-btn');
+      thumbs.forEach((btn, i) => btn.classList.toggle('active', i === index));
+    }
+
+    function closeMediaGallery() {
+      const vid = document.querySelector('#galleryStage video');
+      if (vid) vid.pause();
+      document.getElementById('mediaGalleryModal').classList.remove('open');
+      galleryHouse = null;
     }
 
     function renderHouses(list) {
       const grid = document.getElementById('housesGrid');
-      const countEl = document.getElementById('listingCount');
-      countEl.textContent = `${list.length} ${list.length === 1 ? 'Property' : 'Properties'} Found`;
 
       if (!list.length) {
         grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No matching rental rooms found in this filter. Try selecting "All Tekkali Areas" or "All Availability".</div>';
@@ -1090,34 +1274,27 @@
       grid.innerHTML = list.map((h) => {
         const id = h._id || h.id;
         const isBooked = h.status === 'LOCKED_RENTED' || h.status === 'REOPEN_PENDING' || h.status !== 'AVAILABLE';
-        const photoUrl = (Array.isArray(h.photos) && h.photos[0]) || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80';
-        const videoUrl = h.videoUrl || '';
+        const photos = Array.isArray(h.photos) ? h.photos : [];
+        const photoUrl = photos[0] || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80';
+        const mediaLabel = `${Math.max(1, photos.length)} Photo${photos.length === 1 ? '' : 's'}${h.videoUrl ? ' • Video' : ''} (Tap to view all)`;
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Srikakulam Andhra Pradesh')}`;
 
         return `
           <article class="card">
-            <div class="media-box">
-              <img id="photo-${id}" src="${photoUrl}" alt="${h.title || 'Rental Room in Tekkali'}" loading="lazy" />
-              ${videoUrl ? `<video id="video-${id}" src="${videoUrl}" controls preload="metadata" style="display:none;"></video>` : ''}
+            <div class="media-box" onclick="openMediaGallery('${id}')">
+              <img src="${photoUrl}" alt="${h.title || 'Rental Room in Tekkali'}" loading="lazy" />
               <span class="status-badge ${isBooked ? 'status-booked' : 'status-available'}">${isBooked ? 'Booked / Rented' : 'Available'}</span>
-              ${videoUrl ? `
-                <div class="media-tabs">
-                  <button type="button" id="tab-photo-${id}" class="media-tab active" onclick="toggleMedia('${id}','photo')">1. Photo</button>
-                  <button type="button" id="tab-video-${id}" class="media-tab" onclick="toggleMedia('${id}','video')">2. Walkthrough Video</button>
-                </div>
-              ` : ''}
+              <span class="media-count-pill">${mediaLabel}</span>
             </div>
             <div class="card-body">
-              <div class="card-top">
+              <div class="card-top" onclick="openMediaGallery('${id}')">
                 <h3 class="card-title">${h.title || 'Rental Portion in Tekkali'}</h3>
                 <div class="rent-price">₹${Number(h.monthlyRent || 0).toLocaleString('en-IN')}<span>/mo</span></div>
               </div>
               <div class="meta-row">
                 <span class="chip">${h.area || 'Tekkali'}</span>
                 <span class="chip">${h.availabilityWindow === 'WITHIN_1_MONTH' ? 'Within 1 Month' : 'Immediate'}</span>
-              </div>
-              <div class="rules-box">
-                <strong>Listing Fee (10%):</strong> ₹${Number(h.ownerListingFee || Math.round((h.monthlyRent || 0) * 0.1)).toLocaleString('en-IN')} &bull; Verified Tekkali Listing
+                ${h.advanceCompleted && h.directAdvanceUtr ? `<span class="chip utr-chip">UTR Saved: ${h.directAdvanceUtr}</span>` : ''}
               </div>
               <div class="card-actions">
                 <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-outline">View Area Map</a>
@@ -1133,9 +1310,18 @@
     }
 
     function openBookingModal(id) {
-      selectedHouse = allHouses.find((item) => (item._id || item.id) === id);
+      selectedHouse = visibleHouses.find((item) => String(item._id || item.id) === String(id));
       if (!selectedHouse) return;
       setBookingError('');
+
+      if (selectedHouse.advanceCompleted && selectedHouse.directAdvanceUtr) {
+        showSavedUtrStatus(
+          `Saved: Direct Advance ₹${Number(selectedHouse.directAdvanceAmount || 0).toLocaleString('en-IN')} (UTR: ${selectedHouse.directAdvanceUtr})`
+        );
+      } else {
+        showSavedUtrStatus('');
+      }
+
       const user = getSavedUser();
       if (user) {
         document.getElementById('bookTenantName').value = user.name || '';
@@ -1150,7 +1336,11 @@
       document.getElementById('bookingModal').classList.add('open');
     }
 
-    function closeBookingModal() { setBookingError(''); document.getElementById('bookingModal').classList.remove('open'); }
+    function closeBookingModal() {
+      setBookingError('');
+      showSavedUtrStatus('');
+      document.getElementById('bookingModal').classList.remove('open');
+    }
 
     function updateBookingAmount() {
       const type = document.getElementById('bookingType').value;
@@ -1238,7 +1428,7 @@
               const vData = await verifyRes.json().catch(() => ({}));
               alert(vData.message || `Site visit confirmed for ${visitDate} (${visitTime})!`);
               closeBookingModal();
-              loadHouses();
+              loadHouses(currentPage);
             }
           });
           rzp.open();
@@ -1289,7 +1479,7 @@
               const vData = await verifyRes.json().catch(() => ({}));
               alert(vData.message || 'Deal locked successfully!');
               closeBookingModal();
-              loadHouses();
+              loadHouses(currentPage);
             }
           });
           rzp.open();
@@ -1301,6 +1491,8 @@
 
     async function submitDirectAdvance() {
       setBookingError('');
+      showSavedUtrStatus('');
+
       const advanceAmount = document.getElementById('manualAdvanceAmount').value.trim();
       const utrNumber = document.getElementById('manualUtr').value.trim();
 
@@ -1309,12 +1501,17 @@
         return;
       }
 
+      const btn = document.getElementById('saveUtrBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving UTR...';
+
       try {
+        const propertyId = selectedHouse._id || selectedHouse.id;
         const res = await fetch('/api/deals/direct-advance', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            propertyId: selectedHouse._id || selectedHouse.id,
+            propertyId,
             advanceAmount: Number(advanceAmount),
             utrNumber
           })
@@ -1324,16 +1521,27 @@
           setBookingError(data.message || 'Could not record advance UTR.');
           return;
         }
-        alert(data.message || 'Direct advance and UTR recorded!');
-        closeBookingModal();
-        loadHouses();
+
+        const savedAmt = data.directAdvance?.advanceAmount ?? Number(advanceAmount);
+        const savedUtr = data.directAdvance?.utrNumber ?? utrNumber;
+        selectedHouse.advanceCompleted = true;
+        selectedHouse.directAdvanceAmount = savedAmt;
+        selectedHouse.directAdvanceUtr = savedUtr;
+
+        showSavedUtrStatus(
+          data.message || `Saved! Direct Advance ₹${Number(savedAmt).toLocaleString('en-IN')} with UTR "${savedUtr}" is recorded.`
+        );
+        renderHouses(visibleHouses);
       } catch (err) {
         setBookingError('Network error while recording advance UTR.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Record Direct Advance / UTR';
       }
     }
 
     updateAuthUI();
-    loadHouses();
+    loadHouses(1);
   </script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <title>Admin Console - Tekkali House Rentals</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f3f4f6; color: #1f2937; padding: 16px; }
+    body { background: #f3f4f6; color: #1f2937; padding: 14px; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -16,10 +16,10 @@
       margin-bottom: 16px;
     }
     h1, h2 { color: #111827; }
-    h2 { margin-bottom: 12px; font-size: 18px; }
+    h2 { margin-bottom: 10px; font-size: 17px; }
     .lock-card {
       max-width: 420px;
-      margin: 40px auto;
+      margin: 48px auto;
       background: #fff;
       padding: 24px;
       border-radius: 10px;
@@ -37,26 +37,51 @@
       margin-bottom: 12px;
     }
     #dashboardContent { display: none; }
-    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .stat-card {
       background: #fff;
-      padding: 12px 16px;
+      padding: 12px 15px;
       border-radius: 8px;
       border: 1px solid #e5e7eb;
       font-weight: 600;
-      min-width: 170px;
+      min-width: 165px;
+      font-size: 13.5px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .filter-row input, .filter-row select {
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
     }
     .table-wrap {
       background: #fff;
       border-radius: 8px;
       border: 1px solid #e5e7eb;
       overflow-x: auto;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
     }
     table { width: 100%; border-collapse: collapse; min-width: 860px; }
-    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 13px; vertical-align: top; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 13px; vertical-align: top; }
     th { background: #1f2937; color: #fff; font-weight: 600; }
     tr:hover td { background: #f9fafb; }
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 12.5px;
+      color: #4b5563;
+    }
     .btn {
       display: inline-block;
       padding: 6px 10px;
@@ -69,7 +94,7 @@
       cursor: pointer;
       margin: 2px 2px 2px 0;
     }
-    .btn-dark { background: #1f2937; padding: 8px 14px; }
+    .btn-dark { background: #1f2937; padding: 8px 13px; }
     .btn-lock { background: #4b5563; padding: 8px 12px; }
     .btn-approve { background: #0f766e; }
     .btn-owner { background: #16a34a; }
@@ -87,6 +112,7 @@
     }
     .badge-sent { background: #dcfce7; color: #166534; }
     .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-utr { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .subtext { font-size: 12px; color: #6b7280; margin-top: 2px; }
     .msg-error { color: #b91c1c; font-size: 13px; font-weight: 600; margin-top: 8px; }
   </style>
@@ -119,6 +145,9 @@
     </div>
 
     <h2>Paid Site Visits (₹250 Each)</h2>
+    <div class="filter-row">
+      <input type="text" id="visitSearch" placeholder="Search tenant, phone, date, owner..." oninput="visitPage = 1; renderVisits();" />
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -135,8 +164,25 @@
         <tbody id="visitsTableBody"></tbody>
       </table>
     </div>
+    <div class="pager">
+      <span id="visitPageInfo">0 visits</span>
+      <div>
+        <button type="button" class="btn btn-dark" onclick="changeVisitPage(-1)">Prev</button>
+        <button type="button" class="btn btn-dark" onclick="changeVisitPage(1)">Next</button>
+      </div>
+    </div>
 
     <h2>All Properties, Owners &amp; Booked Tenant Details</h2>
+    <div class="filter-row">
+      <input type="text" id="propSearch" placeholder="Search house, area, owner, phone, UTR..." oninput="propPage = 1; renderProperties();" />
+      <select id="propStatusFilter" onchange="propPage = 1; renderProperties();">
+        <option value="ALL">All Statuses</option>
+        <option value="AVAILABLE">AVAILABLE</option>
+        <option value="PENDING_APPROVAL">PENDING_APPROVAL</option>
+        <option value="LOCKED_RENTED">LOCKED_RENTED</option>
+        <option value="REOPEN_PENDING">REOPEN_PENDING</option>
+      </select>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -152,19 +198,31 @@
         <tbody id="propertiesTableBody"></tbody>
       </table>
     </div>
+    <div class="pager">
+      <span id="propPageInfo">0 properties</span>
+      <div>
+        <button type="button" class="btn btn-dark" onclick="changePropPage(-1)">Prev</button>
+        <button type="button" class="btn btn-dark" onclick="changePropPage(1)">Next</button>
+      </div>
+    </div>
   </div>
 
   <script>
     const API_BASE = window.location.origin;
+    const ROWS_PER_PAGE = 25;
+
     let properties = [];
     let visits = [];
+    let propById = new Map();
     let currentPasscode = "";
+    let visitPage = 1;
+    let propPage = 1;
 
-    function showLockedState(errorText = "") {
+    function enforceLockView(errorText = "") {
       currentPasscode = "";
-      sessionStorage.removeItem("TEKKALI_ADMIN_PASSCODE");
       properties = [];
       visits = [];
+      propById.clear();
       document.getElementById("visitsTableBody").innerHTML = "";
       document.getElementById("propertiesTableBody").innerHTML = "";
       document.getElementById("dashboardContent").style.display = "none";
@@ -173,7 +231,7 @@
       document.getElementById("lockError").textContent = errorText;
     }
 
-    function showUnlockedState() {
+    function showUnlockedView() {
       document.getElementById("lockCard").style.display = "none";
       document.getElementById("lockBtn").style.display = "inline-block";
       document.getElementById("dashboardContent").style.display = "block";
@@ -183,14 +241,14 @@
     function lockConsole() {
       const inp = document.getElementById("adminPassInput");
       if (inp) inp.value = "";
-      showLockedState("");
+      enforceLockView("");
     }
 
     function handleUnlock(e) {
       e.preventDefault();
       const code = (document.getElementById("adminPassInput")?.value || "").trim();
       if (!code) {
-        showLockedState("Please enter the admin passcode.");
+        enforceLockView("Please enter the admin passcode.");
         return;
       }
       currentPasscode = code;
@@ -227,9 +285,7 @@
       if (visit.propertyId && typeof visit.propertyId === "object") {
         return visit.propertyId;
       }
-      return properties.find(
-        (p) => String(p._id || p.id || "") === String(visit.propertyId || "")
-      );
+      return propById.get(String(visit.propertyId || "")) || null;
     }
 
     function buildOwnerWhatsAppUrl(visit, prop) {
@@ -291,21 +347,52 @@
           headers: authHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify(body),
         });
-        if (res.status === 401) return showLockedState("Session passcode expired or invalid.");
+        if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
         loadData();
       } catch (err) {
         console.error("Failed to mark status:", err);
       }
     }
 
+    function changeVisitPage(delta) {
+      const q = (document.getElementById("visitSearch")?.value || "").trim().toLowerCase();
+      const list = filterVisitsList(q);
+      const maxP = Math.max(1, Math.ceil(list.length / ROWS_PER_PAGE));
+      const next = visitPage + delta;
+      if (next >= 1 && next <= maxP) {
+        visitPage = next;
+        renderVisits();
+      }
+    }
+
+    function filterVisitsList(q) {
+      if (!q) return visits;
+      return visits.filter((v) => {
+        const prop = getLinkedProperty(v);
+        const blob = `${v.tenantName || ""} ${v.tenantPhone || ""} ${v.visitDate || ""} ${v.visitTime || ""} ${(prop && prop.title) || ""} ${(prop && prop.ownerName) || ""} ${(prop && prop.ownerPhone) || ""}`.toLowerCase();
+        return blob.includes(q);
+      });
+    }
+
     function renderVisits() {
       const tbody = document.getElementById("visitsTableBody");
-      if (!visits.length) {
-        tbody.innerHTML = `<tr><td colspan="7">No paid site visits yet.</td></tr>`;
+      const q = (document.getElementById("visitSearch")?.value || "").trim().toLowerCase();
+      const filtered = filterVisitsList(q);
+      const maxP = Math.max(1, Math.ceil(filtered.length / ROWS_PER_PAGE));
+      if (visitPage > maxP) visitPage = 1;
+
+      const start = (visitPage - 1) * ROWS_PER_PAGE;
+      const pageItems = filtered.slice(start, start + ROWS_PER_PAGE);
+
+      document.getElementById("visitPageInfo").textContent =
+        `Showing ${pageItems.length} of ${filtered.length} visits (Page ${visitPage}/${maxP})`;
+
+      if (!pageItems.length) {
+        tbody.innerHTML = `<tr><td colspan="7">No matching paid site visits found.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = visits
+      tbody.innerHTML = pageItems
         .map((v) => {
           const prop = getLinkedProperty(v);
           const ownerName = (prop && prop.ownerName) || "-";
@@ -357,20 +444,54 @@
         .join("");
     }
 
+    function changePropPage(delta) {
+      const list = filterPropertiesList();
+      const maxP = Math.max(1, Math.ceil(list.length / ROWS_PER_PAGE));
+      const next = propPage + delta;
+      if (next >= 1 && next <= maxP) {
+        propPage = next;
+        renderProperties();
+      }
+    }
+
+    function filterPropertiesList() {
+      const q = (document.getElementById("propSearch")?.value || "").trim().toLowerCase();
+      const st = document.getElementById("propStatusFilter")?.value || "ALL";
+      return properties.filter((p) => {
+        if (st !== "ALL" && p.status !== st) return false;
+        if (!q) return true;
+        const blob = `${p.title || ""} ${p.area || ""} ${p.exactAddress || ""} ${p.ownerName || ""} ${p.ownerPhone || ""} ${p.lockedByTenantName || ""} ${p.directAdvanceUtr || ""}`.toLowerCase();
+        return blob.includes(q);
+      });
+    }
+
     function renderProperties() {
       const tbody = document.getElementById("propertiesTableBody");
-      if (!properties.length) {
-        tbody.innerHTML = `<tr><td colspan="6">No properties found.</td></tr>`;
+      const filtered = filterPropertiesList();
+      const maxP = Math.max(1, Math.ceil(filtered.length / ROWS_PER_PAGE));
+      if (propPage > maxP) propPage = 1;
+
+      const start = (propPage - 1) * ROWS_PER_PAGE;
+      const pageItems = filtered.slice(start, start + ROWS_PER_PAGE);
+
+      document.getElementById("propPageInfo").textContent =
+        `Showing ${pageItems.length} of ${filtered.length} properties (Page ${propPage}/${maxP})`;
+
+      if (!pageItems.length) {
+        tbody.innerHTML = `<tr><td colspan="6">No matching properties found.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = properties
+      tbody.innerHTML = pageItems
         .map((p) => {
           const mapLink = p.googleMapsUrl || p.mapLink || p.googleMapLink || "";
           const bookedText = p.lockedByTenantName
             ? `${p.lockedByTenantName} (${p.lockedByTenantPhone || ""})`
             : "Not booked yet";
           const feeAmt = p.ownerListingFee || Math.round((p.monthlyRent || 0) * 0.1);
+          const utrBadge = p.advanceCompleted && p.directAdvanceUtr
+            ? `<div class="badge badge-utr">Advance ₹${Number(p.directAdvanceAmount || 0).toLocaleString("en-IN")} • UTR: ${p.directAdvanceUtr}</div>`
+            : "";
 
           return `
             <tr>
@@ -384,7 +505,10 @@
                 <div><strong>${p.ownerName || "-"}</strong></div>
                 <div class="subtext">Phone: ${p.ownerPhone || "-"}</div>
               </td>
-              <td>${bookedText}</td>
+              <td>
+                <div>${bookedText}</div>
+                ${utrBadge}
+              </td>
               <td>
                 <div>Rent: ₹${Number(p.monthlyRent || 0).toLocaleString("en-IN")}</div>
                 <div class="subtext">Owner Fee: ₹${feeAmt} (${p.ownerPaid ? "Paid" : "Unpaid"})</div>
@@ -437,7 +561,7 @@
         method: "PATCH",
         headers: authHeaders(),
       });
-      if (res.status === 401) return showLockedState("Session passcode expired or invalid.");
+      if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
       loadData();
     }
 
@@ -447,13 +571,13 @@
         method: "DELETE",
         headers: authHeaders(),
       });
-      if (res.status === 401) return showLockedState("Session passcode expired or invalid.");
+      if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
       loadData();
     }
 
     async function loadData() {
       if (!currentPasscode) {
-        showLockedState("");
+        enforceLockView("");
         return;
       }
 
@@ -463,31 +587,31 @@
         });
 
         if (dashRes.status === 401) {
-          showLockedState("Invalid admin passcode. Please try again.");
+          enforceLockView("Invalid admin passcode. Please try again.");
           return;
         }
 
         if (!dashRes.ok) {
-          showLockedState("Unable to verify admin passcode right now.");
+          enforceLockView("Unable to verify admin passcode right now.");
           return;
         }
 
         const dashData = await dashRes.json();
         properties = dashData.properties || [];
         visits = dashData.visits || [];
+        propById = new Map(properties.map((p) => [String(p._id || p.id), p]));
 
-        sessionStorage.setItem("TEKKALI_ADMIN_PASSCODE", currentPasscode);
-        showUnlockedState();
+        showUnlockedView();
         renderVisits();
         renderProperties();
         updateStats(dashData.summary);
       } catch (err) {
         console.error("Admin load error:", err);
-        showLockedState("Server error while verifying admin passcode.");
+        enforceLockView("Server error while verifying admin passcode.");
       }
     }
 
-    showLockedState("");
+    enforceLockView("");
   </script>
 </body>
 </html>

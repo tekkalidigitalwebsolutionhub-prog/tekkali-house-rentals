@@ -293,7 +293,7 @@ exports.getProperties = async (req, res, next) => {
     const totalPages = Math.max(1, Math.ceil(total / limit));
 
     const properties = await Property.find(filter)
-      .select('-ownerPhone -ownerUpi -exactAddress -gpsLocation -googleMapsUrl -lockedByTenantPhone -directAdvanceAmount -directAdvanceUtr')
+      .select('-ownerPhone -ownerUpi -exactAddress -gpsLocation -googleMapsUrl -lockedByTenantPhone')
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
@@ -482,21 +482,34 @@ exports.recordDirectAdvance = async (req, res, next) => {
   try {
     const { propertyId, advanceAmount, utrNumber } = req.body;
     const amt = Number(advanceAmount);
-    if (!propertyId || !amt || amt <= 0 || !utrNumber || !String(utrNumber).trim()) {
-      return res.status(400).json({ success: false, message: 'Valid advance amount and UTR number are required.' });
+    const cleanUtr = String(utrNumber || '').trim();
+
+    if (!propertyId || !amt || amt <= 0 || !cleanUtr) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid advance amount and UTR reference ID are required.'
+      });
     }
 
     const property = await Property.findById(propertyId);
-    if (!property) return res.status(404).json({ success: false, message: 'Property not found.' });
+    if (!property) {
+      return res.status(404).json({ success: false, message: 'Property not found.' });
+    }
 
     property.directAdvanceAmount = amt;
-    property.directAdvanceUtr = String(utrNumber).trim();
+    property.directAdvanceUtr = cleanUtr;
     property.advanceCompleted = true;
     await property.save();
 
     res.json({
       success: true,
-      message: 'Direct advance and UTR recorded successfully.'
+      message: `Saved! Direct Advance ₹${amt.toLocaleString('en-IN')} with UTR "${cleanUtr}" is recorded.`,
+      directAdvance: {
+        propertyId: property._id,
+        advanceAmount: property.directAdvanceAmount,
+        utrNumber: property.directAdvanceUtr,
+        advanceCompleted: property.advanceCompleted
+      }
     });
   } catch (err) {
     next(err);
