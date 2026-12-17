@@ -503,10 +503,19 @@
           headers: authHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify(body),
         });
-        if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
-        loadData();
+        if (res.status === 401) {
+          enforceLockView("Unauthorized admin passcode.");
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          alert(data.message || "Failed to update intimation status.");
+          return;
+        }
+        await loadData();
       } catch (err) {
         console.error("Failed to mark status:", err);
+        alert("Network error while updating intimation status.");
       }
     }
 
@@ -518,10 +527,19 @@
           headers: authHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({ status: "VISITED" }),
         });
-        if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
-        loadData();
+        if (res.status === 401) {
+          enforceLockView("Unauthorized admin passcode.");
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          alert(data.message || "Failed to approve visit.");
+          return;
+        }
+        await loadData();
       } catch (err) {
         console.error("Approve visit error:", err);
+        alert("Network error while approving visit.");
       }
     }
 
@@ -532,10 +550,19 @@
           method: "DELETE",
           headers: authHeaders(),
         });
-        if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
-        loadData();
+        if (res.status === 401) {
+          enforceLockView("Unauthorized admin passcode.");
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          alert(data.message || `Failed to delete visit (${res.status}).`);
+          return;
+        }
+        await loadData();
       } catch (err) {
         console.error("Delete visit error:", err);
+        alert("Network error while deleting visit.");
       }
     }
 
@@ -812,23 +839,49 @@
     }
 
     async function approveProperty(id) {
-      if (!confirm("Approve this property and make it AVAILABLE?")) return;
-      const res = await fetch(`${API_BASE}/api/admin/properties/${id}/approve`, {
-        method: "PATCH",
-        headers: authHeaders(),
-      });
-      if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
-      loadData();
+      if (!id || !confirm("Approve this property and make it AVAILABLE?")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/properties/${id}/approve`, {
+          method: "PATCH",
+          headers: authHeaders(),
+        });
+        if (res.status === 401) {
+          enforceLockView("Unauthorized admin passcode.");
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          alert(data.message || `Failed to approve property (${res.status}).`);
+          return;
+        }
+        await loadData();
+      } catch (err) {
+        console.error("Approve property error:", err);
+        alert("Network error while approving property.");
+      }
     }
 
     async function deleteProperty(id) {
-      if (!confirm("Delete this property permanently?")) return;
-      const res = await fetch(`${API_BASE}/api/properties/${id}`, {
-        method: "DELETE",
-        headers: authHeaders(),
-      });
-      if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
-      loadData();
+      if (!id || !confirm("Delete this property permanently?")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/properties/${id}`, {
+          method: "DELETE",
+          headers: authHeaders(),
+        });
+        if (res.status === 401) {
+          enforceLockView("Unauthorized admin passcode.");
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          alert(data.message || `Failed to delete property (${res.status}).`);
+          return;
+        }
+        await loadData();
+      } catch (err) {
+        console.error("Delete property error:", err);
+        alert("Network error while deleting property.");
+      }
     }
 
     async function loadData() {
