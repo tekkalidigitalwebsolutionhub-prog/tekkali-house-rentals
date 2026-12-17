@@ -82,14 +82,14 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.55;
-      padding-bottom: 76px;
+      padding-bottom: 72px;
     }
 
     h1, h2, h3, .brand-title { font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif; }
     a { color: inherit; text-decoration: none; }
 
     header {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -172,7 +172,7 @@
     .hero {
       background: linear-gradient(135deg, #133124 0%, #1B4332 62%, #2D5A45 100%);
       color: #FFFFFF;
-      padding: 36px 16px 52px;
+      padding: 34px 16px 50px;
     }
 
     .hero-inner {
@@ -198,7 +198,7 @@
       margin-bottom: 12px;
     }
 
-    .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.4px; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(1.65rem, 3.5vw, 2.55rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.4px; margin-bottom: 12px; }
     .hero h1 span { color: #FCD34D; }
     .hero p { color: #E6EFEA; font-size: 0.95rem; max-width: 630px; margin-bottom: 20px; }
     .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -219,7 +219,7 @@
     .stat-line strong { display: block; font-size: 0.9rem; color: #FFFFFF; }
     .stat-line span { font-size: 0.8rem; color: #DCE8E2; }
 
-    .filters-wrap { max-width: 1200px; margin: -24px auto 26px; padding: 0 16px; position: relative; z-index: 20; }
+    .filters-wrap { max-width: 1200px; margin: -24px auto 24px; padding: 0 16px; position: relative; z-index: 20; }
 
     .filters-box {
       background: var(--surface);
@@ -243,9 +243,9 @@
       font-family: inherit;
     }
 
-    .listings-section { max-width: 1200px; margin: 0 auto 44px; padding: 0 16px; }
+    .listings-section { max-width: 1200px; margin: 0 auto 42px; padding: 0 16px; }
     .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-    .section-header h2 { font-size: 1.4rem; font-weight: 800; color: var(--pine); }
+    .section-header h2 { font-size: 1.38rem; font-weight: 800; color: var(--pine); }
 
     .count-tag {
       font-size: 0.82rem;
@@ -315,12 +315,11 @@
 
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; }
     .chip { background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 9px; border-radius: 8px; font-weight: 600; color: var(--text-sub); }
-    .chip.utr-chip { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
 
     .card-actions { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .pagination-bar {
-      margin-top: 24px;
+      margin-top: 22px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -334,7 +333,7 @@
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 12px;
-      min-height: 240px;
+      min-height: 230px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -532,16 +531,16 @@
 
     .floating-help-btn {
       position: fixed;
-      right: 14px;
-      bottom: 14px;
+      right: 12px;
+      bottom: 12px;
       z-index: 150;
       background: var(--amber);
       color: #FFFFFF;
       border: 2px solid #FFFFFF;
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       box-shadow: 0 10px 22px rgba(180, 83, 9, 0.35);
       cursor: pointer;
     }
@@ -560,16 +559,18 @@
     }
 
     @media (max-width: 600px) {
-      .nav-container { padding: 10px 12px; }
-      .brand-title { font-size: 1.02rem; }
+      .nav-container { padding: 10px 12px; gap: 8px; }
+      .brand-icon { width: 34px; height: 34px; font-size: 0.88rem; }
+      .brand-title { font-size: 1rem; }
       .brand-sub { display: none; }
-      .nav-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-      .nav-actions .btn { padding: 8px 10px; font-size: 0.78rem; width: 100%; }
-      .hero { padding: 26px 14px 40px; }
-      .hero h1 { font-size: 1.52rem; }
-      .hero p { font-size: 0.88rem; }
+      .nav-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .nav-actions .btn { padding: 7px 8px; font-size: 0.75rem; width: 100%; }
+      .hero { padding: 22px 12px 36px; }
+      .hero h1 { font-size: 1.45rem; }
+      .hero p { font-size: 0.86rem; }
+      .hero-stats-card { padding: 14px; gap: 10px; }
       .grid { grid-template-columns: 1fr; gap: 14px; }
-      .media-box { height: 195px; }
+      .media-box { height: 190px; }
     }
   </style>
 </head>
@@ -631,7 +632,7 @@
           <span class="stat-num">STEP 3</span>
           <div>
             <strong>₹250 Visit Slot or Deal Lock</strong>
-            <span>Choose preferred date &amp; time slot or record direct advance UTR cleanly.</span>
+            <span>Choose preferred date &amp; time slot or record direct advance UTR inside booking.</span>
           </div>
         </div>
       </div>
@@ -814,7 +815,7 @@
       </div>
       <div class="help-faq-item">
         <strong>How does Direct Advance &amp; UTR work?</strong>
-        Enter advance amount and UTR ID and tap "Record Direct Advance / UTR" — a green saved confirmation with your UTR will appear immediately.
+        Open Book Visit / Lock on a property, enter advance amount and UTR ID, and tap "Record Direct Advance / UTR".
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
         <a href="tel:9493583804" class="btn btn-primary">Call 9493583804</a>
@@ -1294,7 +1295,6 @@
               <div class="meta-row">
                 <span class="chip">${h.area || 'Tekkali'}</span>
                 <span class="chip">${h.availabilityWindow === 'WITHIN_1_MONTH' ? 'Within 1 Month' : 'Immediate'}</span>
-                ${h.advanceCompleted && h.directAdvanceUtr ? `<span class="chip utr-chip">UTR Saved: ${h.directAdvanceUtr}</span>` : ''}
               </div>
               <div class="card-actions">
                 <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-outline">View Area Map</a>
@@ -1531,7 +1531,6 @@
         showSavedUtrStatus(
           data.message || `Saved! Direct Advance ₹${Number(savedAmt).toLocaleString('en-IN')} with UTR "${savedUtr}" is recorded.`
         );
-        renderHouses(visibleHouses);
       } catch (err) {
         setBookingError('Network error while recording advance UTR.');
       } finally {
