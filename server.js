@@ -11,6 +11,21 @@ const app = express();
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
+
+// Redirect .html URLs to clean URLs (MUST be before express.static)
+app.use((req, res, next) => {
+  if (req.method === 'GET') {
+    if (req.path === '/index.html') {
+      return res.redirect(301, '/');
+    }
+    if (req.path.endsWith('.html')) {
+      const cleanPath = req.path.slice(0, -5);
+      return res.redirect(301, cleanPath || '/');
+    }
+  }
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Clean URL routes (without .html)
