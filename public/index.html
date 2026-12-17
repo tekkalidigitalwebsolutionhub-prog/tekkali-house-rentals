@@ -695,7 +695,7 @@
       <div class="notice-box">Quick assistance for Tenants &amp; House Owners in Tekkali, Tollusurupalli, Old Bus Stand &amp; Railway Station Road.</div>
       <div class="help-faq-item">
         <strong>How does Site Visit work?</strong>
-        Select any available room/house, choose Physical Site Visit (₹250), accept legal terms, pay via Razorpay, and coordinate your visit.
+        Select any available room/house, choose Physical Site Visit (₹250), pick your date &amp; time, accept legal terms, pay via Razorpay, and coordinate your visit.
       </div>
       <div class="help-faq-item">
         <strong>How does Deal Lock &amp; Refund work?</strong>
@@ -803,9 +803,28 @@
         <input type="tel" id="bookTenantPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
       </div>
 
-      <div class="form-group">
-        <label>Preferred Visit / Move-in Date</label>
-        <input type="date" id="bookDate" required />
+      <div id="visitScheduleFields">
+        <div class="form-group">
+          <label for="bookDate">Preferred Visit / Move-in Date</label>
+          <input type="date" id="bookDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="visitTime">Preferred Visit Time</label>
+          <select id="visitTime" onchange="toggleCustomVisitTime()" required>
+            <option value="">Select time slot</option>
+            <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM (Morning)</option>
+            <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM (Late Morning)</option>
+            <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM (Evening)</option>
+            <option value="06:00 PM - 07:30 PM">06:00 PM - 07:30 PM (Evening)</option>
+            <option value="CUSTOM">Custom Exact Time</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="customVisitTimeBox" style="display:none;">
+          <label for="customVisitTime">Enter Exact Preferred Time</label>
+          <input type="time" id="customVisitTime" />
+        </div>
       </div>
 
       <div class="terms-box">
@@ -867,6 +886,31 @@
       if (!box) return;
       box.textContent = msg || '';
       box.style.display = msg ? 'block' : 'none';
+    }
+
+    function toggleCustomVisitTime() {
+      const sel = document.getElementById('visitTime');
+      const box = document.getElementById('customVisitTimeBox');
+      const inp = document.getElementById('customVisitTime');
+      if (!sel || !box || !inp) return;
+      const isCustom = sel.value === 'CUSTOM';
+      box.style.display = isCustom ? 'block' : 'none';
+      inp.required = isCustom;
+      if (!isCustom) inp.value = '';
+    }
+
+    function getVisitTimeValue() {
+      const sel = document.getElementById('visitTime');
+      if (!sel || !sel.value) return '';
+      if (sel.value !== 'CUSTOM') return sel.value;
+      const raw = document.getElementById('customVisitTime')?.value || '';
+      if (!raw) return '';
+      const [hStr, mStr] = raw.split(':');
+      let h = parseInt(hStr, 10);
+      if (isNaN(h)) return raw;
+      const ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${ap}`;
     }
 
     function openHelpModal() {
@@ -1097,6 +1141,8 @@
         document.getElementById('bookTenantName').value = user.name || '';
         document.getElementById('bookTenantPhone').value = user.phone || '';
       }
+      document.getElementById('visitTime').value = '';
+      toggleCustomVisitTime();
       document.getElementById('bookingModalTitle').textContent = selectedHouse.title || 'Book Property';
       document.getElementById('bookingPropertySummary').textContent =
         `Area: ${selectedHouse.area || 'Tekkali'} | Monthly Rent: ₹${Number(selectedHouse.monthlyRent || 0).toLocaleString('en-IN')}`;
@@ -1110,7 +1156,18 @@
       const type = document.getElementById('bookingType').value;
       const rent = Number((selectedHouse && selectedHouse.monthlyRent) || 0);
       const dealFee = Math.round(rent * 0.10);
-      document.getElementById('payableBox').textContent = type === 'visit'
+      const isVisit = type === 'visit';
+      const dateInput = document.getElementById('bookDate');
+      const timeSelect = document.getElementById('visitTime');
+
+      if (dateInput) dateInput.required = isVisit;
+      if (timeSelect) timeSelect.required = isVisit;
+      if (!isVisit && timeSelect) {
+        timeSelect.value = '';
+        toggleCustomVisitTime();
+      }
+
+      document.getElementById('payableBox').textContent = isVisit
         ? 'Site Visit Fee: ₹250'
         : `Deal Lock Fee (10%): ₹${dealFee.toLocaleString('en-IN')}`;
     }
@@ -1120,6 +1177,7 @@
       const tenantName = document.getElementById('bookTenantName').value.trim();
       const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
       const visitDate = document.getElementById('bookDate').value;
+      const visitTime = getVisitTimeValue();
       const type = document.getElementById('bookingType').value;
       const priorOk = document.getElementById('bookPriorIntimation').checked;
       const termsOk = document.getElementById('bookTermsAccepted').checked;
@@ -1134,15 +1192,21 @@
           setBookingError('Please enter your name, 10-digit phone, and visit date.');
           return;
         }
+        if (!visitTime) {
+          setBookingError('Please select preferred visit time.');
+          return;
+        }
         try {
+          const propertyId = selectedHouse._id || selectedHouse.id;
           const res = await fetch('/api/visits/order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              propertyId: selectedHouse._id || selectedHouse.id,
+              propertyId,
               tenantName,
               tenantPhone,
               visitDate,
+              visitTime,
               legalTermsAccepted: true
             })
           });
@@ -1165,13 +1229,14 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                   bookingId: data.bookingId,
+                  visitTime,
                   razorpay_order_id: response.razorpay_order_id,
                   razorpay_payment_id: response.razorpay_payment_id,
                   razorpay_signature: response.razorpay_signature
                 })
               });
               const vData = await verifyRes.json().catch(() => ({}));
-              alert(vData.message || 'Site visit confirmed!');
+              alert(vData.message || `Site visit confirmed for ${visitDate} (${visitTime})!`);
               closeBookingModal();
               loadHouses();
             }

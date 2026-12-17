@@ -314,7 +314,7 @@ exports.getProperties = async (req, res, next) => {
 
 exports.createVisitOrder = async (req, res, next) => {
   try {
-    const { propertyId, tenantName, tenantPhone, visitDate, legalTermsAccepted } = req.body;
+    const { propertyId, tenantName, tenantPhone, visitDate, visitTime, legalTermsAccepted } = req.body;
     const termsOk = legalTermsAccepted === true || legalTermsAccepted === 'true';
 
     if (!propertyId || !tenantName || !tenantPhone || !visitDate) {
@@ -340,6 +340,7 @@ exports.createVisitOrder = async (req, res, next) => {
       tenantName: String(tenantName).trim(),
       tenantPhone: String(tenantPhone).trim(),
       visitDate: String(visitDate).trim(),
+      visitTime: String(visitTime || '').trim(),
       visitFee: VISIT_FEE,
       razorpayOrderId: order.id,
       status: 'PENDING_PAYMENT'
@@ -359,7 +360,7 @@ exports.createVisitOrder = async (req, res, next) => {
 
 exports.verifyVisitPayment = async (req, res, next) => {
   try {
-    const { bookingId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+    const { bookingId, visitTime, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
 
     if (!verifyRazorpaySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
       return res.status(400).json({ success: false, message: 'Payment verification failed.' });
@@ -368,6 +369,9 @@ exports.verifyVisitPayment = async (req, res, next) => {
     const booking = await VisitBooking.findById(bookingId);
     if (!booking) return res.status(404).json({ success: false, message: 'Visit booking not found.' });
 
+    if (visitTime && !booking.visitTime) {
+      booking.visitTime = String(visitTime).trim();
+    }
     booking.status = 'PAID_SCHEDULED';
     booking.razorpayPaymentId = razorpay_payment_id;
     await booking.save();
@@ -534,7 +538,7 @@ exports.getAdminDashboard = async (req, res, next) => {
   try {
     const properties = await Property.find().sort({ createdAt: -1 }).lean();
     const visits = await VisitBooking.find({ status: { $in: ['PAID_SCHEDULED', 'VISITED', 'PAID'] } })
-      .populate('propertyId', 'title area')
+      .populate('propertyId', 'title area exactAddress gpsLocation googleMapsUrl monthlyRent ownerName ownerPhone status')
       .sort({ createdAt: -1 })
       .lean();
     const transactions = await Transaction.find({ status: 'PAID' }).lean();

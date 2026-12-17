@@ -1,66 +1,27 @@
 const VisitBooking = require("../models/VisitBooking");
 const Property = require("../models/Property");
 
-// POST /api/visits/save
-exports.savePaidVisit = async (req, res) => {
-  try {
-    const {
-      propertyId,
-      tenantName,
-      tenantPhone,
-      visitDate,
-      visitTime,
-      paymentId,
-      orderId,
-      fee,
-    } = req.body;
-
-    if (!propertyId || !tenantName || !tenantPhone || !visitDate) {
-      return res.status(400).json({ message: "Missing required visit details" });
-    }
-
-    const prop = await Property.findById(propertyId);
-    const houseLabel = prop
-      ? `${prop.houseType || prop.title || "House"} (${prop.area || "Tekkali"})`
-      : req.body.house || "Property";
-
-    const visit = await VisitBooking.create({
-      propertyId,
-      house: houseLabel,
-      tenantName,
-      tenantPhone,
-      ownerName: prop ? prop.ownerName || "" : req.body.ownerName || "",
-      ownerPhone: prop ? prop.ownerPhone || prop.phone || "" : req.body.ownerPhone || "",
-      area: prop ? prop.area || "" : req.body.area || "",
-      mapLink: prop ? prop.mapLink || prop.googleMapLink || "" : req.body.mapLink || "",
-      visitDate,
-      visitTime: visitTime || "",
-      fee: Number(fee) || 250,
-      paymentId: paymentId || "",
-      orderId: orderId || "",
-      status: "PAID",
-    });
-
-    res.status(201).json({ success: true, visit });
-  } catch (err) {
-    console.error("savePaidVisit error:", err);
-    res.status(500).json({ message: "Server error saving visit" });
-  }
-};
-
 // GET /api/visits/all
-exports.getAllVisits = async (req, res) => {
+exports.getAllVisits = async (req, res, next) => {
   try {
-    const visits = await VisitBooking.find().sort({ createdAt: -1 });
-    res.json(visits);
+    const visits = await VisitBooking.find({
+      status: { $in: ["PAID_SCHEDULED", "VISITED"] },
+    })
+      .populate(
+        "propertyId",
+        "title area exactAddress gpsLocation googleMapsUrl monthlyRent ownerName ownerPhone status"
+      )
+      .sort({ createdAt: -1 })
+      .lean();
+
+    res.json({ success: true, visits });
   } catch (err) {
-    console.error("getAllVisits error:", err);
-    res.status(500).json({ message: "Failed to load visits" });
+    next(err);
   }
 };
 
 // PATCH /api/visits/:id/intimation
-exports.updateIntimationStatus = async (req, res) => {
+exports.updateIntimationStatus = async (req, res, next) => {
   try {
     const { ownerIntimated, tenantConfirmed } = req.body;
     const update = {};
@@ -69,12 +30,40 @@ exports.updateIntimationStatus = async (req, res) => {
 
     const visit = await VisitBooking.findByIdAndUpdate(req.params.id, update, {
       new: true,
-    });
-    if (!visit) return res.status(404).json({ message: "Visit booking not found" });
+    }).populate(
+      "propertyId",
+      "title area exactAddress gpsLocation googleMapsUrl monthlyRent ownerName ownerPhone status"
+    );
+
+    if (!visit) {
+      return res.status(404).json({ success: false, message: "Visit booking not found." });
+    }
 
     res.json({ success: true, visit });
   } catch (err) {
-    console.error("updateIntimationStatus error:", err);
-    res.status(500).json({ message: "Failed to update status" });
+    next(err);
+  }
+};
+
+// Optional: update visit status (e.g. VISITED)
+exports.updateVisitStatus = async (req, res, next) => {
+  try {
+    const { status } = req.body;
+    if (!["PENDING_PAYMENT", "PAID_SCHEDULED", "VISITED"].includes(status)) {
+      return res.status(400).json({ success: false, message: "Invalid visit status." });
+    }
+
+    const visit = await VisitBooking.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true }
+    );
+    if (!visit) {
+      return res.status(404).json({ success: false, message: "Visit booking not found." });
+    }
+
+    res.json({ success: true, visit });
+  } catch (err) {
+    next(err);
   }
 };

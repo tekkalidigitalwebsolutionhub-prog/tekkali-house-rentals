@@ -16,25 +16,43 @@
       margin-bottom: 14px;
     }
     h1, h2 { color: #111827; }
-    h2 { margin-bottom: 12px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    h2 { margin-bottom: 12px; font-size: 18px; }
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 18px;
+    }
+    .auth-bar input {
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      min-width: 210px;
+    }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
     .stat-card {
       background: #fff;
-      padding: 14px 18px;
-      border-radius: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
       font-weight: 600;
       min-width: 170px;
     }
     .table-wrap {
       background: #fff;
-      border-radius: 10px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
       overflow-x: auto;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 14px; vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 13px; vertical-align: top; }
     th { background: #1f2937; color: #fff; font-weight: 600; }
     tr:hover td { background: #f9fafb; }
     .btn {
@@ -47,9 +65,10 @@
       color: #fff;
       border: none;
       cursor: pointer;
-      margin: 2px 0;
+      margin: 2px 2px 2px 0;
     }
-    .btn-pass { background: #374151; padding: 7px 12px; }
+    .btn-dark { background: #1f2937; padding: 7px 12px; }
+    .btn-approve { background: #0f766e; }
     .btn-owner { background: #16a34a; }
     .btn-tenant { background: #2563eb; }
     .btn-danger { background: #dc2626; }
@@ -61,16 +80,25 @@
       font-size: 11px;
       font-weight: 600;
       margin-top: 4px;
+      margin-right: 4px;
     }
     .badge-sent { background: #dcfce7; color: #166534; }
     .badge-pending { background: #fef3c7; color: #92400e; }
     .subtext { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .msg-error { color: #b91c1c; font-size: 13px; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="topbar">
     <h1>Admin Console — Tekkali House Rentals</h1>
-    <button class="btn btn-pass" onclick="changePasscode()">Change Admin Passcode</button>
+    <a href="/index.html" class="btn btn-dark">← Back to Portal</a>
+  </div>
+
+  <div class="auth-bar">
+    <label for="adminPassInput" style="font-size:13px;font-weight:600;">Admin Passcode:</label>
+    <input type="password" id="adminPassInput" placeholder="Enter ADMIN_PASSCODE" />
+    <button type="button" class="btn btn-dark" onclick="saveAndLoad()">Unlock &amp; Load</button>
+    <span id="adminMsg" class="msg-error"></span>
   </div>
 
   <div class="stats">
@@ -87,7 +115,7 @@
         <tr>
           <th>Tenant</th>
           <th>Phone</th>
-          <th>Date & Time</th>
+          <th>Date &amp; Time</th>
           <th>House</th>
           <th>Owner Details</th>
           <th>Fee / Payment ID</th>
@@ -95,26 +123,26 @@
         </tr>
       </thead>
       <tbody id="visitsTableBody">
-        <tr><td colspan="7">Loading site visits...</td></tr>
+        <tr><td colspan="7">Enter admin passcode to load site visits.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h2>All Properties, Owners & Booked Tenant Details</h2>
+  <h2>All Properties, Owners &amp; Booked Tenant Details</h2>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>House & Location</th>
+          <th>House &amp; Location</th>
           <th>Owner</th>
           <th>Booked By (Tenant)</th>
-          <th>Rent & Fees</th>
+          <th>Rent &amp; Fees</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody id="propertiesTableBody">
-        <tr><td colspan="6">Loading properties...</td></tr>
+        <tr><td colspan="6">Enter admin passcode to load properties.</td></tr>
       </tbody>
     </table>
   </div>
@@ -125,20 +153,16 @@
     let visits = [];
 
     function getPasscode() {
-      let code = sessionStorage.getItem("TEKKALI_ADMIN_PASSCODE") || "";
-      if (!code) {
-        code = prompt("Enter Admin Passcode:") || "";
-        if (code) sessionStorage.setItem("TEKKALI_ADMIN_PASSCODE", code.trim());
-      }
-      return code.trim();
+      const input = document.getElementById("adminPassInput");
+      return (input?.value || sessionStorage.getItem("TEKKALI_ADMIN_PASSCODE") || "").trim();
     }
 
-    function changePasscode() {
-      const code = prompt("Enter new Admin Passcode:") || "";
-      if (code.trim()) {
-        sessionStorage.setItem("TEKKALI_ADMIN_PASSCODE", code.trim());
-        loadData();
+    function saveAndLoad() {
+      const code = (document.getElementById("adminPassInput")?.value || "").trim();
+      if (code) {
+        sessionStorage.setItem("TEKKALI_ADMIN_PASSCODE", code);
       }
+      loadData();
     }
 
     function authHeaders(extra = {}) {
@@ -156,7 +180,7 @@
 
     function formatTime12Hour(timeStr) {
       if (!timeStr) return "Time not set";
-      if (/am|pm/i.test(timeStr)) return timeStr;
+      if (/am|pm|-/i.test(timeStr)) return timeStr;
       const parts = timeStr.split(":");
       if (parts.length < 2) return timeStr;
       let h = parseInt(parts[0], 10);
@@ -167,28 +191,30 @@
       return `${h}:${m} ${ampm}`;
     }
 
-    function findPropertyForVisit(visit) {
+    function getLinkedProperty(visit) {
+      if (visit.propertyId && typeof visit.propertyId === "object") {
+        return visit.propertyId;
+      }
       return properties.find(
-        (p) =>
-          String(p._id || p.id || "") === String(visit.propertyId || "") ||
-          String(p.houseType || p.title || "") === String(visit.house || "")
+        (p) => String(p._id || p.id || "") === String(visit.propertyId || "")
       );
     }
 
     // Owner ki ₹250 fee mention lekunda message
     function buildOwnerWhatsAppUrl(visit, prop) {
-      const phone = cleanPhone(visit.ownerPhone || (prop && (prop.ownerPhone || prop.phone)));
-      const ownerName = visit.ownerName || (prop && prop.ownerName) || "Owner";
-      const houseName = visit.house || (prop && (prop.houseType || prop.title)) || "Property";
-      const tenantName = visit.tenantName || visit.tenant || "Visitor";
-      const tenantPhone = visit.tenantPhone || visit.phone || "";
-      const visitDate = visit.visitDate || visit.date || "";
-      const visitTime = formatTime12Hour(visit.visitTime || visit.time);
+      const phone = cleanPhone(prop && prop.ownerPhone);
+      const ownerName = (prop && prop.ownerName) || "Owner";
+      const houseName = (prop && prop.title) || "Property";
+      const area = (prop && prop.area) || "";
+      const tenantName = visit.tenantName || "Visitor";
+      const tenantPhone = visit.tenantPhone || "";
+      const visitDate = visit.visitDate || "";
+      const visitTime = formatTime12Hour(visit.visitTime);
 
       const text = [
         `Namaskaram ${ownerName} garu, Tekkali House Rentals nunchi message.`,
         `Mee house chudadaniki site visit schedule ayyindi:`,
-        `• House: ${houseName}`,
+        `• House: ${houseName}${area ? ` (${area})` : ""}`,
         `• Visitor: ${tenantName} (${tenantPhone})`,
         `• Date & Time: ${visitDate} | ${visitTime}`,
         `Dayachesi aa time ki location daggara available undandi. Dhanyavadalu.`
@@ -199,16 +225,17 @@
 
     // Tenant ki Payment Success + Date & Time + Location + Owner Contact
     function buildTenantWhatsAppUrl(visit, prop) {
-      const phone = cleanPhone(visit.tenantPhone || visit.phone);
-      const tenantName = visit.tenantName || visit.tenant || "Customer";
-      const houseName = visit.house || (prop && (prop.houseType || prop.title)) || "Property";
-      const area = visit.area || (prop && prop.area) || "";
-      const mapLink = visit.mapLink || (prop && (prop.mapLink || prop.googleMapLink || prop.locationUrl)) || "";
-      const ownerName = visit.ownerName || (prop && prop.ownerName) || "Owner";
-      const ownerPhone = visit.ownerPhone || (prop && (prop.ownerPhone || prop.phone)) || "";
-      const visitDate = visit.visitDate || visit.date || "";
-      const visitTime = formatTime12Hour(visit.visitTime || visit.time);
-      const paymentId = visit.paymentId || "";
+      const phone = cleanPhone(visit.tenantPhone);
+      const tenantName = visit.tenantName || "Customer";
+      const houseName = (prop && prop.title) || "Property";
+      const area = (prop && prop.area) || "";
+      const mapLink =
+        (prop && (prop.googleMapsUrl || prop.mapLink || prop.googleMapLink)) || "";
+      const ownerName = (prop && prop.ownerName) || "Owner";
+      const ownerPhone = (prop && prop.ownerPhone) || "";
+      const visitDate = visit.visitDate || "";
+      const visitTime = formatTime12Hour(visit.visitTime);
+      const paymentId = visit.razorpayPaymentId || visit.paymentId || "";
 
       const text = [
         `Namaskaram ${tenantName} garu, mee ₹250 site visit payment success ayyindi!`,
@@ -249,29 +276,33 @@
 
       tbody.innerHTML = visits
         .map((v) => {
-          const prop = findPropertyForVisit(v);
-          const ownerName = v.ownerName || (prop && prop.ownerName) || "-";
-          const ownerPhone = v.ownerPhone || (prop && (prop.ownerPhone || prop.phone)) || "";
+          const prop = getLinkedProperty(v);
+          const ownerName = (prop && prop.ownerName) || "-";
+          const ownerPhone = (prop && prop.ownerPhone) || "";
+          const houseLabel = prop
+            ? `${prop.title || "House"}${prop.area ? ` (${prop.area})` : ""}`
+            : "Property";
           const ownerUrl = buildOwnerWhatsAppUrl(v, prop);
           const tenantUrl = buildTenantWhatsAppUrl(v, prop);
-          const displayTime = formatTime12Hour(v.visitTime || v.time);
+          const displayTime = formatTime12Hour(v.visitTime);
+          const payId = v.razorpayPaymentId || v.paymentId || "-";
 
           return `
             <tr>
-              <td><strong>${v.tenantName || v.tenant || "-"}</strong></td>
-              <td>${v.tenantPhone || v.phone || "-"}</td>
+              <td><strong>${v.tenantName || "-"}</strong></td>
+              <td>${v.tenantPhone || "-"}</td>
               <td>
-                <div><strong>${v.visitDate || v.date || "-"}</strong></div>
+                <div><strong>${v.visitDate || "-"}</strong></div>
                 <div class="subtext">${displayTime}</div>
               </td>
-              <td>${v.house || (prop && (prop.houseType || prop.title)) || "-"}</td>
+              <td>${houseLabel}</td>
               <td>
                 <div><strong>${ownerName}</strong></div>
                 <div class="subtext">${ownerPhone || "No phone"}</div>
               </td>
               <td>
-                <div><strong>₹${v.fee || 250}</strong></div>
-                <div class="subtext">${v.paymentId || "-"}</div>
+                <div><strong>₹${v.visitFee || v.fee || 250}</strong></div>
+                <div class="subtext">${payId}</div>
               </td>
               <td>
                 ${
@@ -279,7 +310,6 @@
                     ? `<a class="btn btn-owner" href="${ownerUrl}" target="_blank" rel="noopener" onclick="markIntimation('${v._id || ""}', 'owner')">Intimate Owner</a>`
                     : `<span class="subtext">No Owner Phone</span>`
                 }
-                <br/>
                 <a class="btn btn-tenant" href="${tenantUrl}" target="_blank" rel="noopener" onclick="markIntimation('${v._id || ""}', 'tenant')">Confirm Tenant</a>
                 <div>
                   <span class="badge ${v.ownerIntimated ? "badge-sent" : "badge-pending"}">
@@ -305,26 +335,37 @@
 
       tbody.innerHTML = properties
         .map((p) => {
-          const mapLink = p.mapLink || p.googleMapLink || p.locationUrl || "";
+          const mapLink = p.googleMapsUrl || p.mapLink || p.googleMapLink || "";
+          const bookedText = p.lockedByTenantName
+            ? `${p.lockedByTenantName} (${p.lockedByTenantPhone || ""})`
+            : "Not booked yet";
+          const feeAmt = p.ownerListingFee || Math.round((p.monthlyRent || 0) * 0.1);
+
           return `
             <tr>
               <td>
-                <div><strong>${p.houseType || p.title || "House"}</strong></div>
+                <div><strong>${p.title || "House"}</strong></div>
                 <div class="subtext">Area: ${p.area || "-"}</div>
+                <div class="subtext">${p.exactAddress || ""}</div>
                 ${mapLink ? `<a class="btn-map" href="${mapLink}" target="_blank" rel="noopener">Open Google Map</a>` : ""}
               </td>
               <td>
                 <div><strong>${p.ownerName || "-"}</strong></div>
-                <div class="subtext">Phone: ${p.ownerPhone || p.phone || "-"}</div>
+                <div class="subtext">Phone: ${p.ownerPhone || "-"}</div>
               </td>
-              <td>${p.bookedBy || "Not booked yet"}</td>
+              <td>${bookedText}</td>
               <td>
-                <div>Rent: ₹${p.rent || 0}</div>
-                <div class="subtext">Owner Fee: ₹${p.ownerFee || 0} (${p.ownerFeePaid ? "Paid" : "Unpaid"})</div>
+                <div>Rent: ₹${Number(p.monthlyRent || 0).toLocaleString("en-IN")}</div>
+                <div class="subtext">Owner Fee: ₹${feeAmt} (${p.ownerPaid ? "Paid" : "Unpaid"})</div>
               </td>
               <td><strong>${p.status || "AVAILABLE"}</strong></td>
               <td>
-                <button class="btn btn-danger" onclick="deleteProperty('${p._id || p.id}')">Delete</button>
+                ${
+                  p.status !== "AVAILABLE"
+                    ? `<button class="btn btn-approve" onclick="approveProperty('${p._id}')">Approve</button>`
+                    : ""
+                }
+                <button class="btn btn-danger" onclick="deleteProperty('${p._id}')">Delete</button>
               </td>
             </tr>
           `;
@@ -332,20 +373,44 @@
         .join("");
     }
 
-    function updateStats() {
-      const visitFees = visits.reduce((sum, v) => sum + Number(v.fee || 250), 0);
-      const ownerFees = properties.reduce((sum, p) => sum + (p.ownerFeePaid ? Number(p.ownerFee || 0) : 0), 0);
-      const dealFees = 0;
+    function updateStats(summary = null) {
+      if (summary) {
+        document.getElementById("statTotalEarnings").textContent =
+          `Total Earnings: ₹${Number(summary.totalPlatformEarnings || 0).toLocaleString("en-IN")}`;
+        document.getElementById("statOwnerFees").textContent =
+          `Owner 10% Fees: ₹${Number(summary.ownerEarnings || 0).toLocaleString("en-IN")}`;
+        document.getElementById("statDealFees").textContent =
+          `Deal Lock 10%: ₹${Number(summary.dealEarnings || 0).toLocaleString("en-IN")}`;
+        document.getElementById("statVisitFees").textContent =
+          `₹250 Visit Fees: ₹${Number(summary.visitEarnings || 0).toLocaleString("en-IN")}`;
+        return;
+      }
+
+      const visitFees = visits.reduce((sum, v) => sum + Number(v.visitFee || v.fee || 250), 0);
+      const ownerFees = properties.reduce(
+        (sum, p) => sum + (p.ownerPaid ? Number(p.ownerListingFee || Math.round((p.monthlyRent || 0) * 0.1)) : 0),
+        0
+      );
+      const dealFees = properties.reduce((sum, p) => sum + Number(p.dealLockFee || 0), 0);
       const total = visitFees + ownerFees + dealFees;
 
-      document.getElementById("statTotalEarnings").textContent = `Total Earnings: ₹${total}`;
-      document.getElementById("statOwnerFees").textContent = `Owner 10% Fees: ₹${ownerFees}`;
-      document.getElementById("statDealFees").textContent = `Deal Lock 10%: ₹${dealFees}`;
-      document.getElementById("statVisitFees").textContent = `₹250 Visit Fees: ₹${visitFees}`;
+      document.getElementById("statTotalEarnings").textContent = `Total Earnings: ₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("statOwnerFees").textContent = `Owner 10% Fees: ₹${ownerFees.toLocaleString("en-IN")}`;
+      document.getElementById("statDealFees").textContent = `Deal Lock 10%: ₹${dealFees.toLocaleString("en-IN")}`;
+      document.getElementById("statVisitFees").textContent = `₹250 Visit Fees: ₹${visitFees.toLocaleString("en-IN")}`;
+    }
+
+    async function approveProperty(id) {
+      if (!confirm("Approve this property and make it AVAILABLE?")) return;
+      await fetch(`${API_BASE}/api/admin/properties/${id}/approve`, {
+        method: "PATCH",
+        headers: authHeaders(),
+      });
+      loadData();
     }
 
     async function deleteProperty(id) {
-      if (!confirm("Delete this property?")) return;
+      if (!confirm("Delete this property permanently?")) return;
       await fetch(`${API_BASE}/api/properties/${id}`, {
         method: "DELETE",
         headers: authHeaders(),
@@ -354,31 +419,55 @@
     }
 
     async function loadData() {
+      const msgEl = document.getElementById("adminMsg");
+      const vBody = document.getElementById("visitsTableBody");
+      const pBody = document.getElementById("propertiesTableBody");
+      msgEl.textContent = "";
+
+      const code = getPasscode();
+      if (!code) {
+        vBody.innerHTML = `<tr><td colspan="7">Enter admin passcode above to load site visits.</td></tr>`;
+        pBody.innerHTML = `<tr><td colspan="6">Enter admin passcode above to load properties.</td></tr>`;
+        return;
+      }
+
+      vBody.innerHTML = `<tr><td colspan="7">Loading site visits...</td></tr>`;
+      pBody.innerHTML = `<tr><td colspan="6">Loading properties...</td></tr>`;
+
       try {
         const headers = authHeaders();
-        const [propRes, visitRes] = await Promise.all([
-          fetch(`${API_BASE}/api/properties`),
-          fetch(`${API_BASE}/api/visits/all`, { headers }),
-        ]);
+        const dashRes = await fetch(`${API_BASE}/api/admin/dashboard`, { headers });
 
-        if (visitRes.status === 401) {
+        if (dashRes.status === 401) {
           sessionStorage.removeItem("TEKKALI_ADMIN_PASSCODE");
-          alert("Invalid admin passcode. Please enter the correct passcode.");
-          changePasscode();
+          msgEl.textContent = "Invalid admin passcode.";
+          vBody.innerHTML = `<tr><td colspan="7">Unauthorized — enter valid passcode.</td></tr>`;
+          pBody.innerHTML = `<tr><td colspan="6">Unauthorized — enter valid passcode.</td></tr>`;
           return;
         }
 
-        properties = propRes.ok ? await propRes.json() : [];
-        visits = visitRes.ok ? await visitRes.json() : [];
+        const dashData = await dashRes.json();
+        properties = dashData.properties || [];
+        visits = dashData.visits || [];
+
         renderVisits();
         renderProperties();
-        updateStats();
+        updateStats(dashData.summary);
       } catch (err) {
         console.error("Admin load error:", err);
+        msgEl.textContent = "Failed to connect to server.";
+        vBody.innerHTML = `<tr><td colspan="7">Unable to load site visits.</td></tr>`;
+        pBody.innerHTML = `<tr><td colspan="6">Unable to load properties.</td></tr>`;
       }
     }
 
-    loadData();
+    (function initAdmin() {
+      const saved = sessionStorage.getItem("TEKKALI_ADMIN_PASSCODE");
+      if (saved) {
+        document.getElementById("adminPassInput").value = saved;
+        loadData();
+      }
+    })();
   </script>
 </body>
 </html>

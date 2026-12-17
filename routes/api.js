@@ -26,9 +26,9 @@ router.get('/properties', ctrl.getProperties);
 // Tenant ₹250 site visit
 router.post('/visits/order', ctrl.createVisitOrder);
 router.post('/visits/verify', ctrl.verifyVisitPayment);
-router.post('/visits/save', visitCtrl.savePaidVisit);
 router.get('/visits/all', adminAuth, visitCtrl.getAllVisits);
 router.patch('/visits/:id/intimation', adminAuth, visitCtrl.updateIntimationStatus);
+router.patch('/visits/:id/status', adminAuth, visitCtrl.updateVisitStatus);
 
 // Tenant 10% deal lock + direct advance/UTR
 router.post('/deals/order', ctrl.createDealLockOrder);
