@@ -5,6 +5,11 @@ const adminAuth = require('../middlewares/adminAuth');
 const ctrl = require('../controllers/propertyController');
 const visitCtrl = require('../controllers/visitController');
 
+// Health check for keep-alive monitors
+router.get('/health', (req, res) => {
+  res.status(200).json({ ok: true });
+});
+
 // Registration & Login
 router.post('/auth/register', ctrl.registerUser);
 router.post('/auth/login', ctrl.loginUser);

@@ -88,6 +88,53 @@
     h1, h2, h3, .brand-title { font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif; }
     a { color: inherit; text-decoration: none; }
 
+    /* Brand Splash Loader */
+    .brand-loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #133124 0%, #1B4332 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      z-index: 400;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .brand-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+    .loader-spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #FCD34D;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .loader-text { font-size: 1rem; font-weight: 700; }
+    .loader-sub { font-size: 0.82rem; color: #DCE8E2; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     header {
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
@@ -570,6 +617,14 @@
 </head>
 <body>
 
+  <!-- Instant Brand Loader -->
+  <div id="brandLoader" class="brand-loader" aria-live="polite">
+    <div class="loader-mark">TH</div>
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Tekkali House Rentals</div>
+    <div id="loaderStatusText" class="loader-sub">Loading verified rooms &amp; houses...</div>
+  </div>
+
   <header>
     <div class="nav-container">
       <a href="/index.html" class="brand">
@@ -928,6 +983,45 @@
     let currentPage = 1;
     let totalPages = 1;
 
+    function hideBrandLoader() {
+      const el = document.getElementById('brandLoader');
+      if (el) el.classList.add('hidden');
+    }
+
+    function setLoaderStatus(msg) {
+      const el = document.getElementById('loaderStatusText');
+      if (el && msg) el.textContent = msg;
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function fetchWithRetry(url, retries = 4, baseDelay = 1200) {
+      let lastErr;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await fetch(url);
+          if (res.status === 502 || res.status === 503 || res.status === 504) {
+            if (attempt < retries) {
+              setLoaderStatus(`Waking up server... retrying (${attempt + 1}/${retries})`);
+              await sleep(baseDelay * (attempt + 1));
+              continue;
+            }
+          }
+          return res;
+        } catch (err) {
+          lastErr = err;
+          if (attempt < retries) {
+            setLoaderStatus(`Connecting to server... retrying (${attempt + 1}/${retries})`);
+            await sleep(baseDelay * (attempt + 1));
+            continue;
+          }
+        }
+      }
+      throw lastErr || new Error('Failed to fetch');
+    }
+
     function openSideDrawer() {
       document.getElementById('sideDrawerBackdrop').classList.add('open');
     }
@@ -1108,7 +1202,10 @@
 
       try {
         const url = `/api/properties?page=${currentPage}&limit=${PAGE_LIMIT}&area=${area}&statusFilter=${statusFilter}&search=${search}`;
-        const res = await fetch(url);
+        const res = await fetchWithRetry(url);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
         const data = await res.json();
         visibleHouses = Array.isArray(data) ? data : (data.properties || []);
         totalPages = Math.max(1, Number(data.totalPages || 1));
@@ -1119,8 +1216,10 @@
         updatePaginationUI();
       } catch (err) {
         countEl.textContent = '0 properties';
-        grid.innerHTML = '<div class="empty-state">Unable to load listings right now. Please refresh in a moment.</div>';
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Unable to load listings right now. <button type="button" class="btn btn-primary" style="margin-left:8px;" onclick="loadHouses(currentPage)">Retry Now</button></div>';
         document.getElementById('paginationBar').style.display = 'none';
+      } finally {
+        hideBrandLoader();
       }
     }
 
