@@ -100,15 +100,14 @@
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-icon {
       width: 38px;
@@ -124,12 +123,82 @@
       flex-shrink: 0;
     }
 
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--pine); letter-spacing: -0.3px; line-height: 1.15; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title { font-size: 1.12rem; font-weight: 800; color: var(--pine); letter-spacing: -0.3px; line-height: 1.15; }
     .brand-title span { color: var(--amber-dark); }
-    .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pine);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    }
+    .menu-toggle-btn:hover { background: var(--pine-dark); }
+
+    /* Side Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 49, 36, 0.52);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 250;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .side-drawer {
+      width: 100%;
+      max-width: 300px;
+      height: 100%;
+      background: var(--surface);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .drawer-head strong { font-size: 1rem; color: var(--pine); }
+
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-link:hover { border-color: var(--pine); background: var(--pine-soft); color: var(--pine); }
+    .drawer-link.primary { background: var(--pine); color: #FFFFFF; border-color: var(--pine); }
+    .drawer-link.primary:hover { background: var(--pine-dark); }
 
     .btn {
       display: inline-flex;
@@ -160,13 +229,13 @@
       background: var(--pine-soft);
       color: var(--pine);
       border: 1px solid #B7D4C5;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .hero {
@@ -559,12 +628,10 @@
     }
 
     @media (max-width: 600px) {
-      .nav-container { padding: 10px 12px; gap: 8px; }
+      .nav-container { padding: 10px 12px; }
       .brand-icon { width: 34px; height: 34px; font-size: 0.88rem; }
       .brand-title { font-size: 1rem; }
       .brand-sub { display: none; }
-      .nav-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .nav-actions .btn { padding: 7px 8px; font-size: 0.75rem; width: 100%; }
       .hero { padding: 22px 12px 36px; }
       .hero h1 { font-size: 1.45rem; }
       .hero p { font-size: 0.86rem; }
@@ -586,18 +653,59 @@
         </div>
       </a>
 
-      <div class="nav-actions">
-        <a href="#policiesContact" class="btn btn-outline">Policy &amp; Contact</a>
-        <button type="button" class="btn btn-outline" onclick="openHelpModal()">Help &amp; Support</button>
+      <div class="nav-right">
         <div id="userPill" class="user-pill">
           <span id="userPillName">User</span>
-          <button type="button" onclick="logoutUser()" style="background:none;border:none;color:#B91C1C;font-weight:700;cursor:pointer;">Logout</button>
         </div>
-        <button type="button" id="authBtn" class="btn btn-outline" onclick="openAuthModal()">Login / Register</button>
-        <a href="/post-property.html" class="btn btn-primary">+ Post Property</a>
+        <button type="button" class="menu-toggle-btn" onclick="openSideDrawer()" aria-label="Open Menu">
+          <span>&#9776;</span>
+          <span>Menu</span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Slide-Out Side Menu Bar -->
+  <div id="sideDrawerBackdrop" class="drawer-backdrop" onclick="handleBackdropClose(event)">
+    <aside class="side-drawer" aria-label="Navigation Menu">
+      <div class="drawer-head">
+        <strong>Tekkali Rentals Menu</strong>
+        <button type="button" class="close-btn" onclick="closeSideDrawer()">&times;</button>
+      </div>
+
+      <div id="drawerUserBox" class="notice-box" style="display:none;"></div>
+
+      <a href="#listingsAnchor" class="drawer-link" onclick="closeSideDrawer()">
+        <span>Available Rooms &amp; Houses</span>
+        <span>&rarr;</span>
+      </a>
+
+      <a href="/post-property.html" class="drawer-link primary" onclick="closeSideDrawer()">
+        <span>+ Post Property (Owners)</span>
+        <span>&rarr;</span>
+      </a>
+
+      <button type="button" id="drawerAuthBtn" class="drawer-link" onclick="closeSideDrawer(); openAuthModal();">
+        <span>Tenant / Owner Login</span>
+        <span>&rarr;</span>
+      </button>
+
+      <button type="button" id="drawerLogoutBtn" class="drawer-link" style="display:none;color:#B91C1C;" onclick="closeSideDrawer(); logoutUser();">
+        <span>Logout</span>
+        <span>&times;</span>
+      </button>
+
+      <button type="button" class="drawer-link" onclick="closeSideDrawer(); openHelpModal();">
+        <span>Help &amp; Support</span>
+        <span>&rarr;</span>
+      </button>
+
+      <a href="#policiesContact" class="drawer-link" onclick="closeSideDrawer()">
+        <span>Policy &amp; Contact</span>
+        <span>&rarr;</span>
+      </a>
+    </aside>
+  </div>
 
   <section class="hero">
     <div class="hero-inner">
@@ -993,6 +1101,20 @@
     let currentPage = 1;
     let totalPages = 1;
 
+    function openSideDrawer() {
+      document.getElementById('sideDrawerBackdrop').classList.add('open');
+    }
+
+    function closeSideDrawer() {
+      document.getElementById('sideDrawerBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClose(e) {
+      if (e.target.id === 'sideDrawerBackdrop') {
+        closeSideDrawer();
+      }
+    }
+
     function setAuthError(msg) {
       const box = document.getElementById('authErrorBox');
       if (!box) return;
@@ -1066,14 +1188,22 @@
     function updateAuthUI() {
       const user = getSavedUser();
       const pill = document.getElementById('userPill');
-      const authBtn = document.getElementById('authBtn');
+      const drawerUserBox = document.getElementById('drawerUserBox');
+      const drawerAuthBtn = document.getElementById('drawerAuthBtn');
+      const drawerLogoutBtn = document.getElementById('drawerLogoutBtn');
+
       if (user && user.name) {
         pill.style.display = 'inline-flex';
         document.getElementById('userPillName').textContent = `${user.name} (${user.role || 'USER'})`;
-        authBtn.style.display = 'none';
+        drawerUserBox.style.display = 'block';
+        drawerUserBox.textContent = `Logged in as ${user.name} (${user.role || 'USER'})`;
+        drawerAuthBtn.style.display = 'none';
+        drawerLogoutBtn.style.display = 'flex';
       } else {
         pill.style.display = 'none';
-        authBtn.style.display = 'inline-flex';
+        drawerUserBox.style.display = 'none';
+        drawerAuthBtn.style.display = 'flex';
+        drawerLogoutBtn.style.display = 'none';
       }
     }
 
