@@ -163,6 +163,10 @@
     function showLockedState(errorText = "") {
       currentPasscode = "";
       sessionStorage.removeItem("TEKKALI_ADMIN_PASSCODE");
+      properties = [];
+      visits = [];
+      document.getElementById("visitsTableBody").innerHTML = "";
+      document.getElementById("propertiesTableBody").innerHTML = "";
       document.getElementById("dashboardContent").style.display = "none";
       document.getElementById("lockBtn").style.display = "none";
       document.getElementById("lockCard").style.display = "block";
@@ -190,7 +194,6 @@
         return;
       }
       currentPasscode = code;
-      sessionStorage.setItem("TEKKALI_ADMIN_PASSCODE", code);
       loadData();
     }
 
@@ -283,11 +286,12 @@
       if (!visitId) return;
       try {
         const body = type === "owner" ? { ownerIntimated: true } : { tenantConfirmed: true };
-        await fetch(`${API_BASE}/api/visits/${visitId}/intimation`, {
+        const res = await fetch(`${API_BASE}/api/visits/${visitId}/intimation`, {
           method: "PATCH",
           headers: authHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify(body),
         });
+        if (res.status === 401) return showLockedState("Session passcode expired or invalid.");
         loadData();
       } catch (err) {
         console.error("Failed to mark status:", err);
@@ -463,10 +467,16 @@
           return;
         }
 
+        if (!dashRes.ok) {
+          showLockedState("Unable to verify admin passcode right now.");
+          return;
+        }
+
         const dashData = await dashRes.json();
         properties = dashData.properties || [];
         visits = dashData.visits || [];
 
+        sessionStorage.setItem("TEKKALI_ADMIN_PASSCODE", currentPasscode);
         showUnlockedState();
         renderVisits();
         renderProperties();
@@ -477,16 +487,7 @@
       }
     }
 
-    (function initAdmin() {
-      const saved = sessionStorage.getItem("TEKKALI_ADMIN_PASSCODE");
-      if (saved) {
-        currentPasscode = saved;
-        document.getElementById("adminPassInput").value = saved;
-        loadData();
-      } else {
-        showLockedState("");
-      }
-    })();
+    showLockedState("");
   </script>
 </body>
 </html>
