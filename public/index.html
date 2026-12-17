@@ -440,78 +440,6 @@
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
     .thumb-btn.active { border-color: var(--amber); background: var(--amber-soft); }
 
-    .trust-section { max-width: 1200px; margin: 0 auto 36px; padding: 0 16px; }
-    .trust-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px 18px; box-shadow: var(--shadow-sm); }
-    .trust-header { text-align: center; max-width: 720px; margin: 0 auto 22px; }
-    .trust-eyebrow { display: inline-block; background: var(--amber-soft); color: var(--amber-dark); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase; }
-    .trust-header h2 { font-size: 1.45rem; font-weight: 800; color: var(--pine); margin-bottom: 6px; }
-    .trust-header p { color: var(--text-muted); font-size: 0.9rem; }
-    .trust-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .t-card { background: var(--bg-page); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .t-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--pine-soft); color: var(--pine); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem; margin-bottom: 10px; }
-    .t-card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
-    .t-card p { font-size: 0.84rem; color: var(--text-sub); }
-
-    .seo-guide { max-width: 1200px; margin: 0 auto 30px; padding: 0 16px; }
-    .seo-panel { background: var(--pine-soft); border: 1px solid #C5DDD0; border-radius: 18px; padding: 22px 18px; }
-    .seo-panel h2 { font-size: 1.28rem; font-weight: 800; color: var(--pine); margin-bottom: 8px; }
-    .seo-panel p { color: var(--text-sub); font-size: 0.9rem; margin-bottom: 14px; }
-    .area-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .area-tags span { background: #FFFFFF; border: 1px solid #B7D4C5; color: var(--pine); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-
-    .compliance-section { max-width: 1200px; margin: 0 auto 40px; padding: 0 16px; }
-    .compliance-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .compliance-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .compliance-head h2 { font-size: 1.25rem; font-weight: 800; color: var(--pine); }
-    .compliance-badge {
-      background: var(--pine-soft);
-      color: var(--pine);
-      border: 1px solid #C5DDD0;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .compliance-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
-    .policy-block {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-    .policy-block:last-child { margin-bottom: 0; }
-    .policy-block h3 { font-size: 0.96rem; font-weight: 800; color: var(--pine); margin-bottom: 6px; }
-    .policy-list { padding-left: 16px; font-size: 0.84rem; color: var(--text-sub); }
-    .policy-list li { margin-bottom: 5px; }
-    .identity-box {
-      background: linear-gradient(180deg, #F3F8F5 0%, #FFFFFF 100%);
-      border: 1px solid #C5DDD0;
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .identity-box h3 { font-size: 1rem; font-weight: 800; color: var(--pine); margin-bottom: 10px; }
-    .id-row { padding: 8px 0; border-bottom: 1px dashed #D1DDD6; font-size: 0.85rem; color: var(--text-sub); }
-    .id-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .id-row strong { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
-    .id-row span, .id-row a { font-weight: 700; color: var(--text-main); }
-    .id-row a { color: var(--pine); text-decoration: underline; }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -624,7 +552,6 @@
     @media (max-width: 900px) {
       .hero-inner { grid-template-columns: 1fr; }
       .filters-box { grid-template-columns: 1fr; }
-      .compliance-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -700,8 +627,13 @@
         <span>&rarr;</span>
       </button>
 
-      <a href="#policiesContact" class="drawer-link" onclick="closeSideDrawer()">
-        <span>Policy &amp; Contact</span>
+      <a href="/trust.html" class="drawer-link" onclick="closeSideDrawer()">
+        <span>Why Trust &amp; Verification</span>
+        <span>&rarr;</span>
+      </a>
+
+      <a href="/policy.html" class="drawer-link" onclick="closeSideDrawer()">
+        <span>Refund Policy &amp; Contact</span>
         <span>&rarr;</span>
       </a>
     </aside>
@@ -780,111 +712,6 @@
       <button type="button" id="nextPageBtn" class="btn btn-outline" onclick="changePage(1)">Next →</button>
     </div>
   </main>
-
-  <section class="trust-section" aria-label="Why Trust Tekkali House Rentals">
-    <div class="trust-wrapper">
-      <div class="trust-header">
-        <span class="trust-eyebrow">100% Local Verification Standard</span>
-        <h2>Why Tenants &amp; Owners Trust Tekkali House Rentals</h2>
-        <p>
-          Built specifically for Tekkali families, students, and employees to eliminate middleman confusion, fake photos, and wasted travel.
-        </p>
-      </div>
-      <div class="trust-cards">
-        <div class="t-card">
-          <div class="t-icon">01</div>
-          <h3>Direct Owner &amp; Address Verification</h3>
-          <p>Every property submitted is reviewed by our local Tekkali desk before going live, ensuring real owners and genuine availability.</p>
-        </div>
-        <div class="t-card">
-          <div class="t-icon">02</div>
-          <h3>All Photos + Interior Walkthrough Video</h3>
-          <p>Tap any house card to browse every uploaded photo and play the walkthrough video before scheduling a visit.</p>
-        </div>
-        <div class="t-card">
-          <div class="t-icon">03</div>
-          <h3>Clear Rent &amp; Slot Scheduling</h3>
-          <p>Monthly rent, availability window, and preferred date &amp; time slots are shown clearly without clutter.</p>
-        </div>
-        <div class="t-card">
-          <div class="t-icon">04</div>
-          <h3>Official Digital Receipt &amp; Local Desk</h3>
-          <p>Operated under Tekkali Digital &amp; Web Solutions Hub with direct phone/WhatsApp support.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="seo-guide">
-    <div class="seo-panel">
-      <h2>Looking for Nearby Rental Rooms in Tekkali?</h2>
-      <p>
-        Whether you are a student, government employee, bank staff, or family searching for rooms for rent near Tekkali RTC Complex, Railway Station, Government Hospital, or Tollusurupalli, Tekkali House Rentals connects you directly with verified property owners.
-      </p>
-      <div class="area-tags">
-        <span>Nearby Rental Rooms in Tekkali</span>
-        <span>1BHK &amp; 2BHK Family Houses</span>
-        <span>Bachelor &amp; Student Rooms</span>
-        <span>Tollusurupalli Rental Homes</span>
-        <span>Tekkali Railway Station Road Rooms</span>
-        <span>Old Bus Stand Tekkali Rentals</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="compliance-section" id="policiesContact" aria-label="Refund Policy, Terms, and Contact Details">
-    <div class="compliance-card">
-      <div class="compliance-head">
-        <h2>Refund &amp; Cancellation Policy, Terms &amp; Official Contact Details</h2>
-        <span class="compliance-badge">Verified Merchant Disclosures</span>
-      </div>
-
-      <div class="compliance-grid">
-        <div>
-          <div class="policy-block">
-            <h3>1. Refund &amp; Cancellation Policy (Clear Timelines)</h3>
-            <ul class="policy-list">
-              <li><strong>When Eligible for 100% Refund:</strong> If a booked property becomes unavailable prior to visit confirmation, if a property listing is rejected/cancelled before going LIVE, or in case of duplicate payment debit.</li>
-              <li><strong>When Non-Refundable:</strong> Once a property listing is published LIVE on the portal, a ₹250 physical site visit is completed, or a 10% deal-lock service is fulfilled with owner confirmation.</li>
-              <li><strong>Refund Processing Timeline:</strong> All approved refunds are initiated within 24–48 hours and credited to the customer's original payment method (UPI / Bank Account / Card) within <strong>5–7 working days</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="policy-block">
-            <h3>2. Terms of Service &amp; Privacy Assurance</h3>
-            <ul class="policy-list">
-              <li><strong>Service Scope &amp; Pricing:</strong> Tenants pay a transparent ₹250 guided site-visit fee or 10% monthly-rent deal-lock fee; owners pay a 10% listing service fee upon publishing.</li>
-              <li><strong>Privacy &amp; Data Protection:</strong> Mobile numbers, names, and booking UTR records are strictly used for visit coordination, payment verification, and digital receipts, and are never sold to third parties.</li>
-            </ul>
-          </div>
-        </div>
-
-        <aside class="identity-box">
-          <h3>Business &amp; Portal Identity</h3>
-          <div class="id-row">
-            <strong>Registered Business Name</strong>
-            <span>Tekkali House Rentals (A Unit of Tekkali Digital &amp; Web Solutions Hub)</span>
-          </div>
-          <div class="id-row">
-            <strong>Platform Founder &amp; Portal Lead</strong>
-            <span>Y. Sivaji</span>
-          </div>
-          <div class="id-row">
-            <strong>Official Support Phone / WhatsApp</strong>
-            <a href="tel:9493583804">+91 9493583804</a>
-          </div>
-          <div class="id-row">
-            <strong>Official Support Email</strong>
-            <a href="mailto:tekkalihouserentals@gmail.com">tekkalihouserentals@gmail.com</a>
-          </div>
-          <div class="id-row">
-            <strong>Registered Operational Address</strong>
-            <span>Tekkali, Srikakulam District, Andhra Pradesh – 532201, India</span>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
 
   <button type="button" class="floating-help-btn" onclick="openHelpModal()">Need Help?</button>
 
