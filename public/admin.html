@@ -864,10 +864,18 @@
     async function deleteProperty(id) {
       if (!id || !confirm("Delete this property permanently?")) return;
       try {
-        const res = await fetch(`${API_BASE}/api/properties/${id}`, {
+        let res = await fetch(`${API_BASE}/api/properties/${id}`, {
           method: "DELETE",
           headers: authHeaders(),
         });
+
+        if (res.status === 404) {
+          res = await fetch(`${API_BASE}/api/admin/properties/${id}`, {
+            method: "DELETE",
+            headers: authHeaders(),
+          });
+        }
+
         if (res.status === 401) {
           enforceLockView("Unauthorized admin passcode.");
           return;

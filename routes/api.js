@@ -43,5 +43,6 @@ router.post('/properties/:id/reopen-request', ctrl.requestReopen);
 router.get('/admin/dashboard', adminAuth, ctrl.getAdminDashboard);
 router.patch('/admin/properties/:id/approve', adminAuth, ctrl.approveProperty);
 router.delete('/admin/properties/:id', adminAuth, ctrl.deleteProperty);
+router.delete('/properties/:id', adminAuth, ctrl.deleteProperty);
 
 module.exports = router;
