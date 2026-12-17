@@ -3,6 +3,7 @@ const router = express.Router();
 const upload = require('../middlewares/upload');
 const adminAuth = require('../middlewares/adminAuth');
 const ctrl = require('../controllers/propertyController');
+const visitCtrl = require('../controllers/visitController');
 
 // Registration & Login
 router.post('/auth/register', ctrl.registerUser);
@@ -25,6 +26,9 @@ router.get('/properties', ctrl.getProperties);
 // Tenant ₹250 site visit
 router.post('/visits/order', ctrl.createVisitOrder);
 router.post('/visits/verify', ctrl.verifyVisitPayment);
+router.post('/visits/save', visitCtrl.savePaidVisit);
+router.get('/visits/all', adminAuth, visitCtrl.getAllVisits);
+router.patch('/visits/:id/intimation', adminAuth, visitCtrl.updateIntimationStatus);
 
 // Tenant 10% deal lock + direct advance/UTR
 router.post('/deals/order', ctrl.createDealLockOrder);
