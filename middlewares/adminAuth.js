@@ -1,8 +1,14 @@
 function requireAdmin(req, res, next) {
-  const token = req.headers['x-admin-passcode'];
-  if (!token || token !== process.env.ADMIN_PASSCODE) {
-    return res.status(401).json({ success: false, message: 'Unauthorized admin passcode' });
+  const expectedPasscode = String(process.env.ADMIN_PASSCODE || '').trim();
+  const token = String(req.headers['x-admin-passcode'] || '').trim();
+
+  if (!expectedPasscode || !token || token !== expectedPasscode) {
+    return res.status(401).json({
+      success: false,
+      message: 'Unauthorized admin passcode'
+    });
   }
+
   next();
 }
 
