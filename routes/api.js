@@ -29,6 +29,7 @@ router.post('/visits/verify', ctrl.verifyVisitPayment);
 router.get('/visits/all', adminAuth, visitCtrl.getAllVisits);
 router.patch('/visits/:id/intimation', adminAuth, visitCtrl.updateIntimationStatus);
 router.patch('/visits/:id/status', adminAuth, visitCtrl.updateVisitStatus);
+router.delete('/admin/visits/:id', adminAuth, visitCtrl.deleteVisit);
 
 // Tenant 10% deal lock + direct advance/UTR
 router.post('/deals/order', ctrl.createDealLockOrder);

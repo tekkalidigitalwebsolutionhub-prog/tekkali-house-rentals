@@ -7,16 +7,96 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f3f4f6; color: #1f2937; padding: 14px; }
+
     .topbar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
       margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
-    h1, h2 { color: #111827; }
-    h2 { margin-bottom: 10px; font-size: 17px; }
+    h1 { font-size: 18px; color: #111827; }
+    h2 { margin-bottom: 10px; font-size: 17px; color: #111827; }
+
+    .menu-btn {
+      background: #1f2937;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .menu-btn:hover { background: #111827; }
+
+    /* Slide-out Menu Card */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .menu-card {
+      width: 100%;
+      max-width: 290px;
+      height: 100%;
+      background: #fff;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: -10px 0 28px rgba(0,0,0,0.18);
+    }
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 4px;
+    }
+    .menu-card-header strong { font-size: 15px; color: #111827; }
+    .close-x {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-item:hover { background: #f3f4f6; border-color: #9ca3af; }
+    .menu-item.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
     .lock-card {
       max-width: 420px;
       margin: 48px auto;
@@ -36,7 +116,9 @@
       font-size: 14px;
       margin-bottom: 12px;
     }
+
     #dashboardContent { display: none; }
+
     .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .stat-card {
       background: #fff;
@@ -47,6 +129,7 @@
       min-width: 165px;
       font-size: 13.5px;
     }
+
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -61,6 +144,7 @@
       font-size: 13px;
       background: #fff;
     }
+
     .table-wrap {
       background: #fff;
       border-radius: 8px;
@@ -68,10 +152,11 @@
       overflow-x: auto;
       margin-bottom: 10px;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 13px; vertical-align: top; }
     th { background: #1f2937; color: #fff; font-weight: 600; }
     tr:hover td { background: #f9fafb; }
+
     .pager {
       display: flex;
       justify-content: space-between;
@@ -82,6 +167,7 @@
       font-size: 12.5px;
       color: #4b5563;
     }
+
     .btn {
       display: inline-block;
       padding: 6px 10px;
@@ -94,13 +180,13 @@
       cursor: pointer;
       margin: 2px 2px 2px 0;
     }
-    .btn-dark { background: #1f2937; padding: 8px 13px; }
-    .btn-lock { background: #4b5563; padding: 8px 12px; }
+    .btn-dark { background: #1f2937; padding: 7px 12px; }
     .btn-approve { background: #0f766e; }
     .btn-owner { background: #16a34a; }
     .btn-tenant { background: #2563eb; }
     .btn-danger { background: #dc2626; }
     .btn-map { color: #2563eb; text-decoration: underline; font-size: 12px; }
+
     .badge {
       display: inline-block;
       padding: 2px 7px;
@@ -112,7 +198,9 @@
     }
     .badge-sent { background: #dcfce7; color: #166534; }
     .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-visited { background: #dbeafe; color: #1e40af; }
     .badge-utr { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+
     .subtext { font-size: 12px; color: #6b7280; margin-top: 2px; }
     .msg-error { color: #b91c1c; font-size: 13px; font-weight: 600; margin-top: 8px; }
   </style>
@@ -120,10 +208,50 @@
 <body>
   <div class="topbar">
     <h1>Admin Console — Tekkali House Rentals</h1>
-    <div>
-      <button type="button" id="lockBtn" class="btn btn-lock" style="display:none;" onclick="lockConsole()">Lock Console</button>
-      <a href="/index.html" class="btn btn-dark">← Back to Portal</a>
-    </div>
+    <button type="button" class="menu-btn" onclick="openAdminMenu()">
+      <span>&#9776;</span>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <!-- Slide-Out Menu Card -->
+  <div id="adminMenuBackdrop" class="drawer-backdrop" onclick="handleMenuBackdrop(event)">
+    <aside class="menu-card" aria-label="Admin Menu">
+      <div class="menu-card-header">
+        <strong>Admin Menu</strong>
+        <button type="button" class="close-x" onclick="closeAdminMenu()">&times;</button>
+      </div>
+
+      <a href="#paidVisitsSection" class="menu-item" onclick="closeAdminMenu()">
+        <span>Paid Site Visits</span>
+        <span>&darr;</span>
+      </a>
+
+      <a href="#allPropertiesSection" class="menu-item" onclick="closeAdminMenu()">
+        <span>All Properties</span>
+        <span>&darr;</span>
+      </a>
+
+      <button type="button" id="menuExportVisitsBtn" class="menu-item" style="display:none;" onclick="exportVisitsCsv(); closeAdminMenu();">
+        <span>Export Visits CSV</span>
+        <span>&darr;</span>
+      </button>
+
+      <button type="button" id="menuExportPropsBtn" class="menu-item" style="display:none;" onclick="exportPropertiesCsv(); closeAdminMenu();">
+        <span>Export Properties CSV</span>
+        <span>&darr;</span>
+      </button>
+
+      <button type="button" id="menuLockBtn" class="menu-item danger" style="display:none;" onclick="closeAdminMenu(); lockConsole();">
+        <span>Lock Console</span>
+        <span>&#128274;</span>
+      </button>
+
+      <a href="/index.html" class="menu-item" onclick="closeAdminMenu()">
+        <span>Back to Portal</span>
+        <span>&rarr;</span>
+      </a>
+    </aside>
   </div>
 
   <div id="lockCard" class="lock-card">
@@ -131,7 +259,7 @@
     <p>Enter your admin passcode to unlock earnings, paid visits, and property records.</p>
     <form onsubmit="handleUnlock(event)">
       <input type="password" id="adminPassInput" placeholder="Enter Admin Passcode" required autocomplete="off" />
-      <button type="submit" class="btn btn-dark" style="width:100%;">Unlock Admin Console</button>
+      <button type="submit" class="btn btn-dark" style="width:100%;padding:10px;">Unlock Admin Console</button>
       <div id="lockError" class="msg-error"></div>
     </form>
   </div>
@@ -144,67 +272,77 @@
       <div class="stat-card" id="statVisitFees">₹250 Visit Fees: ₹0</div>
     </div>
 
-    <h2>Paid Site Visits (₹250 Each)</h2>
-    <div class="filter-row">
-      <input type="text" id="visitSearch" placeholder="Search tenant, phone, date, owner..." oninput="visitPage = 1; renderVisits();" />
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Tenant</th>
-            <th>Phone</th>
-            <th>Date &amp; Time</th>
-            <th>House</th>
-            <th>Owner Details</th>
-            <th>Fee / Payment ID</th>
-            <th>WhatsApp Intimation</th>
-          </tr>
-        </thead>
-        <tbody id="visitsTableBody"></tbody>
-      </table>
-    </div>
-    <div class="pager">
-      <span id="visitPageInfo">0 visits</span>
-      <div>
-        <button type="button" class="btn btn-dark" onclick="changeVisitPage(-1)">Prev</button>
-        <button type="button" class="btn btn-dark" onclick="changeVisitPage(1)">Next</button>
+    <section id="paidVisitsSection">
+      <h2>Paid Site Visits (₹250 Each)</h2>
+      <div class="filter-row">
+        <input type="text" id="visitSearch" placeholder="Search tenant, phone, date, owner..." oninput="visitPage = 1; renderVisits();" />
+        <select id="visitStatusFilter" onchange="visitPage = 1; renderVisits();">
+          <option value="ALL">All Visit Statuses</option>
+          <option value="PAID_SCHEDULED">PAID_SCHEDULED</option>
+          <option value="VISITED">VISITED (Approved)</option>
+        </select>
       </div>
-    </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tenant</th>
+              <th>Phone</th>
+              <th>Date &amp; Time</th>
+              <th>House</th>
+              <th>Owner Details</th>
+              <th>Fee / Payment ID</th>
+              <th>Status &amp; WhatsApp</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="visitsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="visitPageInfo">0 visits</span>
+        <div>
+          <button type="button" class="btn btn-dark" onclick="changeVisitPage(-1)">Prev</button>
+          <button type="button" class="btn btn-dark" onclick="changeVisitPage(1)">Next</button>
+        </div>
+      </div>
+    </section>
 
-    <h2>All Properties, Owners &amp; Booked Tenant Details</h2>
-    <div class="filter-row">
-      <input type="text" id="propSearch" placeholder="Search house, area, owner, phone, UTR..." oninput="propPage = 1; renderProperties();" />
-      <select id="propStatusFilter" onchange="propPage = 1; renderProperties();">
-        <option value="ALL">All Statuses</option>
-        <option value="AVAILABLE">AVAILABLE</option>
-        <option value="PENDING_APPROVAL">PENDING_APPROVAL</option>
-        <option value="LOCKED_RENTED">LOCKED_RENTED</option>
-        <option value="REOPEN_PENDING">REOPEN_PENDING</option>
-      </select>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>House &amp; Location</th>
-            <th>Owner</th>
-            <th>Booked By (Tenant)</th>
-            <th>Rent &amp; Fees</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="propertiesTableBody"></tbody>
-      </table>
-    </div>
-    <div class="pager">
-      <span id="propPageInfo">0 properties</span>
-      <div>
-        <button type="button" class="btn btn-dark" onclick="changePropPage(-1)">Prev</button>
-        <button type="button" class="btn btn-dark" onclick="changePropPage(1)">Next</button>
+    <section id="allPropertiesSection">
+      <h2>All Properties, Owners &amp; Booked Tenant Details</h2>
+      <div class="filter-row">
+        <input type="text" id="propSearch" placeholder="Search house, area, owner, phone, UTR..." oninput="propPage = 1; renderProperties();" />
+        <select id="propStatusFilter" onchange="propPage = 1; renderProperties();">
+          <option value="ALL">All Statuses</option>
+          <option value="AVAILABLE">AVAILABLE</option>
+          <option value="PENDING_APPROVAL">PENDING_APPROVAL</option>
+          <option value="LOCKED_RENTED">LOCKED_RENTED</option>
+          <option value="REOPEN_PENDING">REOPEN_PENDING</option>
+        </select>
       </div>
-    </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>House &amp; Location</th>
+              <th>Owner</th>
+              <th>Booked By (Tenant)</th>
+              <th>Rent &amp; Fees</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="propertiesTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="propPageInfo">0 properties</span>
+        <div>
+          <button type="button" class="btn btn-dark" onclick="changePropPage(-1)">Prev</button>
+          <button type="button" class="btn btn-dark" onclick="changePropPage(1)">Next</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -218,6 +356,20 @@
     let visitPage = 1;
     let propPage = 1;
 
+    function openAdminMenu() {
+      document.getElementById("adminMenuBackdrop").classList.add("open");
+    }
+
+    function closeAdminMenu() {
+      document.getElementById("adminMenuBackdrop").classList.remove("open");
+    }
+
+    function handleMenuBackdrop(e) {
+      if (e.target.id === "adminMenuBackdrop") {
+        closeAdminMenu();
+      }
+    }
+
     function enforceLockView(errorText = "") {
       currentPasscode = "";
       properties = [];
@@ -226,14 +378,18 @@
       document.getElementById("visitsTableBody").innerHTML = "";
       document.getElementById("propertiesTableBody").innerHTML = "";
       document.getElementById("dashboardContent").style.display = "none";
-      document.getElementById("lockBtn").style.display = "none";
+      document.getElementById("menuLockBtn").style.display = "none";
+      document.getElementById("menuExportVisitsBtn").style.display = "none";
+      document.getElementById("menuExportPropsBtn").style.display = "none";
       document.getElementById("lockCard").style.display = "block";
       document.getElementById("lockError").textContent = errorText;
     }
 
     function showUnlockedView() {
       document.getElementById("lockCard").style.display = "none";
-      document.getElementById("lockBtn").style.display = "inline-block";
+      document.getElementById("menuLockBtn").style.display = "flex";
+      document.getElementById("menuExportVisitsBtn").style.display = "flex";
+      document.getElementById("menuExportPropsBtn").style.display = "flex";
       document.getElementById("dashboardContent").style.display = "block";
       document.getElementById("lockError").textContent = "";
     }
@@ -354,9 +510,49 @@
       }
     }
 
-    function changeVisitPage(delta) {
+    async function approveVisit(visitId) {
+      if (!visitId || !confirm("Mark this site visit as VISITED (Approved)?")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/visits/${visitId}/status`, {
+          method: "PATCH",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ status: "VISITED" }),
+        });
+        if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
+        loadData();
+      } catch (err) {
+        console.error("Approve visit error:", err);
+      }
+    }
+
+    async function deleteVisit(visitId) {
+      if (!visitId || !confirm("Delete this site visit record permanently?")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/visits/${visitId}`, {
+          method: "DELETE",
+          headers: authHeaders(),
+        });
+        if (res.status === 401) return enforceLockView("Unauthorized admin passcode.");
+        loadData();
+      } catch (err) {
+        console.error("Delete visit error:", err);
+      }
+    }
+
+    function filterVisitsList() {
       const q = (document.getElementById("visitSearch")?.value || "").trim().toLowerCase();
-      const list = filterVisitsList(q);
+      const st = document.getElementById("visitStatusFilter")?.value || "ALL";
+      return visits.filter((v) => {
+        if (st !== "ALL" && v.status !== st) return false;
+        if (!q) return true;
+        const prop = getLinkedProperty(v);
+        const blob = `${v.tenantName || ""} ${v.tenantPhone || ""} ${v.visitDate || ""} ${v.visitTime || ""} ${v.status || ""} ${(prop && prop.title) || ""} ${(prop && prop.ownerName) || ""} ${(prop && prop.ownerPhone) || ""}`.toLowerCase();
+        return blob.includes(q);
+      });
+    }
+
+    function changeVisitPage(delta) {
+      const list = filterVisitsList();
       const maxP = Math.max(1, Math.ceil(list.length / ROWS_PER_PAGE));
       const next = visitPage + delta;
       if (next >= 1 && next <= maxP) {
@@ -365,19 +561,9 @@
       }
     }
 
-    function filterVisitsList(q) {
-      if (!q) return visits;
-      return visits.filter((v) => {
-        const prop = getLinkedProperty(v);
-        const blob = `${v.tenantName || ""} ${v.tenantPhone || ""} ${v.visitDate || ""} ${v.visitTime || ""} ${(prop && prop.title) || ""} ${(prop && prop.ownerName) || ""} ${(prop && prop.ownerPhone) || ""}`.toLowerCase();
-        return blob.includes(q);
-      });
-    }
-
     function renderVisits() {
       const tbody = document.getElementById("visitsTableBody");
-      const q = (document.getElementById("visitSearch")?.value || "").trim().toLowerCase();
-      const filtered = filterVisitsList(q);
+      const filtered = filterVisitsList();
       const maxP = Math.max(1, Math.ceil(filtered.length / ROWS_PER_PAGE));
       if (visitPage > maxP) visitPage = 1;
 
@@ -388,7 +574,7 @@
         `Showing ${pageItems.length} of ${filtered.length} visits (Page ${visitPage}/${maxP})`;
 
       if (!pageItems.length) {
-        tbody.innerHTML = `<tr><td colspan="7">No matching paid site visits found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8">No matching paid site visits found.</td></tr>`;
         return;
       }
 
@@ -404,6 +590,7 @@
           const tenantUrl = buildTenantWhatsAppUrl(v, prop);
           const displayTime = formatTime12Hour(v.visitTime);
           const payId = v.razorpayPaymentId || v.paymentId || "-";
+          const isVisited = v.status === "VISITED";
 
           return `
             <tr>
@@ -423,12 +610,17 @@
                 <div class="subtext">${payId}</div>
               </td>
               <td>
-                ${
-                  ownerPhone
-                    ? `<a class="btn btn-owner" href="${ownerUrl}" target="_blank" rel="noopener" onclick="markIntimation('${v._id || ""}', 'owner')">Intimate Owner</a>`
-                    : `<span class="subtext">No Owner Phone</span>`
-                }
-                <a class="btn btn-tenant" href="${tenantUrl}" target="_blank" rel="noopener" onclick="markIntimation('${v._id || ""}', 'tenant')">Confirm Tenant</a>
+                <span class="badge ${isVisited ? "badge-visited" : "badge-pending"}">
+                  ${v.status || "PAID_SCHEDULED"}
+                </span>
+                <div>
+                  ${
+                    ownerPhone
+                      ? `<a class="btn btn-owner" href="${ownerUrl}" target="_blank" rel="noopener" onclick="markIntimation('${v._id || ""}', 'owner')">Intimate Owner</a>`
+                      : `<span class="subtext">No Owner Phone</span>`
+                  }
+                  <a class="btn btn-tenant" href="${tenantUrl}" target="_blank" rel="noopener" onclick="markIntimation('${v._id || ""}', 'tenant')">Confirm Tenant</a>
+                </div>
                 <div>
                   <span class="badge ${v.ownerIntimated ? "badge-sent" : "badge-pending"}">
                     Owner: ${v.ownerIntimated ? "Sent" : "Pending"}
@@ -438,20 +630,18 @@
                   </span>
                 </div>
               </td>
+              <td>
+                ${
+                  !isVisited
+                    ? `<button type="button" class="btn btn-approve" onclick="approveVisit('${v._id}')">Approve</button>`
+                    : `<span class="subtext">Approved</span><br/>`
+                }
+                <button type="button" class="btn btn-danger" onclick="deleteVisit('${v._id}')">Delete</button>
+              </td>
             </tr>
           `;
         })
         .join("");
-    }
-
-    function changePropPage(delta) {
-      const list = filterPropertiesList();
-      const maxP = Math.max(1, Math.ceil(list.length / ROWS_PER_PAGE));
-      const next = propPage + delta;
-      if (next >= 1 && next <= maxP) {
-        propPage = next;
-        renderProperties();
-      }
     }
 
     function filterPropertiesList() {
@@ -463,6 +653,16 @@
         const blob = `${p.title || ""} ${p.area || ""} ${p.exactAddress || ""} ${p.ownerName || ""} ${p.ownerPhone || ""} ${p.lockedByTenantName || ""} ${p.directAdvanceUtr || ""}`.toLowerCase();
         return blob.includes(q);
       });
+    }
+
+    function changePropPage(delta) {
+      const list = filterPropertiesList();
+      const maxP = Math.max(1, Math.ceil(list.length / ROWS_PER_PAGE));
+      const next = propPage + delta;
+      if (next >= 1 && next <= maxP) {
+        propPage = next;
+        renderProperties();
+      }
     }
 
     function renderProperties() {
@@ -517,15 +717,71 @@
               <td>
                 ${
                   p.status !== "AVAILABLE"
-                    ? `<button class="btn btn-approve" onclick="approveProperty('${p._id}')">Approve</button>`
+                    ? `<button type="button" class="btn btn-approve" onclick="approveProperty('${p._id}')">Approve</button>`
                     : ""
                 }
-                <button class="btn btn-danger" onclick="deleteProperty('${p._id}')">Delete</button>
+                <button type="button" class="btn btn-danger" onclick="deleteProperty('${p._id}')">Delete</button>
               </td>
             </tr>
           `;
         })
         .join("");
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows
+        .map((r) => r.map((val) => `"${String(val ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportVisitsCsv() {
+      const list = filterVisitsList();
+      const rows = [
+        ["Tenant", "Phone", "Visit Date", "Visit Time", "House", "Owner Name", "Owner Phone", "Fee", "Payment ID", "Status"],
+        ...list.map((v) => {
+          const prop = getLinkedProperty(v);
+          return [
+            v.tenantName || "",
+            v.tenantPhone || "",
+            v.visitDate || "",
+            v.visitTime || "",
+            (prop && prop.title) || "",
+            (prop && prop.ownerName) || "",
+            (prop && prop.ownerPhone) || "",
+            v.visitFee || v.fee || 250,
+            v.razorpayPaymentId || v.paymentId || "",
+            v.status || ""
+          ];
+        })
+      ];
+      downloadCsv("tekkali-paid-visits.csv", rows);
+    }
+
+    function exportPropertiesCsv() {
+      const list = filterPropertiesList();
+      const rows = [
+        ["Title", "Area", "Address", "Monthly Rent", "Owner Name", "Owner Phone", "Status", "Booked By", "Direct Advance", "UTR"],
+        ...list.map((p) => [
+          p.title || "",
+          p.area || "",
+          p.exactAddress || "",
+          p.monthlyRent || 0,
+          p.ownerName || "",
+          p.ownerPhone || "",
+          p.status || "",
+          p.lockedByTenantName || "",
+          p.directAdvanceAmount || 0,
+          p.directAdvanceUtr || ""
+        ])
+      ];
+      downloadCsv("tekkali-properties.csv", rows);
     }
 
     function updateStats(summary = null) {
