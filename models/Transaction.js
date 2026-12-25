@@ -1,6 +1,9 @@
 const mongoose = require('mongoose');
 
 const transactionSchema = new mongoose.Schema({
+  ledgerKey: {type:String, unique:true, sparse:true},
+  tenantName: {type:String,default:''},
+  tenantPhone: {type:String,default:''},
   type: {
     type: String,
     enum: ['OWNER_LISTING_FEE', 'VISIT_FEE', 'DEAL_LOCK_FEE'],
@@ -25,7 +28,7 @@ const transactionSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['PENDING', 'PAID', 'FAILED'],
+    enum: ['PENDING', 'PAID', 'FAILED', 'REVIEW_REQUIRED'],
     default: 'PAID'
   }
 }, { timestamps: true });

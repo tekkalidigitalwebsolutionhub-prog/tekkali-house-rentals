@@ -247,7 +247,7 @@
   <main class="container">
     <form class="card" id="postPropertyForm" onsubmit="submitProperty(event)">
       <span class="eyebrow">Verified Owner Onboarding</span>
-      <h1>List Your House (10% Monthly Rent Fee)</h1>
+      <h1>List Your House (10% Monthly Rent Fee)</h1><button type="button" id="lang" class="btn btn-pine" style="margin:10px 0">తెలుగు</button>
       <p class="subtitle">
         Provide accurate property, owner, and location details to generate the 10% listing order and publish after admin review.
       </p>
@@ -255,6 +255,7 @@
       <div id="postErrorBanner" class="error-banner"></div>
 
       <div class="form-grid">
+        <div class="form-group full"><label for="city">City / Town</label><input id="city" value="Tekkali" required maxlength="80" list="rentalCities"><datalist id="rentalCities"><option value="Tekkali"><option value="Palasa"><option value="Narasannapeta"><option value="Srikakulam"></datalist></div>
         <div class="form-group full">
           <label for="title">House / Portion Title</label>
           <input type="text" id="title" required placeholder="e.g. 2BHK Ground Floor with Car Parking" />
@@ -310,6 +311,11 @@
           <input type="date" id="availableFromDate" />
         </div>
 
+        <div class="form-group"><label for="category">Property type</label><select id="category"><option value="HOUSE">House / Flat</option><option value="ROOM">Room</option><option value="SHOP">Shop</option><option value="OFFICE">Office</option><option value="PG">PG / Hostel</option><option value="OTHER">Other</option></select></div>
+        <div class="form-group"><label for="bedrooms">Bedrooms (optional)</label><input type="number" id="bedrooms" min="0" max="20"></div>
+        <div class="form-group"><label for="deposit">Deposit ₹ (optional)</label><input type="number" id="deposit" min="0"></div>
+        <div class="form-group"><label for="preferredTenants">Tenant preference</label><select id="preferredTenants"><option value="ANY">Any</option><option value="FAMILY">Family</option><option value="BACHELORS">Bachelors</option></select></div>
+        <div class="form-group full"><label for="description">Property description</label><textarea id="description" maxlength="1000" rows="3"></textarea></div>
         <div class="quick-amenities-panel full">
           <h3>Quick Bills &amp; Facilities Selection (Optional Helper)</h3>
           <div class="form-grid" style="margin-bottom:12px;">
@@ -333,11 +339,11 @@
 
           <div class="amenity-checks">
             <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="24x7 Water" checked />
+              <input type="checkbox" class="amenity-cb" value="24x7 Water" />
               <span>24x7 Water</span>
             </label>
             <label class="amenity-chip-label">
-              <input type="checkbox" class="amenity-cb" value="Two-Wheeler Parking" checked />
+              <input type="checkbox" class="amenity-cb" value="Two-Wheeler Parking" />
               <span>Two-Wheeler Parking</span>
             </label>
             <label class="amenity-chip-label">
@@ -352,6 +358,7 @@
         </div>
 
         <div class="gps-box full">
+          <label><input type="checkbox" id="publishLocation"> I consent to publishing the exact map pin to all visitors.</label>
           <div class="gps-top">
             <label style="margin:0;">Google GPS Coordinates or Google Maps Link (Optional)</label>
             <button type="button" class="btn btn-pine" onclick="fillCurrentGps()">Use Current GPS Location (Google Maps)</button>
@@ -375,6 +382,7 @@
         </div>
       </div>
 
+      <div class="form-group"><label for="panoramaFile">Optional 360° equirectangular photo (JPEG / PNG / WebP)</label><input type="file" id="panoramaFile" accept="image/jpeg,image/png,image/webp"></div>
       <div class="undertaking-box">
         <label class="check-label" for="legalTermsAccepted">
           <input type="checkbox" id="legalTermsAccepted" required />
@@ -460,6 +468,8 @@
       btn.textContent = 'Submitting...';
 
       const formData = new FormData();
+      formData.append('city',document.getElementById('city').value.trim());
+      const panorama=document.getElementById('panoramaFile').files[0];if(panorama)formData.append('panorama',panorama);
       formData.append('title', document.getElementById('title').value.trim());
       formData.append('area', document.getElementById('area').value.trim());
       formData.append('exactAddress', document.getElementById('exactAddress').value.trim());
@@ -472,6 +482,10 @@
       formData.append('availabilityWindow', document.getElementById('availabilityWindow').value);
       formData.append('availableFromDate', document.getElementById('availableFromDate').value);
       formData.append('legalTermsAccepted', 'true');
+      for(const key of ['category','bedrooms','deposit','preferredTenants','description','currentBillOption','waterBillOption'])formData.append(key,document.getElementById(key).value);
+      formData.append('publishLocation',String(document.getElementById('publishLocation').checked));
+      formData.append('amenities',[...document.querySelectorAll('.amenity-cb:checked')].map(x=>x.value).join('|'));
+
 
       const photoInput = document.getElementById('exteriorPhotoFile');
       for (let i = 0; i < Math.min(photoInput.files.length, 8); i++) {
@@ -537,5 +551,5 @@
       }
     }
   </script>
-</body>
+<script src="/language.js"></script></body>
 </html>

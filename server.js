@@ -9,7 +9,9 @@ const apiRoutes = require('./routes/api');
 const app = express();
 
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors());
+app.disable('x-powered-by');
+// Render reverse proxy: opt in with TRUST_PROXY=1 if exactly one trusted proxy.
+if (process.env.TRUST_PROXY === '1') app.set('trust proxy', 1);
 app.use(express.json({ limit: '10mb' }));
 
 // Redirect .html URLs to clean URLs (MUST be before express.static)
@@ -18,7 +20,7 @@ app.use((req, res, next) => {
     if (req.path === '/index.html') {
       return res.redirect(301, '/');
     }
-    if (req.path.endsWith('.html')) {
+    if (['/post-property.html','/trust.html','/policy.html','/admin.html','/account.html'].includes(req.path)) {
       const cleanPath = req.path.slice(0, -5);
       return res.redirect(301, cleanPath || '/');
     }
@@ -49,11 +51,26 @@ app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
+app.get('/account', (req, res) => res.sendFile(path.join(__dirname, 'public', 'account.html')));
+app.use('/api/rental',require('./routes/rentalOS'));
 app.use('/api', apiRoutes);
+for(const page of ['rental','operations','staff','explore','panorama'])app.get('/'+page,(req,res)=>res.sendFile(path.join(__dirname,'public',page+'.html')));
+app.get('/p/:id',(req,res)=>{
+ if(!/^[0-9a-f]{24}$/i.test(req.params.id))return res.status(404).send('Property not found');
+ res.redirect('/?propertyId='+req.params.id);
+});
+app.get('/qr/:id.svg',(req,res)=>{
+ if(!/^[0-9a-f]{24}$/i.test(req.params.id))return res.sendStatus(404);
+ const {qrSvg}=require('./config/qr');
+ const base=process.env.PUBLIC_BASE_URL||'https://rentals.tekkalidigitalhub.in';
+ try{res.type('image/svg+xml').send(qrSvg(new URL('/p/'+req.params.id,base).href));}catch(e){res.sendStatus(400)}
+});
+
 
 app.use((err, req, res, next) => {
   console.error('Server Error:', err.message);
-  res.status(500).json({ success: false, message: err.message || 'Internal server error' });
+  const clientError = err.name === 'ValidationError' || err.name === 'CastError' || err.name === 'MulterError';
+  res.status(clientError ? 400 : 500).json({ success: false, message: clientError ? 'Invalid data or upload limits exceeded.' : 'Internal server error. Please contact support.' });
 });
 
 const PORT = process.env.PORT || 5000;

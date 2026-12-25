@@ -16,7 +16,7 @@ const visitBookingSchema = new mongoose.Schema(
     razorpayPaymentId: { type: String, default: "" },
     status: {
       type: String,
-      enum: ["PENDING_PAYMENT", "PAID_SCHEDULED", "VISITED"],
+      enum: ["PENDING_PAYMENT", "PAID_SCHEDULED", "VISITED", "CANCELLED"],
       default: "PENDING_PAYMENT",
     },
     ownerIntimated: { type: Boolean, default: false },

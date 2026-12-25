@@ -1,6 +1,20 @@
 const mongoose = require('mongoose');
 
 const propertySchema = new mongoose.Schema({
+  city:{type:String,trim:true,default:'Tekkali',maxlength:80},
+  panoramaUrl:{type:String,default:''},
+  featuredUntil:Date,
+  fieldVerifiedAt:Date,
+  category: { type: String, enum: ['HOUSE','ROOM','SHOP','OFFICE','PG','OTHER'], default: 'OTHER' },
+  bedrooms: { type: Number, min: 0, max: 20 },
+  preferredTenants: { type: String, enum: ['ANY','FAMILY','BACHELORS'], default: 'ANY' },
+  amenities: [{type:String}],
+  currentBillOption: {type:String,default:''},
+  waterBillOption: {type:String,default:''},
+  deposit: {type:Number,min:0},
+  description: {type:String,default:''},
+  publishLocation: {type:Boolean,default:false},
+  advanceReview: {type:String,enum:['NONE','PENDING','VERIFIED','REJECTED'],default:'NONE'},
   title: { type: String, required: true, trim: true },
   area: { type: String, required: true, trim: true },
   exactAddress: { type: String, required: true, trim: true },

@@ -1,0 +1,20 @@
+const map=L.map('map').setView([18.61,84.23],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);
+let markers=L.layerGroup().addTo(map),gps=null,properties=[],selected=new Map(),page=1,pages=1;
+const distance=(a,b)=>{let r=x=>x*Math.PI/180;let h=Math.sin(r(b[0]-a[0])/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(r(b[1]-a[1])/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))};
+const safeImage=v=>{try{return new URL(v).protocol==='https:'?v:'/no-photo.svg'}catch{return '/no-photo.svg'}};
+function draw(){
+ markers.clearLayers();const coords=[];if(gps){L.circleMarker(gps,{color:'#1655af',radius:8}).bindPopup('Your location').addTo(markers);coords.push(gps)}
+ const results=$('results');results.replaceChildren();
+ const sorted=[...properties];if(gps)sorted.sort((a,b)=>(a.coordinates?distance(gps,a.coordinates):Infinity)-(b.coordinates?distance(gps,b.coordinates):Infinity));
+ for(const p of sorted){
+ const card=el('div',undefined,'card'),img=el('img',undefined,'picture');img.src=safeImage(p.photos?.[0]);img.alt=p.title;img.loading='lazy';card.append(img,el('h3',p.title),el('p',(p.city||'Tekkali')+' · '+p.area+' · '+money(p.monthlyRent)+'/mo'),el('p',p.coordinates&&gps?distance(gps,p.coordinates).toFixed(1)+' km straight-line':p.coordinates?'Exact location published':'Approximate area only','muted'));const a=el('div',undefined,'actions');a.append(link('View property','/p/'+p._id),button(selected.has(p._id)?'Remove comparison':'Compare',()=>{if(selected.has(p._id))selected.delete(p._id);else{if(selected.size>=3)throw Error('Compare up to three properties.');selected.set(p._id,p)}draw()},'secondary'));card.append(a);results.append(card);
+ if(p.coordinates){coords.push(p.coordinates);const popup=el('div');popup.append(el('h3',p.title),el('p',money(p.monthlyRent)+'/mo'),link('View property','/p/'+p._id));L.marker(p.coordinates).bindPopup(popup).addTo(markers)}
+ }
+ if(coords.length){map.fitBounds(coords,{padding:[30,30],maxZoom:15})}
+ $('mapStatus').textContent=properties.filter(p=>p.coordinates).length+' exact pins on this results page. Distance is straight-line, not road distance.';
+ $('compare').replaceChildren();const ps=[...selected.values()];if(ps.length)table($('compare'),['Detail',...ps.map(p=>p.title)],[['Monthly rent',...ps.map(p=>money(p.monthlyRent))],['Area',...ps.map(p=>p.area)],['Category',...ps.map(p=>p.category)],['Bedrooms',...ps.map(p=>p.bedrooms??'Not supplied')],['Deposit',...ps.map(p=>p.deposit==null?'Not supplied':money(p.deposit))],['Facilities',...ps.map(p=>(p.amenities||[]).join(', ')||'Not supplied')],['Electricity',...ps.map(p=>p.currentBillOption||'Not supplied')],['Water',...ps.map(p=>p.waterBillOption||'Not supplied')]]);else $('compare').append(el('p','No properties selected.','muted'));
+}
+async function load(){const params=new URLSearchParams(formData($('filter')));params.set('page',page);params.set('limit',50);params.set('statusFilter','AVAILABLE_NOW');const d=await api('/api/properties?'+params);properties=d.properties||[];pages=d.totalPages||1;const old=$('city').value;$('city').replaceChildren(new Option('All cities','ALL'),...(d.cities||['Tekkali']).map(c=>new Option(c,c)));$('city').value=old;$('count').textContent=d.total+' available properties · page '+page+'/'+pages;$('prev').disabled=page<=1;$('next').disabled=page>=pages;draw()}
+$('filter').onsubmit=run(async()=>{page=1;await load()});$('prev').onclick=run(async()=>{page--;await load()});$('next').onclick=run(async()=>{page++;await load()});
+$('nearby').onclick=run(async()=>{if(!navigator.geolocation)throw Error('Device location unavailable');gps=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(p=>resolve([p.coords.latitude,p.coords.longitude]),()=>reject(Error('Location permission not granted.')), {timeout:12000}));$('clearGPS').hidden=false;draw()});$('clearGPS').onclick=()=>{gps=null;$('clearGPS').hidden=true;draw()};load().catch(e=>msg(e.message,true));

@@ -48,12 +48,12 @@ exports.updateIntimationStatus = async (req, res, next) => {
 exports.updateVisitStatus = async (req, res, next) => {
   try {
     const { status } = req.body;
-    if (!["PENDING_PAYMENT", "PAID_SCHEDULED", "VISITED"].includes(status)) {
+    if (status !== "VISITED") {
       return res.status(400).json({ success: false, message: "Invalid visit status." });
     }
 
-    const visit = await VisitBooking.findByIdAndUpdate(
-      req.params.id,
+    const visit = await VisitBooking.findOneAndUpdate(
+      {_id:req.params.id,status:"PAID_SCHEDULED"},
       { status },
       { new: true }
     ).populate(
@@ -74,12 +74,12 @@ exports.updateVisitStatus = async (req, res, next) => {
 // DELETE /api/admin/visits/:id
 exports.deleteVisit = async (req, res, next) => {
   try {
-    const deleted = await VisitBooking.findByIdAndDelete(req.params.id);
+    const deleted = await VisitBooking.findByIdAndUpdate(req.params.id, {$set:{status:"CANCELLED"}}, {new:true});
     if (!deleted) {
       return res.status(404).json({ success: false, message: "Visit booking not found." });
     }
 
-    res.json({ success: true, message: "Visit record deleted." });
+    res.json({ success: true, message: "Visit cancelled; payment records retained. Reconcile any refund separately." });
   } catch (err) {
     next(err);
   }

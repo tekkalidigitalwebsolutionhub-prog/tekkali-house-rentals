@@ -1,0 +1,2 @@
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const button=document.createElement('button');button.textContent='Install app';button.type='button';button.className='btn';button.style.cssText='position:fixed;left:14px;bottom:82px;z-index:50;background:#184635;color:white;border:none;border-radius:9px;padding:11px 15px;cursor:pointer';button.onclick=()=>{e.prompt();button.remove()};document.body.append(button)},{once:true});

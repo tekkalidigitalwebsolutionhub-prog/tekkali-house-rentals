@@ -614,7 +614,7 @@
       .media-box { height: 190px; }
     }
   </style>
-</head>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#184635"><style>.mobile-bottom{display:none}@media(max-width:650px){.mobile-bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;z-index:40;box-shadow:0 -2px 12px #18392b20;justify-content:space-around;padding:9px 4px max(9px,env(safe-area-inset-bottom))}.mobile-bottom a{font-size:12px;font-weight:700;color:#174634;text-align:center;text-decoration:none}.mobile-bottom a b{display:block;font-size:18px}.floating-help-btn{bottom:72px!important}footer{padding-bottom:75px!important}}</style><link rel="stylesheet" href="/premium-home.css"></head>
 <body>
 
   <!-- Instant Brand Loader -->
@@ -635,13 +635,15 @@
         </div>
       </a>
 
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="#listingsAnchor">Find a rental</a><a href="/explore">Map &amp; compare</a><a href="/rental">My rentals</a></nav>
       <div class="nav-right">
+        <button class="menu-toggle-btn" type="button" id="lang" aria-label="Change language">తెలుగు</button>
         <div id="userPill" class="user-pill">
           <span id="userPillName">User</span>
         </div>
         <button type="button" class="menu-toggle-btn" onclick="openSideDrawer()" aria-label="Open Menu">
-          <span>&#9776;</span>
-          <span>Menu</span>
+          <span data-icon="menu"></span>
+          <span class="menu-word">Menu</span>
         </button>
       </div>
     </div>
@@ -655,39 +657,43 @@
         <button type="button" class="close-btn" onclick="closeSideDrawer()">&times;</button>
       </div>
 
-      <div id="drawerUserBox" class="notice-box" style="display:none;"></div>
+      <div id="drawerUserBox" class="notice-box" style="display:none;"></div><div class="drawer-divider">Rentals</div>
 
-      <a href="#listingsAnchor" class="drawer-link" onclick="closeSideDrawer()">
+      <a href="/explore" class="drawer-link" data-icon="map"><span>Map &amp; compare</span><span>&rarr;</span></a>
+      <a href="/rental" class="drawer-link" data-icon="wallet"><span>My rentals &amp; rent bills</span><span>&rarr;</span></a>
+      <a href="/account" class="drawer-link" data-icon="user"><span>My account &amp; bookings</span><span>&rarr;</span></a>
+      <a href="#listingsAnchor" class="drawer-link" onclick="closeSideDrawer()" data-icon="home">
         <span>Available Rooms &amp; Houses</span>
         <span>&rarr;</span>
       </a>
 
-      <a href="/post-property.html" class="drawer-link primary" onclick="closeSideDrawer()">
+      <a href="/post-property.html" class="drawer-link primary" onclick="closeSideDrawer()" data-icon="plus">
         <span>+ Post Property (Owners)</span>
         <span>&rarr;</span>
       </a>
 
-      <button type="button" id="drawerAuthBtn" class="drawer-link" onclick="closeSideDrawer(); openAuthModal();">
+      <button type="button" id="drawerAuthBtn" class="drawer-link" onclick="closeSideDrawer(); openAuthModal();" data-icon="user">
         <span>Tenant / Owner Login</span>
         <span>&rarr;</span>
       </button>
 
-      <button type="button" id="drawerLogoutBtn" class="drawer-link" style="display:none;color:#B91C1C;" onclick="closeSideDrawer(); logoutUser();">
+      <button type="button" id="drawerLogoutBtn" class="drawer-link" style="display:none;color:#B91C1C;" onclick="closeSideDrawer(); logoutUser();" data-icon="logout">
         <span>Logout</span>
         <span>&times;</span>
       </button>
 
-      <button type="button" class="drawer-link" onclick="closeSideDrawer(); openHelpModal();">
+      <div class="drawer-divider">Support</div>
+      <button type="button" class="drawer-link" onclick="closeSideDrawer(); openHelpModal();" data-icon="help">
         <span>Help &amp; Support</span>
         <span>&rarr;</span>
       </button>
 
-      <a href="/trust.html" class="drawer-link" onclick="closeSideDrawer()">
+      <a href="/trust.html" class="drawer-link" onclick="closeSideDrawer()" data-icon="shield">
         <span>Why Trust &amp; Verification</span>
         <span>&rarr;</span>
       </a>
 
-      <a href="/policy.html" class="drawer-link" onclick="closeSideDrawer()">
+      <a href="/policy.html" class="drawer-link" onclick="closeSideDrawer()" data-icon="file">
         <span>Refund Policy &amp; Contact</span>
         <span>&rarr;</span>
       </a>
@@ -696,68 +702,63 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div>
-        <span class="hero-badge">&#10003; Verified Tekkali Rental Portal &bull; Photo &amp; Video Preview</span>
-        <h1>Find Verified <span>Nearby Rental Rooms</span> &amp; Houses in Tekkali</h1>
-        <p>
-          Stop wasting time visiting unverified properties. Tap any house to inspect all photos and walkthrough videos, monthly rent, and exact Google Maps locations across Tekkali.
-        </p>
+      <div class="hero-copy">
+        <div class="hero-eyebrow" data-icon="pin">Tekkali &amp; surrounding areas</div>
+        <h1>Find a place<br> to call <span>home.</span></h1>
+        <p>Explore rental houses, rooms and commercial spaces. Check property photos, rent and location, then book a visit when you're ready.</p>
         <div class="hero-cta-row">
-          <a href="#listingsAnchor" class="btn btn-amber">Browse Available Rooms</a>
-          <a href="/post-property.html" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">List Your House (Owners)</a>
+          <a href="#listingsAnchor" class="btn btn-amber" data-icon="search">Find rentals</a>
+          <a href="/post-property" class="btn btn-outline" data-icon="plus">List your property</a>
+        </div>
+        <div class="hero-trust">
+          <span data-icon="camera">Owner-uploaded photos</span><span data-icon="map">Area &amp; shared exact maps</span><span data-icon="calendar">₹250 visit booking</span>
         </div>
       </div>
-
-      <div class="hero-stats-card">
-        <div class="stat-line">
-          <span class="stat-num">STEP 1</span>
-          <div>
-            <strong>Tap House for All Photos + Video</strong>
-            <span>View all uploaded exterior/interior photos and walkthrough video in one gallery.</span>
-          </div>
-        </div>
-        <div class="stat-line">
-          <span class="stat-num">STEP 2</span>
-          <div>
-            <strong>Check Exact Maps Location</strong>
-            <span>Know distance from Old Bus Stand, Railway Station, College Road &amp; Tollusurupalli.</span>
-          </div>
-        </div>
-        <div class="stat-line">
-          <span class="stat-num">STEP 3</span>
-          <div>
-            <strong>₹250 Visit Slot or Deal Lock</strong>
-            <span>Choose preferred date &amp; time slot or record direct advance UTR inside booking.</span>
-          </div>
-        </div>
+      <div class="hero-preview" id="heroPreview">
+        <div class="hero-preview-fallback" id="heroFallback"><span data-icon="home"></span><strong>Explore available rentals</strong><p>Browse the property gallery to see uploaded photos and walkthroughs.</p></div>
+        <img id="heroPropertyPhoto" alt="" hidden>
+        <div class="hero-preview-caption" id="heroCaption" hidden><div><small>From our live listings</small><strong id="heroPropertyTitle"></strong><small id="heroPropertyRent"></small></div><a class="btn" id="heroPropertyLink" data-icon="arrow" href="#listingsAnchor">View property</a></div>
       </div>
     </div>
   </section>
 
-  <section class="filters-wrap" aria-label="Search Rental Rooms" id="listingsAnchor">
-    <div class="filters-box">
-      <input type="text" id="searchInput" placeholder="Search area, landmark, 1BHK, 2BHK, bachelor room..." oninput="onFilterChange()" />
-      <select id="areaFilter" onchange="onFilterChange()">
-        <option value="ALL">All Tekkali Areas</option>
-        <option value="Tekkali Main Road">Tekkali Main Road</option>
-        <option value="Indira Nagar">Indira Nagar</option>
-        <option value="Old Bus Stand">Old Bus Stand</option>
-        <option value="Railway Station Road">Railway Station Road</option>
-        <option value="Tollusurupalli Junction">Tollusurupalli Junction</option>
-      </select>
-      <select id="availabilityFilter" onchange="onFilterChange()">
-        <option value="ALL">All Availability</option>
-        <option value="AVAILABLE_NOW" selected>Available Now</option>
-        <option value="WITHIN_1_MONTH">Within 1 Month</option>
-        <option value="BOOKED">Booked / Rented</option>
-      </select>
-      <button type="button" class="btn btn-outline" onclick="resetFilters()">Reset</button>
+  <section class="filters-wrap" id="listingsAnchor" aria-label="Search rental properties">
+    <div class="filter-panel">
+      <div class="filter-top"><h2>Find your next rental</h2><a href="/explore" data-icon="map">Map view</a></div>
+      <div class="filters-box">
+        <label class="search-field"><span>Search property or locality</span><input type="search" id="searchInput" placeholder="Area, landmark, 1BHK, room..." oninput="onFilterChange()"></label>
+        <label><span>Area</span><select id="areaFilter" onchange="onFilterChange()"><option value="ALL">All Tekkali Areas</option><option value="Tekkali Main Road">Tekkali Main Road</option><option value="Indira Nagar">Indira Nagar</option><option value="Old Bus Stand">Old Bus Stand</option><option value="Railway Station Road">Railway Station Road</option><option value="Tollusurupalli Junction">Tollusurupalli Junction</option></select></label>
+        <label><span>Availability</span><select id="availabilityFilter" onchange="onFilterChange()"><option value="ALL">All Availability</option><option value="AVAILABLE_NOW" selected>Available Now</option><option value="WITHIN_1_MONTH">Within 1 Month</option><option value="BOOKED">Booked / Rented</option></select></label>
+        <button type="button" class="btn btn-primary" onclick="onFilterChange()" data-icon="search">Search</button>
+      </div>
+      <div class="filters-box filter-secondary">
+        <label><span>City</span><select id="cityFilter" aria-label="City" onchange="onFilterChange()"><option value="ALL">All cities</option><option value="Tekkali">Tekkali</option></select></label>
+        <label><span>Property type</span><select id="categoryFilter" aria-label="Property type" onchange="onFilterChange()"><option value="ALL">All property types</option><option value="HOUSE">Houses / Flats</option><option value="ROOM">Rooms</option><option value="SHOP">Shops</option><option value="OFFICE">Offices</option><option value="PG">PG / Hostels</option></select></label>
+        <label><span>Maximum rent</span><input id="maxRentFilter" type="number" min="500" placeholder="Any budget (₹)" oninput="onFilterChange()"></label>
+        <label><span>Sort by</span><select id="sortFilter" onchange="onFilterChange()"><option value="NEWEST">Newest first</option><option value="FEATURED">Featured properties</option><option value="RENT_LOW">Rent: low to high</option><option value="RENT_HIGH">Rent: high to low</option></select></label>
+        <button class="btn btn-outline" onclick="showSaved()" data-icon="heart">Saved (<span id="savedCount">0</span>)</button>
+        <button class="btn btn-outline" type="button" onclick="resetFilters()" data-icon="refresh">Reset</button>
+      </div>
     </div>
   </section>
-
+  <section class="category-section" aria-label="Property categories">
+    <div class="section-header"><h2>Browse by property type</h2></div>
+    <div class="category-grid" id="categoryTiles">
+      <button type="button" class="category-tile active" data-category="ALL" data-icon="grid" aria-pressed="true"><span>All rentals</span></button>
+      <button type="button" class="category-tile" data-category="HOUSE" data-icon="home" aria-pressed="false"><span>Houses / Flats</span></button>
+      <button type="button" class="category-tile" data-category="ROOM" data-icon="room" aria-pressed="false"><span>Rooms</span></button>
+      <button type="button" class="category-tile" data-category="SHOP" data-icon="shop" aria-pressed="false"><span>Shops</span></button>
+      <button type="button" class="category-tile" data-category="OFFICE" data-icon="office" aria-pressed="false"><span>Offices</span></button>
+      <button type="button" class="category-tile" data-category="PG" data-icon="building" aria-pressed="false"><span>PG / Hostels</span></button>
+    </div>
+  </section>
+  <section class="featured-section" id="featuredSection">
+    <div class="section-header"><div><h2>Featured properties</h2><p class="section-caption">Featured listings selected in the admin console.</p></div><button class="btn" type="button" onclick="showFeatured()" data-icon="arrow">View featured</button></div>
+    <div class="grid" id="featuredGrid"><p class="muted">Loading featured listings…</p></div>
+  </section>
   <main class="listings-section">
     <div class="section-header">
-      <h2>Available Rental Rooms &amp; Houses in Tekkali</h2>
+      <div><h2 id="listingHeading">Available rental properties</h2><p class="section-caption">Explore listings and check the details before booking.</p></div>
       <span id="listingCount" class="count-tag">Loading properties...</span>
     </div>
     <div id="housesGrid" class="grid"></div>
@@ -768,6 +769,7 @@
     </div>
   </main>
 
+  <section class="how-section" id="howItWorks"><div class="section-header"><h2>How it works</h2></div><div class="how-grid"><article class="how-card"><span data-icon="camera"></span><h3>Explore photos &amp; videos</h3><p>Check the uploaded property media and rent details.</p></article><article class="how-card"><span data-icon="map"></span><h3>Check the location</h3><p>View an area map or owner-approved exact property pin.</p></article><article class="how-card"><span data-icon="calendar"></span><h3>Book a property visit</h3><p>Choose a preferred visit date and time. The visit fee is ₹250.</p></article></div></section>
   <button type="button" class="floating-help-btn" onclick="openHelpModal()">Need Help?</button>
 
   <!-- Full Photos & Walkthrough Video Modal -->
@@ -805,7 +807,7 @@
       </div>
       <div class="help-faq-item">
         <strong>How does Direct Advance &amp; UTR work?</strong>
-        Open Book Visit / Lock on a property, enter advance amount and UTR ID, and tap "Record Direct Advance / UTR".
+        After a verified deal lock, select All Availability and Record advance on the booked property. Your submitted UTR is reviewed by the team.
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
         <a href="tel:9493583804" class="btn btn-primary">Call 9493583804</a>
@@ -937,7 +939,7 @@
           <span>I confirm prior owner intimation / availability check before locking deal</span>
         </label>
         <label class="terms-check-row" for="bookTermsAccepted">
-          <input type="checkbox" id="bookTermsAccepted" checked />
+          <input type="checkbox" id="bookTermsAccepted" />
           <span>I accept the Legal Terms &amp; Conditions</span>
         </label>
       </div>
@@ -963,6 +965,7 @@
     </div>
   </div>
 
+<nav class="mobile-bottom" aria-label="Mobile navigation"><a href="/" class="active" data-icon="home">Home</a><a href="/explore" data-icon="map">Explore</a><a href="/rental" data-icon="wallet">My rentals</a><a href="/post-property" data-icon="plus">List property</a><a href="/account" data-icon="user">Account</a></nav>
   <footer>
     <div class="footer-inner">
       <div>
@@ -976,7 +979,27 @@
 
   <script>
     const PAGE_LIMIT = 12;
+    let deepProperty=new URLSearchParams(location.search).get("propertyId")||"";
+    if(!/^[0-9a-f]{24}$/i.test(deepProperty))deepProperty="";
+    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const safeUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'?esc(u.href):'';}catch{return '';}};
+    const fallbackPhoto='/no-photo.svg';
+    const getSaved=()=>{try{return JSON.parse(localStorage.getItem('tdh_saved')||'[]')}catch{return []}};
+    const getAdvance=()=>{try{return JSON.parse(localStorage.getItem('tdh_advance')||'{}')}catch{return {}}};
+    function updateSaved(){document.getElementById('savedCount').textContent=getSaved().length}
+    function toggleSaved(id){
+      const h=findHouse(id);if(!h)return;
+      let saved=getSaved();
+      saved=saved.some(x=>x._id===id)?saved.filter(x=>x._id!==id):[...saved,h];
+      localStorage.setItem('tdh_saved',JSON.stringify(saved));updateSaved();renderHouses(visibleHouses);renderFeatured()
+    }
+    function showSaved(){document.getElementById('listingHeading').textContent='Saved properties';visibleHouses=getSaved();renderHouses(visibleHouses);document.getElementById('listingCount').textContent='Saved on this device: '+visibleHouses.length;document.getElementById('paginationBar').style.display='none';document.getElementById('listingsAnchor').scrollIntoView();}
+    function propertyMap(h){return safeUrl(h.publicMapUrl)||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((h.area||'Tekkali')+' '+(h.city||'Tekkali')+' Andhra Pradesh')}
+    let filterTimer,loadSequence=0;
+
     let visibleHouses = [];
+    let featuredHouses=[];
+    function findHouse(id){return [...visibleHouses,...featuredHouses].find(item=>String(item._id||item.id)===String(id));}
     let selectedHouse = null;
     let galleryHouse = null;
     let authMode = 'login';
@@ -1157,6 +1180,7 @@
         return;
       }
 
+      if(authMode==='register'&&password.length<8){setAuthError('Use at least 8 characters.');return;}
       const url = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
       const payload = authMode === 'login'
         ? { phone, password }
@@ -1178,6 +1202,7 @@
         const userObj = data.user || { name: name || 'Member', phone, role };
         localStorage.setItem('tekkali_rental_user', JSON.stringify(userObj));
         if (data.token) localStorage.setItem('tekkali_rental_token', data.token);
+        if(data.token){location.href='/account';return;}
         updateAuthUI();
         closeAuthModal();
         if (data.message) alert(data.message);
@@ -1193,6 +1218,7 @@
     }
 
     async function loadHouses(page = 1) {
+      const sequence=++loadSequence;
       currentPage = Math.max(1, page);
       const grid = document.getElementById('housesGrid');
       const countEl = document.getElementById('listingCount');
@@ -1201,20 +1227,31 @@
       const statusFilter = encodeURIComponent(document.getElementById('availabilityFilter').value);
 
       try {
-        const url = `/api/properties?page=${currentPage}&limit=${PAGE_LIMIT}&area=${area}&statusFilter=${statusFilter}&search=${search}`;
+        const url = `/api/properties?page=${currentPage}&limit=${PAGE_LIMIT}&area=${area}&statusFilter=${statusFilter}&search=${search}&category=${encodeURIComponent(document.getElementById("categoryFilter").value)}&maxRent=${encodeURIComponent(document.getElementById("maxRentFilter").value)}&sort=${encodeURIComponent(document.getElementById("sortFilter").value)}&city=${encodeURIComponent(document.getElementById("cityFilter").value)}&id=${encodeURIComponent(deepProperty)}`;
         const res = await fetchWithRetry(url);
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
         const data = await res.json();
+        if(sequence!==loadSequence)return;
+        if(Array.isArray(data.areas)){
+          const select=document.getElementById('areaFilter'), previous=select.value;
+          select.replaceChildren(new Option('All Tekkali Areas','ALL'),...data.areas.map(a=>new Option(a,a)));
+          select.value=[...select.options].some(o=>o.value===previous)?previous:'ALL';
+        }
+        if(Array.isArray(data.cities)){const city=document.getElementById('cityFilter'),prior=city.value;city.replaceChildren(new Option('All cities','ALL'),...data.cities.map(c=>new Option(c,c)));city.value=[...city.options].some(o=>o.value===prior)?prior:'ALL'}
         visibleHouses = Array.isArray(data) ? data : (data.properties || []);
         totalPages = Math.max(1, Number(data.totalPages || 1));
         const totalItems = Number(data.total ?? visibleHouses.length);
 
+        document.getElementById('listingHeading').textContent=deepProperty?'Property details':document.getElementById('sortFilter').value==='FEATURED'?'Featured properties':'Available rental properties';
+        syncCategories();
+        updateHeroPreview(visibleHouses);
         countEl.textContent = `${totalItems} ${totalItems === 1 ? 'Property' : 'Properties'} Found`;
         renderHouses(visibleHouses);
         updatePaginationUI();
       } catch (err) {
+        if(sequence!==loadSequence)return;
         countEl.textContent = '0 properties';
         grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Unable to load listings right now. <button type="button" class="btn btn-primary" style="margin-left:8px;" onclick="loadHouses(currentPage)">Retry Now</button></div>';
         document.getElementById('paginationBar').style.display = 'none';
@@ -1224,14 +1261,16 @@
     }
 
     function onFilterChange() {
-      loadHouses(1);
+      deepProperty='';syncCategories();clearTimeout(filterTimer);filterTimer=setTimeout(()=>loadHouses(1),300);
     }
 
     function resetFilters() {
+      deepProperty='';document.getElementById('cityFilter').value='ALL';
       document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value='ALL';document.getElementById('maxRentFilter').value='';document.getElementById('sortFilter').value='NEWEST';
       document.getElementById('areaFilter').value = 'ALL';
       document.getElementById('availabilityFilter').value = 'AVAILABLE_NOW';
-      loadHouses(1);
+      syncCategories();loadHouses(1);
     }
 
     function changePage(delta) {
@@ -1255,25 +1294,25 @@
     }
 
     function openMediaGallery(id) {
-      const h = visibleHouses.find((item) => String(item._id || item.id) === String(id));
+      const h = findHouse(id);
       if (!h) return;
       galleryHouse = h;
 
       const photos = Array.isArray(h.photos) && h.photos.length
         ? h.photos
-        : ['https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'];
+        : [];
       const videoUrl = h.videoUrl || '';
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Srikakulam Andhra Pradesh')}`;
+      const mapUrl=propertyMap(h);
       const isBooked = h.status === 'LOCKED_RENTED' || h.status === 'REOPEN_PENDING' || h.status !== 'AVAILABLE';
 
       document.getElementById('galleryTitle').textContent = h.title || 'Rental Portion in Tekkali';
       document.getElementById('gallerySubtitle').textContent =
-        `${h.area || 'Tekkali'} • ₹${Number(h.monthlyRent || 0).toLocaleString('en-IN')}/month • ${photos.length} Photo(s)${videoUrl ? ' + Walkthrough Video' : ''}`;
+        `${esc(h.area || 'Tekkali')} • ₹${Number(h.monthlyRent || 0).toLocaleString('en-IN')}/month • ${photos.length} Photo(s)${videoUrl ? ' + Walkthrough Video' : ''}`;
 
       const thumbsEl = document.getElementById('galleryThumbs');
       const items = [
-        ...photos.map((url, idx) => ({ type: 'image', url, label: `Photo ${idx + 1}` })),
-        ...(videoUrl ? [{ type: 'video', url: videoUrl, label: 'Video' }] : [])
+        ...photos.map((url, idx) => ({ type: 'image', url:safeUrl(url), label: `Photo ${idx + 1}` })),
+        ...(videoUrl ? [{ type: 'video', url: safeUrl(videoUrl), label: 'Video' }] : [])
       ];
 
       thumbsEl.innerHTML = items.map((it, i) => `
@@ -1283,9 +1322,11 @@
       `).join('');
 
       window._currentGalleryItems = items;
+      document.getElementById("galleryStage").innerHTML=items.length?"":"<p>No property photos uploaded.</p>";
       selectGalleryItem(0);
 
       document.getElementById('galleryMapBtn').href = mapUrl;
+      document.getElementById('galleryMapBtn').textContent=h.publicMapUrl?'View Exact Map':'View Area Map';
       const bookBtn = document.getElementById('galleryBookBtn');
       bookBtn.disabled = isBooked;
       bookBtn.textContent = isBooked ? 'Currently Booked' : 'Book Visit / Lock';
@@ -1320,54 +1361,73 @@
       galleryHouse = null;
     }
 
-    function renderHouses(list) {
-      const grid = document.getElementById('housesGrid');
-
-      if (!list.length) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No matching rental rooms found in this filter. Try selecting "All Tekkali Areas" or "All Availability".</div>';
-        return;
-      }
-
-      grid.innerHTML = list.map((h) => {
-        const id = h._id || h.id;
-        const isBooked = h.status === 'LOCKED_RENTED' || h.status === 'REOPEN_PENDING' || h.status !== 'AVAILABLE';
-        const photos = Array.isArray(h.photos) ? h.photos : [];
-        const photoUrl = photos[0] || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80';
-        const mediaLabel = `${Math.max(1, photos.length)} Photo${photos.length === 1 ? '' : 's'}${h.videoUrl ? ' • Video' : ''} (Tap to view all)`;
-        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.area || 'Tekkali') + ' Tekkali Srikakulam Andhra Pradesh')}`;
-
-        return `
-          <article class="card">
-            <div class="media-box" onclick="openMediaGallery('${id}')">
-              <img src="${photoUrl}" alt="${h.title || 'Rental Room in Tekkali'}" loading="lazy" />
-              <span class="status-badge ${isBooked ? 'status-booked' : 'status-available'}">${isBooked ? 'Booked / Rented' : 'Available'}</span>
-              <span class="media-count-pill">${mediaLabel}</span>
-            </div>
-            <div class="card-body">
-              <div class="card-top" onclick="openMediaGallery('${id}')">
-                <h3 class="card-title">${h.title || 'Rental Portion in Tekkali'}</h3>
-                <div class="rent-price">₹${Number(h.monthlyRent || 0).toLocaleString('en-IN')}<span>/mo</span></div>
-              </div>
-              <div class="meta-row">
-                <span class="chip">${h.area || 'Tekkali'}</span>
-                <span class="chip">${h.availabilityWindow === 'WITHIN_1_MONTH' ? 'Within 1 Month' : 'Immediate'}</span>
-              </div>
-              <div class="card-actions">
-                <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-outline">View Area Map</a>
-                ${isBooked
-                  ? `<button type="button" class="btn btn-outline" disabled style="opacity:0.6;cursor:not-allowed;">Currently Booked</button>`
-                  : `<button type="button" class="btn btn-primary" onclick="openBookingModal('${id}')">Book Visit / Lock</button>`
-                }
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+    function cardMarkup(h) {
+      const id=String(h._id||h.id||'');
+      if(!/^[0-9a-f]{24}$/i.test(id))return '';
+      const isBooked=h.status!=='AVAILABLE',photos=Array.isArray(h.photos)?h.photos:[];
+      const photoUrl=safeUrl(photos[0])||fallbackPhoto,saved=getSaved().some(x=>String(x._id)===id);
+      const featured=h.featuredUntil&&new Date(h.featuredUntil)>new Date();
+      const amenities=Array.isArray(h.amenities)?h.amenities:[];
+      return `
+      <article class="card">
+        <div class="media-box">
+          <img src="${photoUrl}" alt="${esc(h.title||'Rental property')}" loading="lazy" onerror="this.onerror=null;this.src='/no-photo.svg'">
+          <button type="button" class="photo-open" aria-label="View property media" onclick="openMediaGallery('${id}')" style="position:absolute;inset:0;background:transparent;border:0;cursor:pointer"></button>
+          <span class="status-badge ${isBooked?'status-booked':'status-available'}">${isBooked?'Booked / Rented':featured?'Featured':'Available'}</span>
+          <button type="button" class="favorite-btn ${saved?'active':''}" aria-label="${saved?'Remove from saved properties':'Save property'}" aria-pressed="${saved}" data-icon="heart" onclick="toggleSaved('${id}')"></button>
+          <span class="media-count-pill">${photos.length} photo${photos.length===1?'':'s'}${h.videoUrl?' · Video':''}</span>
+        </div>
+        <div class="card-body">
+          <div class="rent-price">₹${Number(h.monthlyRent||0).toLocaleString('en-IN')} <span>/ month</span></div>
+          <div class="card-top" onclick="openMediaGallery('${id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMediaGallery('${id}')}"><h3 class="card-title">${esc(h.title||'Rental property')}</h3></div>
+          <div class="card-location" data-icon="pin">${esc(h.area||'Tekkali')} · ${esc(h.city||'Tekkali')}</div>
+          <div class="meta-row"><span class="chip">${esc(({HOUSE:'House / Flat',ROOM:'Room',SHOP:'Shop',OFFICE:'Office',PG:'PG / Hostel'})[h.category]||h.category||'Property')}</span><span class="chip">${h.availabilityWindow==='WITHIN_1_MONTH'?'Within 1 month':'Immediate'}</span>${h.fieldVerifiedAt?'<span class="chip" data-icon="shield">Field checked</span>':''}${h.bedrooms!=null?`<span class="chip">${Number(h.bedrooms)} beds</span>`:''}${amenities.map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>
+          ${h.description?`<p class="card-description">${esc(h.description)}</p>`:''}
+          <div class="card-link-row"><a href="/p/${id}" data-icon="file">Details / share</a>${h.panoramaUrl?`<a href="/panorama?id=${id}" data-icon="camera">360° tour</a>`:''}</div>
+          <div class="card-actions">
+            <a href="${propertyMap(h)}" target="_blank" rel="noopener" class="btn btn-outline" data-icon="map">${h.publicMapUrl?'Exact map':'Area map'}</a>
+            ${isBooked?(getAdvance()[id]?`<button class="btn btn-primary" onclick="openBookingModal('${id}')">Record advance</button>`:`<button class="btn btn-outline" type="button" disabled>Currently booked</button>`):`<button class="btn btn-primary" type="button" onclick="openBookingModal('${id}')" data-icon="calendar">Book Visit / Lock</button>`}
+          </div>
+        </div>
+      </article>`;
     }
+    function renderHouses(list) {
+      document.getElementById('housesGrid').innerHTML=list.length?list.map(cardMarkup).join(''):'<div class="empty-state" style="grid-column:1/-1;">No matching properties. Try changing the filters.</div>';
+    }
+    function renderFeatured(){
+      document.getElementById('featuredGrid').innerHTML=featuredHouses.length?featuredHouses.map(cardMarkup).join(''):'<div class="featured-empty" style="grid-column:1/-1;">No active featured listings right now. You can browse all available properties below.</div>';
+    }
+    async function loadFeatured(){
+      try{
+        const response=await fetch('/api/properties?limit=3&page=1&sort=FEATURED&statusFilter=AVAILABLE_NOW');
+        if(!response.ok)throw new Error();
+        const data=await response.json();featuredHouses=(data.properties||[]).filter(p=>p.status==='AVAILABLE'&&new Date(p.featuredUntil)>new Date());
+        renderFeatured();updateHeroPreview(featuredHouses)
+      }catch{document.getElementById('featuredGrid').innerHTML='<div class="featured-empty" style="grid-column:1/-1;">Featured listings could not load. <button class="btn btn-outline" onclick="loadFeatured()">Retry</button></div>'}
+    }
+    function updateHeroPreview(list){
+      const h=list.find(x=>/^[0-9a-f]{24}$/i.test(String(x._id||''))&&x.status==='AVAILABLE'&&safeUrl(x.photos?.[0]));
+      if(!h)return;
+      const image=document.getElementById('heroPropertyPhoto'),caption=document.getElementById('heroCaption'),preview=document.getElementById('heroPreview'),fallback=document.getElementById('heroFallback');
+      if(preview.classList.contains('has-photo'))return;
+      const url=new URL(h.photos[0]);image.onload=()=>{image.hidden=false;caption.hidden=false;fallback.hidden=true;preview.classList.add('has-photo')};
+      image.onerror=()=>{image.hidden=true;caption.hidden=true;fallback.hidden=false;preview.classList.remove('has-photo')};
+      image.alt=h.title||'Available rental property';document.getElementById('heroPropertyTitle').textContent=h.title||'Available property';
+      document.getElementById('heroPropertyRent').textContent=(h.area||'Tekkali')+' · ₹'+Number(h.monthlyRent||0).toLocaleString('en-IN')+'/mo';
+      document.getElementById('heroPropertyLink').href='/p/'+h._id;image.src=url.href
+    }
+    function syncCategories(){
+      const category=document.getElementById('categoryFilter').value;
+      document.querySelectorAll('.category-tile').forEach(button=>{const active=button.dataset.category===category;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))})
+    }
+    function showFeatured(){document.getElementById('sortFilter').value='FEATURED';onFilterChange();document.querySelector('.listings-section').scrollIntoView({behavior:'smooth'})}
+    document.getElementById('categoryTiles').addEventListener('click',event=>{const tile=event.target.closest('[data-category]');if(!tile)return;document.getElementById('categoryFilter').value=tile.dataset.category;document.getElementById('sortFilter').value='NEWEST';onFilterChange();document.querySelector('.listings-section').scrollIntoView({behavior:'smooth'})});
 
     function openBookingModal(id) {
-      selectedHouse = visibleHouses.find((item) => String(item._id || item.id) === String(id));
+      selectedHouse = findHouse(id);
       if (!selectedHouse) return;
+      document.getElementById('bookTermsAccepted').checked=false;document.getElementById('bookPriorIntimation').checked=false;
+      document.getElementById('bookDate').min=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
       setBookingError('');
 
       if (selectedHouse.advanceCompleted && selectedHouse.directAdvanceUtr) {
@@ -1428,6 +1488,8 @@
       const priorOk = document.getElementById('bookPriorIntimation').checked;
       const termsOk = document.getElementById('bookTermsAccepted').checked;
 
+      if (!tenantName || !/^\d{10}$/.test(tenantPhone)) {setBookingError('Enter a valid name and 10-digit mobile number.');return;}
+      if(selectedHouse.status!=='AVAILABLE'){setBookingError('Property not available for new booking.');return;}
       if (!termsOk) {
         setBookingError('Please accept the Legal Terms & Conditions first.');
         return;
@@ -1482,6 +1544,7 @@
                 })
               });
               const vData = await verifyRes.json().catch(() => ({}));
+              if(!verifyRes.ok||!vData.success){setBookingError(vData.message||'Payment verification pending. Contact support.');return;}
               alert(vData.message || `Site visit confirmed for ${visitDate} (${visitTime})!`);
               closeBookingModal();
               loadHouses(currentPage);
@@ -1502,6 +1565,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               propertyId: selectedHouse._id || selectedHouse.id,
+              tenantName,tenantPhone,
               ownerPriorIntimationConfirmed: true,
               legalTermsAccepted: true
             })
@@ -1533,7 +1597,9 @@
                 })
               });
               const vData = await verifyRes.json().catch(() => ({}));
-              alert(vData.message || 'Deal locked successfully!');
+              if(!verifyRes.ok||!vData.success){setBookingError(vData.message||'Payment verification pending. Contact support.');return;}
+              const tokens=getAdvance();tokens[selectedHouse._id||selectedHouse.id]=vData.advanceToken;localStorage.setItem('tdh_advance',JSON.stringify(tokens));
+              alert((vData.message || 'Deal locked successfully!')+'\nOwner: '+(vData.ownerDetails?.ownerName||'')+'\nPhone: '+(vData.ownerDetails?.ownerPhone||'')+'\nAddress: '+(vData.ownerDetails?.exactAddress||''));document.getElementById('availabilityFilter').value='ALL';
               closeBookingModal();
               loadHouses(currentPage);
             }
@@ -1568,6 +1634,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             propertyId,
+            advanceToken:getAdvance()[propertyId],
             advanceAmount: Number(advanceAmount),
             utrNumber
           })
@@ -1580,7 +1647,7 @@
 
         const savedAmt = data.directAdvance?.advanceAmount ?? Number(advanceAmount);
         const savedUtr = data.directAdvance?.utrNumber ?? utrNumber;
-        selectedHouse.advanceCompleted = true;
+        selectedHouse.advanceCompleted = false;
         selectedHouse.directAdvanceAmount = savedAmt;
         selectedHouse.directAdvanceUtr = savedUtr;
 
@@ -1595,8 +1662,11 @@
       }
     }
 
-    updateAuthUI();
-    loadHouses(1);
+    updateAuthUI();updateSaved();
+    if(new URLSearchParams(location.search).has('property'))document.getElementById('searchInput').value=new URLSearchParams(location.search).get('property');
+    if(deepProperty){document.getElementById('availabilityFilter').value='ALL';document.getElementById('listingsAnchor').scrollIntoView();}
+    loadHouses(1).finally(loadFeatured);
   </script>
+<script src="/premium-icons.js"></script><script src="/language.js"></script><script src="/install.js"></script>
 </body>
 </html>

@@ -204,12 +204,13 @@
     .subtext { font-size: 12px; color: #6b7280; margin-top: 2px; }
     .msg-error { color: #b91c1c; font-size: 13px; font-weight: 600; margin-top: 8px; }
   </style>
+<link rel="stylesheet" href="/premium-admin.css">
 </head>
 <body>
   <div class="topbar">
-    <h1>Admin Console — Tekkali House Rentals</h1>
+    <a class="admin-brand" href="/"><span class="admin-logo">TH</span><span>Tekkali House Rentals<small>Administration</small></span></a><a class="admin-operation" href="/operations" data-icon="grid">Operations</a>
     <button type="button" class="menu-btn" onclick="openAdminMenu()">
-      <span>&#9776;</span>
+      <span data-icon="menu"></span>
       <span>Menu</span>
     </button>
   </div>
@@ -223,39 +224,39 @@
       </div>
 
       <a href="#paidVisitsSection" class="menu-item" onclick="closeAdminMenu()">
-        <span>Paid Site Visits</span>
+        <span data-icon="calendar">Paid Site Visits</span>
         <span>&darr;</span>
       </a>
 
       <a href="#allPropertiesSection" class="menu-item" onclick="closeAdminMenu()">
-        <span>All Properties</span>
+        <span data-icon="building">All Properties</span>
         <span>&darr;</span>
       </a>
 
       <button type="button" id="menuExportVisitsBtn" class="menu-item" style="display:none;" onclick="exportVisitsCsv(); closeAdminMenu();">
-        <span>Export Visits CSV</span>
+        <span data-icon="file">Export Visits CSV</span>
         <span>&darr;</span>
       </button>
 
       <button type="button" id="menuExportPropsBtn" class="menu-item" style="display:none;" onclick="exportPropertiesCsv(); closeAdminMenu();">
-        <span>Export Properties CSV</span>
+        <span data-icon="file">Export Properties CSV</span>
         <span>&darr;</span>
       </button>
 
       <button type="button" id="menuLockBtn" class="menu-item danger" style="display:none;" onclick="closeAdminMenu(); lockConsole();">
-        <span>Lock Console</span>
+        <span data-icon="lock">Lock Console</span>
         <span>&#128274;</span>
       </button>
 
       <a href="/index.html" class="menu-item" onclick="closeAdminMenu()">
-        <span>Back to Portal</span>
+        <span data-icon="home">Back to Portal</span>
         <span>&rarr;</span>
       </a>
     </aside>
   </div>
 
   <div id="lockCard" class="lock-card">
-    <h2>Admin Passcode Required</h2>
+    <div class="admin-lock-icon" data-icon="lock"></div><h2>Admin Passcode Required</h2>
     <p>Enter your admin passcode to unlock earnings, paid visits, and property records.</p>
     <form onsubmit="handleUnlock(event)">
       <input type="password" id="adminPassInput" placeholder="Enter Admin Passcode" required autocomplete="off" />
@@ -265,6 +266,10 @@
   </div>
 
   <div id="dashboardContent">
+    <div class="admin-layout">
+      <aside class="admin-rail"><h2>Admin workspace</h2><a href="#overview" data-icon="chart">Overview</a><a href="#paidVisitsSection" data-icon="calendar">Paid visits</a><a href="#allPropertiesSection" data-icon="building">Properties</a><a href="/operations" data-icon="grid">Operations</a><button type="button" onclick="lockConsole()" data-icon="lock">Lock console</button></aside>
+      <main class="admin-main">
+        <div id="overview" class="admin-hero"><div class="admin-kicker" data-icon="shield">Restricted administration</div><h1>Business overview</h1><p>Track earnings, review bookings and manage rental listings.</p></div>
     <div class="stats">
       <div class="stat-card" id="statTotalEarnings">Total Earnings: ₹0</div>
       <div class="stat-card" id="statOwnerFees">Owner 10% Fees: ₹0</div>
@@ -343,8 +348,11 @@
         </div>
       </div>
     </section>
+      </main>
+    </div>
   </div>
 
+  <script src="/premium-icons.js"></script>
   <script>
     const API_BASE = window.location.origin;
     const ROWS_PER_PAGE = 25;
@@ -375,6 +383,7 @@
       properties = [];
       visits = [];
       propById.clear();
+      document.getElementById("reviewPanel")?.remove();
       document.getElementById("visitsTableBody").innerHTML = "";
       document.getElementById("propertiesTableBody").innerHTML = "";
       document.getElementById("dashboardContent").style.display = "none";
@@ -544,7 +553,7 @@
     }
 
     async function deleteVisit(visitId) {
-      if (!visitId || !confirm("Delete this site visit record permanently?")) return;
+      if (!visitId || !confirm("Cancel this visit? Historical payment is retained; review refund separately.")) return;
       try {
         const res = await fetch(`${API_BASE}/api/admin/visits/${visitId}`, {
           method: "DELETE",
@@ -588,6 +597,8 @@
       }
     }
 
+    const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const safeMap=v=>{try{const u=new URL(v);return u.protocol==="https:"?esc(u.href):""}catch{return ""}};
     function renderVisits() {
       const tbody = document.getElementById("visitsTableBody");
       const filtered = filterVisitsList();
@@ -621,24 +632,24 @@
 
           return `
             <tr>
-              <td><strong>${v.tenantName || "-"}</strong></td>
-              <td>${v.tenantPhone || "-"}</td>
+              <td><strong>${esc(v.tenantName || "-")}</strong></td>
+              <td>${esc(v.tenantPhone || "-")}</td>
               <td>
-                <div><strong>${v.visitDate || "-"}</strong></div>
-                <div class="subtext">${displayTime}</div>
+                <div><strong>${esc(v.visitDate || "-")}</strong></div>
+                <div class="subtext">${esc(displayTime)}</div>
               </td>
-              <td>${houseLabel}</td>
+              <td>${esc(houseLabel)}</td>
               <td>
-                <div><strong>${ownerName}</strong></div>
-                <div class="subtext">${ownerPhone || "No phone"}</div>
+                <div><strong>${esc(ownerName)}</strong></div>
+                <div class="subtext">${esc(ownerPhone || "No phone")}</div>
               </td>
               <td>
                 <div><strong>₹${v.visitFee || v.fee || 250}</strong></div>
-                <div class="subtext">${payId}</div>
+                <div class="subtext">${esc(payId)}</div>
               </td>
               <td>
                 <span class="badge ${isVisited ? "badge-visited" : "badge-pending"}">
-                  ${v.status || "PAID_SCHEDULED"}
+                  ${esc(v.status || "PAID_SCHEDULED")}
                 </span>
                 <div>
                   ${
@@ -663,7 +674,7 @@
                     ? `<button type="button" class="btn btn-approve" onclick="approveVisit('${v._id}')">Approve</button>`
                     : `<span class="subtext">Approved</span><br/>`
                 }
-                <button type="button" class="btn btn-danger" onclick="deleteVisit('${v._id}')">Delete</button>
+                <button type="button" class="btn btn-danger" onclick="deleteVisit('${v._id}')">Cancel</button>
               </td>
             </tr>
           `;
@@ -677,7 +688,7 @@
       return properties.filter((p) => {
         if (st !== "ALL" && p.status !== st) return false;
         if (!q) return true;
-        const blob = `${p.title || ""} ${p.area || ""} ${p.exactAddress || ""} ${p.ownerName || ""} ${p.ownerPhone || ""} ${p.lockedByTenantName || ""} ${p.directAdvanceUtr || ""}`.toLowerCase();
+        const blob = `${p.title || ""} ${p.area || ""} ${esc(p.exactAddress || "")} ${p.ownerName || ""} ${p.ownerPhone || ""} ${p.lockedByTenantName || ""} ${p.directAdvanceUtr || ""}`.toLowerCase();
         return blob.includes(q);
       });
     }
@@ -711,43 +722,44 @@
 
       tbody.innerHTML = pageItems
         .map((p) => {
-          const mapLink = p.googleMapsUrl || p.mapLink || p.googleMapLink || "";
+          const mapLink = safeMap(p.googleMapsUrl || p.mapLink || p.googleMapLink || "");
           const bookedText = p.lockedByTenantName
             ? `${p.lockedByTenantName} (${p.lockedByTenantPhone || ""})`
             : "Not booked yet";
           const feeAmt = p.ownerListingFee || Math.round((p.monthlyRent || 0) * 0.1);
           const utrBadge = p.advanceCompleted && p.directAdvanceUtr
-            ? `<div class="badge badge-utr">Advance ₹${Number(p.directAdvanceAmount || 0).toLocaleString("en-IN")} • UTR: ${p.directAdvanceUtr}</div>`
+            ? `<div class="badge badge-utr">Advance ₹${Number(p.directAdvanceAmount || 0).toLocaleString("en-IN")} • UTR: ${esc(p.directAdvanceUtr)}</div>`
             : "";
 
           return `
             <tr>
               <td>
-                <div><strong>${p.title || "House"}</strong></div>
-                <div class="subtext">Area: ${p.area || "-"}</div>
-                <div class="subtext">${p.exactAddress || ""}</div>
+                <div><strong>${esc(p.title || "House")}</strong></div>
+                <div class="subtext">Area: ${esc(p.area || "-")}</div>
+                <div class="subtext">${esc(p.exactAddress || "")}</div>
                 ${mapLink ? `<a class="btn-map" href="${mapLink}" target="_blank" rel="noopener">Open Google Map</a>` : ""}
               </td>
               <td>
-                <div><strong>${p.ownerName || "-"}</strong></div>
-                <div class="subtext">Phone: ${p.ownerPhone || "-"}</div>
+                <div><strong>${esc(p.ownerName || "-")}</strong></div>
+                <div class="subtext">Phone: ${esc(p.ownerPhone || "-")}</div>
               </td>
               <td>
-                <div>${bookedText}</div>
+                <div>${esc(bookedText)}</div>
                 ${utrBadge}
+                ${p.advanceReview==="PENDING"?`<div>Pending UTR: ${esc(p.directAdvanceUtr)} · ₹${Number(p.directAdvanceAmount)}<br><button class="btn btn-approve" onclick="reviewAdvance('${p._id}',true)">Verify</button><button class="btn btn-danger" onclick="reviewAdvance('${p._id}',false)">Reject</button></div>`:""}
               </td>
               <td>
                 <div>Rent: ₹${Number(p.monthlyRent || 0).toLocaleString("en-IN")}</div>
                 <div class="subtext">Owner Fee: ₹${feeAmt} (${p.ownerPaid ? "Paid" : "Unpaid"})</div>
               </td>
-              <td><strong>${p.status || "AVAILABLE"}</strong></td>
+              <td><strong>${esc(p.status || "AVAILABLE")}</strong></td>
               <td>
                 ${
-                  p.status !== "AVAILABLE"
+                  ["PENDING_APPROVAL","REOPEN_PENDING"].includes(p.status)
                     ? `<button type="button" class="btn btn-approve" onclick="approveProperty('${p._id}')">Approve</button>`
                     : ""
                 }
-                <button type="button" class="btn btn-danger" onclick="deleteProperty('${p._id}')">Delete</button>
+                <button type="button" class="btn btn-danger" onclick="deleteProperty('${p._id}')">Archive</button>
               </td>
             </tr>
           `;
@@ -811,6 +823,17 @@
       downloadCsv("tekkali-properties.csv", rows);
     }
 
+    function decorateStats() {
+      const ids = ['statTotalEarnings','statOwnerFees','statDealFees','statVisitFees'];
+      ids.forEach((id,i)=>{
+        const card=document.getElementById(id);
+        const [label, ...rest]=card.textContent.split(': ');
+        const title=document.createElement('small');title.textContent=label;
+        const value=document.createElement('strong');value.textContent=rest.join(': ');
+        const icon=document.createElement('span');icon.className='admin-stat-icon';icon.append(TDHIcon(['chart','building','lock','calendar'][i]));
+        card.replaceChildren(title,value,icon);
+      });
+    }
     function updateStats(summary = null) {
       if (summary) {
         document.getElementById("statTotalEarnings").textContent =
@@ -821,6 +844,7 @@
           `Deal Lock 10%: ₹${Number(summary.dealEarnings || 0).toLocaleString("en-IN")}`;
         document.getElementById("statVisitFees").textContent =
           `₹250 Visit Fees: ₹${Number(summary.visitEarnings || 0).toLocaleString("en-IN")}`;
+        decorateStats();
         return;
       }
 
@@ -836,6 +860,7 @@
       document.getElementById("statOwnerFees").textContent = `Owner 10% Fees: ₹${ownerFees.toLocaleString("en-IN")}`;
       document.getElementById("statDealFees").textContent = `Deal Lock 10%: ₹${dealFees.toLocaleString("en-IN")}`;
       document.getElementById("statVisitFees").textContent = `₹250 Visit Fees: ₹${visitFees.toLocaleString("en-IN")}`;
+      decorateStats();
     }
 
     async function approveProperty(id) {
@@ -862,7 +887,7 @@
     }
 
     async function deleteProperty(id) {
-      if (!id || !confirm("Delete this property permanently?")) return;
+      if (!id || !confirm("Archive this property? Historical records will be retained.")) return;
       try {
         let res = await fetch(`${API_BASE}/api/properties/${id}`, {
           method: "DELETE",
@@ -892,6 +917,24 @@
       }
     }
 
+    async function verifyPhoneAccount() {
+      const phone=prompt("Account phone number (verify via independent phone contact first)");
+      if(!phone || !/^\d{10}$/.test(phone))return;
+      if(!confirm("Confirm that you independently verified ownership of this phone number and identified the account holder."))return;
+      const r=await fetch('/api/admin/accounts/verify',{method:'PATCH',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({phone,verified:true})});
+      const d=await r.json();alert(d.success?"Account verified":d.message);
+    }
+    async function reviewAdvance(id,approved){
+      if(!confirm(approved?"Confirm actual advance payment with owner before approval. This does not transfer money.":"Reject this submitted UTR?"))return;
+      const r=await fetch('/api/admin/properties/'+id+'/advance-review',{method:'PATCH',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({approved})});const d=await r.json();alert(d.message);if(d.success)loadData();
+    }
+    function showReview(data){
+      let box=document.getElementById('reviewPanel');if(!box){box=document.createElement('section');box.id='reviewPanel';box.style.cssText='padding:16px;margin:16px;background:#fff;border:1px solid #ccc;border-radius:12px';document.getElementById('propertiesTableBody').closest('table').parentElement.before(box);}
+      box.replaceChildren();
+      const title=document.createElement('h3');title.textContent='Account verification & payment review';box.append(title);
+      const b=document.createElement('button');b.className='btn btn-approve';b.textContent='Verify phone account';b.onclick=verifyPhoneAccount;box.append(b);
+      for(const t of data.paymentReview||[]){const p=document.createElement('p');p.textContent='REVIEW REQUIRED: ₹'+t.amount+' · payment '+t.razorpayPaymentId+' · order '+t.razorpayOrderId+' (manually reconcile/refund in Razorpay dashboard)';box.append(p)}
+    }
     async function loadData() {
       if (!currentPasscode) {
         enforceLockView("");
@@ -921,6 +964,7 @@
         showUnlockedView();
         renderVisits();
         renderProperties();
+        showReview(dashData);
         updateStats(dashData.summary);
       } catch (err) {
         console.error("Admin load error:", err);
