@@ -52,8 +52,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+
 
   <style>
     :root {
@@ -618,7 +620,7 @@
 <body>
 
   <!-- Instant Brand Loader -->
-  <div id="brandLoader" class="brand-loader" aria-live="polite">
+  <div id="brandLoader" class="brand-loader hidden" aria-hidden="true">
     <div class="loader-mark">TH</div>
     <div class="loader-spinner"></div>
     <div class="loader-text">Tekkali House Rentals</div>
@@ -716,7 +718,7 @@
       </div>
       <div class="hero-preview" id="heroPreview">
         <div class="hero-preview-fallback" id="heroFallback"><span data-icon="home"></span><strong>Explore available rentals</strong><p>Browse the property gallery to see uploaded photos and walkthroughs.</p></div>
-        <img id="heroPropertyPhoto" alt="" hidden>
+        <img id="heroPropertyPhoto" alt="" fetchpriority="high" decoding="async" hidden>
         <div class="hero-preview-caption" id="heroCaption" hidden><div><small>From our live listings</small><strong id="heroPropertyTitle"></strong><small id="heroPropertyRent"></small></div><a class="btn" id="heroPropertyLink" data-icon="arrow" href="#listingsAnchor">View property</a></div>
       </div>
     </div>
@@ -948,7 +950,7 @@
         Site Visit Fee: ₹250
       </div>
 
-      <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" onclick="startRazorpayCheckout()">Pay Online via Razorpay</button>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px;" id="razorpayPayButton" onclick="startRazorpayCheckout()">Pay Online via Razorpay</button>
 
       <div style="border-top:1px solid var(--border);padding-top:12px;">
         <div class="form-group">
@@ -983,6 +985,50 @@
     if(!/^[0-9a-f]{24}$/i.test(deepProperty))deepProperty="";
     const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const safeUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'?esc(u.href):'';}catch{return '';}};
+    // Optimize only plain, public, versioned Cloudinary image URLs.
+    // Preserve signed, already transformed, or other-provider URLs unchanged.
+    function optimizedImageUrl(value,width){
+      try{
+        const url=new URL(value);
+        if(url.protocol!=='https:')return '';
+        if(url.hostname!=='res.cloudinary.com'||url.search||url.hash)return url.href;
+        if(!/^\/[^/]+\/image\/upload\/v\d+\/.+\.(?:jpe?g|png|webp|avif)$/i.test(url.pathname))return url.href;
+        url.pathname=url.pathname.replace('/image/upload/','/image/upload/c_limit,w_'+width+',q_auto,f_auto/');
+        return url.href;
+      }catch{return ''}
+    }
+    function restorePropertyPhoto(img){
+      const original=img.dataset.original?new URL(img.dataset.original,location.href).href:'';
+      if(original && img.src!==original){
+        img.src=original;
+      }else{
+        img.onerror=null;
+        img.src='/no-photo.svg';
+      }
+    }
+    let checkoutSdkPromise;
+    function ensureRazorpay(){
+      if(typeof window.Razorpay==='function')return Promise.resolve();
+      if(checkoutSdkPromise)return checkoutSdkPromise;
+      checkoutSdkPromise=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        const fail=()=>{
+          clearTimeout(timer);script.remove();
+          reject(new Error('Unable to load secure checkout. Try again.'));
+        };
+        const timer=setTimeout(fail,15000);
+        script.src='https://checkout.razorpay.com/v1/checkout.js';
+        script.async=true;
+        script.onload=()=>{
+          clearTimeout(timer);
+          if(typeof window.Razorpay==='function')resolve();else fail();
+        };
+        script.onerror=fail;
+        document.head.append(script);
+      }).catch(error=>{checkoutSdkPromise=null;throw error});
+      return checkoutSdkPromise;
+    }
+
     const fallbackPhoto='/no-photo.svg';
     const getSaved=()=>{try{return JSON.parse(localStorage.getItem('tdh_saved')||'[]')}catch{return []}};
     const getAdvance=()=>{try{return JSON.parse(localStorage.getItem('tdh_advance')||'{}')}catch{return {}}};
@@ -1014,6 +1060,8 @@
     function setLoaderStatus(msg) {
       const el = document.getElementById('loaderStatusText');
       if (el && msg) el.textContent = msg;
+      const count=document.getElementById('listingCount');
+      if(count && msg)count.textContent=msg;
     }
 
     function sleep(ms) {
@@ -1365,13 +1413,14 @@
       const id=String(h._id||h.id||'');
       if(!/^[0-9a-f]{24}$/i.test(id))return '';
       const isBooked=h.status!=='AVAILABLE',photos=Array.isArray(h.photos)?h.photos:[];
-      const photoUrl=safeUrl(photos[0])||fallbackPhoto,saved=getSaved().some(x=>String(x._id)===id);
+      const originalPhoto=safeUrl(photos[0])||fallbackPhoto;
+      const photoUrl=esc(optimizedImageUrl(photos[0],640))||originalPhoto,saved=getSaved().some(x=>String(x._id)===id);
       const featured=h.featuredUntil&&new Date(h.featuredUntil)>new Date();
       const amenities=Array.isArray(h.amenities)?h.amenities:[];
       return `
       <article class="card">
         <div class="media-box">
-          <img src="${photoUrl}" alt="${esc(h.title||'Rental property')}" loading="lazy" onerror="this.onerror=null;this.src='/no-photo.svg'">
+          <img src="${photoUrl}" data-original="${originalPhoto}" alt="${esc(h.title||'Rental property')}" loading="lazy" decoding="async" onerror="restorePropertyPhoto(this)">
           <button type="button" class="photo-open" aria-label="View property media" onclick="openMediaGallery('${id}')" style="position:absolute;inset:0;background:transparent;border:0;cursor:pointer"></button>
           <span class="status-badge ${isBooked?'status-booked':'status-available'}">${isBooked?'Booked / Rented':featured?'Featured':'Available'}</span>
           <button type="button" class="favorite-btn ${saved?'active':''}" aria-label="${saved?'Remove from saved properties':'Save property'}" aria-pressed="${saved}" data-icon="heart" onclick="toggleSaved('${id}')"></button>
@@ -1410,11 +1459,11 @@
       if(!h)return;
       const image=document.getElementById('heroPropertyPhoto'),caption=document.getElementById('heroCaption'),preview=document.getElementById('heroPreview'),fallback=document.getElementById('heroFallback');
       if(preview.classList.contains('has-photo'))return;
-      const url=new URL(h.photos[0]);image.onload=()=>{image.hidden=false;caption.hidden=false;fallback.hidden=true;preview.classList.add('has-photo')};
-      image.onerror=()=>{image.hidden=true;caption.hidden=true;fallback.hidden=false;preview.classList.remove('has-photo')};
+      const original=new URL(h.photos[0]).href;const width=window.innerWidth<760?Math.min(960,Math.max(480,Math.ceil(window.innerWidth*1.5/160)*160)):1280;const optimized=optimizedImageUrl(original,width);image.onload=()=>{image.hidden=false;caption.hidden=false;fallback.hidden=true;preview.classList.add('has-photo')};
+      image.onerror=()=>{if(image.src!==original){image.src=original;return}image.hidden=true;caption.hidden=true;fallback.hidden=false;preview.classList.remove('has-photo')};
       image.alt=h.title||'Available rental property';document.getElementById('heroPropertyTitle').textContent=h.title||'Available property';
       document.getElementById('heroPropertyRent').textContent=(h.area||'Tekkali')+' · ₹'+Number(h.monthlyRent||0).toLocaleString('en-IN')+'/mo';
-      document.getElementById('heroPropertyLink').href='/p/'+h._id;image.src=url.href
+      document.getElementById('heroPropertyLink').href='/p/'+h._id;image.src=optimized||original
     }
     function syncCategories(){
       const category=document.getElementById('categoryFilter').value;
@@ -1478,7 +1527,14 @@
         : `Deal Lock Fee (10%): ₹${dealFee.toLocaleString('en-IN')}`;
     }
 
-    async function startRazorpayCheckout() {
+    let checkoutStarting=false;
+    async function startRazorpayCheckout(){
+      if(checkoutStarting)return;
+      const button=document.getElementById('razorpayPayButton');
+      checkoutStarting=true;if(button)button.disabled=true;
+      try{await submitRazorpayCheckout()}finally{checkoutStarting=false;if(button)button.disabled=false}
+    }
+    async function submitRazorpayCheckout() {
       setBookingError('');
       const tenantName = document.getElementById('bookTenantName').value.trim();
       const tenantPhone = document.getElementById('bookTenantPhone').value.trim();
@@ -1489,7 +1545,7 @@
       const termsOk = document.getElementById('bookTermsAccepted').checked;
 
       if (!tenantName || !/^\d{10}$/.test(tenantPhone)) {setBookingError('Enter a valid name and 10-digit mobile number.');return;}
-      if(selectedHouse.status!=='AVAILABLE'){setBookingError('Property not available for new booking.');return;}
+      if(!selectedHouse||selectedHouse.status!=='AVAILABLE'){setBookingError('Property not available for new booking.');return;}
       if (!termsOk) {
         setBookingError('Please accept the Legal Terms & Conditions first.');
         return;
@@ -1506,6 +1562,8 @@
         }
         try {
           const propertyId = selectedHouse._id || selectedHouse.id;
+          await ensureRazorpay();
+          if(!document.getElementById('bookingModal').classList.contains('open')||(selectedHouse?._id||selectedHouse?.id)!==propertyId)return;
           const res = await fetch('/api/visits/order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1552,7 +1610,7 @@
           });
           rzp.open();
         } catch (err) {
-          setBookingError('Server error while starting visit payment.');
+          setBookingError(err.message==='Unable to load secure checkout. Try again.'?err.message:'Server error while starting visit payment.');
         }
       } else {
         if (!priorOk) {
@@ -1560,6 +1618,9 @@
           return;
         }
         try {
+          const propertyId=selectedHouse._id||selectedHouse.id;
+          await ensureRazorpay();
+          if(!document.getElementById('bookingModal').classList.contains('open')||(selectedHouse?._id||selectedHouse?.id)!==propertyId)return;
           const res = await fetch('/api/deals/order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1606,7 +1667,7 @@
           });
           rzp.open();
         } catch (err) {
-          setBookingError('Server error while starting deal lock payment.');
+          setBookingError(err.message==='Unable to load secure checkout. Try again.'?err.message:'Server error while starting deal lock payment.');
         }
       }
     }
