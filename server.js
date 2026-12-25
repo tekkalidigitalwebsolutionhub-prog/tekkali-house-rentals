@@ -8,7 +8,12 @@ const apiRoutes = require('./routes/api');
 
 const app = express();
 
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(helmet({
+  contentSecurityPolicy: false,
+  referrerPolicy: {
+    policy: "strict-origin-when-cross-origin"
+  }
+}));
 app.disable('x-powered-by');
 // Render reverse proxy: opt in with TRUST_PROXY=1 if exactly one trusted proxy.
 if (process.env.TRUST_PROXY === '1') app.set('trust proxy', 1);
