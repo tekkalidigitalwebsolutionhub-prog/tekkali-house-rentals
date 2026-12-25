@@ -1420,7 +1420,7 @@
       return `
       <article class="card">
         <div class="media-box">
-          <img src="${photoUrl}" data-original="${originalPhoto}" alt="${esc(h.title||'Rental property')}" loading="lazy" decoding="async" onerror="restorePropertyPhoto(this)">
+          <img src="${photoUrl}" data-original="${originalPhoto}" alt="${esc(h.title||'Rental property')}" width="640" height="400" loading="lazy" decoding="async" onerror="restorePropertyPhoto(this)">
           <button type="button" class="photo-open" aria-label="View property media" onclick="openMediaGallery('${id}')" style="position:absolute;inset:0;background:transparent;border:0;cursor:pointer"></button>
           <span class="status-badge ${isBooked?'status-booked':'status-available'}">${isBooked?'Booked / Rented':featured?'Featured':'Available'}</span>
           <button type="button" class="favorite-btn ${saved?'active':''}" aria-label="${saved?'Remove from saved properties':'Save property'}" aria-pressed="${saved}" data-icon="heart" onclick="toggleSaved('${id}')"></button>
